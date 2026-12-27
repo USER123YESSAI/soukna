@@ -18,6 +18,9 @@ const Input = forwardRef(function Input({
   ...props
 }, ref) {
   const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+  const errorId = inputId && error ? `${inputId}-error` : undefined;
+  const helperId = inputId && helperText && !error ? `${inputId}-helper` : undefined;
+  const describedBy = errorId || helperId || undefined;
 
   return (
     <div className="w-full">
@@ -42,6 +45,8 @@ const Input = forwardRef(function Input({
           id={inputId}
           type={type}
           disabled={disabled}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={describedBy}
           className={`
             w-full h-11 px-3.5 text-sm bg-white text-slate-900 placeholder-slate-400
             rounded-xl border transition-all duration-150 outline-none
@@ -65,14 +70,14 @@ const Input = forwardRef(function Input({
       </div>
 
       {error && (
-        <p className="mt-1.5 text-xs font-medium text-rose-600 flex items-center gap-1">
-          <AlertCircle size={14} className="shrink-0" />
+        <p id={errorId} role="alert" className="mt-1.5 text-xs font-medium text-rose-600 flex items-center gap-1">
+          <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
           {error}
         </p>
       )}
 
       {helperText && !error && (
-        <p className="mt-1.5 text-xs text-slate-500">{helperText}</p>
+        <p id={helperId} className="mt-1.5 text-xs text-slate-500">{helperText}</p>
       )}
     </div>
   );

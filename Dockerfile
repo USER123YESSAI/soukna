@@ -1,22 +1,17 @@
-FROM node:20-alpine
-
-# Set working directory
+# Stage 1: Build static bundle
+FROM node:20-alpine AS builder
 WORKDIR /app
 
-# Copy package files
 COPY package*.json ./
-
-# Install dependencies
 RUN npm ci
 
-# Copy application files
 COPY . .
-
-# Build the application
 RUN npm run build
 
-# Expose port
-EXPOSE 5173
+# Stage 2: Serve static bundle with Nginx
+FROM nginx:alpine AS production
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Start the application
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

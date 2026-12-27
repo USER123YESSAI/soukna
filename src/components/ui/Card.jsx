@@ -10,6 +10,20 @@ export default function Card({
   onClick,
   ...props
 }) {
+  const interactiveProps = onClick
+    ? {
+        role: props.role || 'button',
+        tabIndex: props.tabIndex ?? 0,
+        onKeyDown: (e) => {
+          props.onKeyDown?.(e);
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onClick(e);
+          }
+        },
+      }
+    : {};
+
   return (
     <div
       onClick={onClick}
@@ -17,10 +31,12 @@ export default function Card({
         bg-white rounded-2xl border border-slate-200/80 shadow-xs
         ${padding ? 'p-6' : ''}
         ${hoverable ? 'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300' : ''}
+        ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40' : ''}
         ${className}
       `}
       style={style}
       {...props}
+      {...interactiveProps}
     >
       {children}
     </div>

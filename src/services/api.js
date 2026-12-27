@@ -43,6 +43,7 @@ export function resolveMediaUrl(url) {
 export const api = axios.create({
   baseURL: API_URL,
   headers: { Accept: 'application/json' },
+  withXSRFToken: true,
 });
 
 api.interceptors.request.use((config) => {

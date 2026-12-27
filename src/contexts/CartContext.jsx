@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import { cartService } from '../services/cartService';
 import { useAuth } from './AuthContext';
 import toast from 'react-hot-toast';
@@ -37,7 +37,7 @@ export function CartProvider({ children }) {
     cart?.items?.reduce((sum, item) => sum + item.quantity, 0) ??
     parseInt(localStorage.getItem('cart_count') || '0', 10);
 
-  const addToCart = async (productId, quantity = 1) => {
+  const addToCart = useCallback(async (productId, quantity = 1) => {
     if (!isAuthenticated) {
       toast.error('Veuillez vous connecter pour ajouter un produit au panier.');
       return;
@@ -51,9 +51,9 @@ export function CartProvider({ children }) {
       toast.error(getErrorMessage(error));
       throw error;
     }
-  };
+  }, [isAuthenticated, fetchCart]);
 
-  const updateQuantity = async (cartItemId, quantity) => {
+  const updateQuantity = useCallback(async (cartItemId, quantity) => {
     try {
       await cartService.updateItem(cartItemId, quantity);
       await fetchCart();
@@ -61,9 +61,9 @@ export function CartProvider({ children }) {
     } catch (error) {
       toast.error(getErrorMessage(error));
     }
-  };
+  }, [fetchCart]);
 
-  const removeItem = async (cartItemId) => {
+  const removeItem = useCallback(async (cartItemId) => {
     try {
       await cartService.removeItem(cartItemId);
       await fetchCart();
@@ -71,9 +71,9 @@ export function CartProvider({ children }) {
     } catch (error) {
       toast.error(getErrorMessage(error));
     }
-  };
+  }, [fetchCart]);
 
-  const clearCart = async () => {
+  const clearCart = useCallback(async () => {
     try {
       await cartService.clear();
       setCart(null);
@@ -82,21 +82,21 @@ export function CartProvider({ children }) {
     } catch (error) {
       toast.error(getErrorMessage(error));
     }
-  };
+  }, []);
+
+  const value = useMemo(() => ({
+    cart,
+    loading,
+    itemCount,
+    fetchCart,
+    addToCart,
+    updateQuantity,
+    removeItem,
+    clearCart,
+  }), [cart, loading, itemCount, fetchCart, addToCart, updateQuantity, removeItem, clearCart]);
 
   return (
-    <CartContext.Provider
-      value={{
-        cart,
-        loading,
-        itemCount,
-        fetchCart,
-        addToCart,
-        updateQuantity,
-        removeItem,
-        clearCart,
-      }}
-    >
+    <CartContext.Provider value={value}>
       {children}
     </CartContext.Provider>
   );

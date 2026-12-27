@@ -15,16 +15,19 @@ export default function Pagination({ pagination, onPageChange }) {
       <button
         type="button"
         disabled={current_page <= 1}
+        aria-label="Page précédente"
         onClick={() => onPageChange(current_page - 1)}
         className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition-colors cursor-pointer disabled:cursor-not-allowed"
       >
-        <ChevronLeft size={16} />
+        <ChevronLeft size={16} aria-hidden="true" />
         <span>Précédent</span>
       </button>
       {pages.map((page) => (
         <button
           key={page}
           type="button"
+          aria-label={`Page ${page}`}
+          aria-current={page === current_page ? 'page' : undefined}
           onClick={() => onPageChange(page)}
           className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
             page === current_page
@@ -38,11 +41,12 @@ export default function Pagination({ pagination, onPageChange }) {
       <button
         type="button"
         disabled={current_page >= last_page}
+        aria-label="Page suivante"
         onClick={() => onPageChange(current_page + 1)}
         className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition-colors cursor-pointer disabled:cursor-not-allowed"
       >
         <span>Suivant</span>
-        <ChevronRight size={16} />
+        <ChevronRight size={16} aria-hidden="true" />
       </button>
     </nav>
   );

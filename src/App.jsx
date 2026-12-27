@@ -7,6 +7,7 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
 import Layout from './components/layout/Layout';
+import ErrorBoundary from './components/layout/ErrorBoundary';
 import LoadingSpinner from './components/ui/LoadingSpinner';
 import {
   RedirectToBuyerCart,
@@ -17,7 +18,6 @@ import {
   ProfileRoute,
 } from './components/routing/LegacyRedirects';
 import HomePage from './pages/HomePage';
-import RoleHomeRedirect from './components/routing/RoleHomeRedirect';
 
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -62,10 +62,11 @@ const queryClient = new QueryClient({
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <CartProvider>
-          <BrowserRouter>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <CartProvider>
+            <BrowserRouter>
             <Suspense fallback={<LoadingSpinner />}>
               <Routes>
                 <Route element={<Layout />}>
@@ -133,9 +134,10 @@ export default function App() {
             </Suspense>
             <TermsUpdateModal />
           </BrowserRouter>
-          <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
-        </CartProvider>
-      </AuthProvider>
-    </QueryClientProvider>
+            <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+          </CartProvider>
+        </AuthProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
