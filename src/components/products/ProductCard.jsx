@@ -6,9 +6,15 @@ import { useAuth } from '../../contexts/AuthContext';
 import { favoriteService } from '../../services/favoriteService';
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import { Heart, ShoppingBag, Star } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
-export default function ProductCard({ product, basePath = '/products', isFlashSale = false, priority = false }) {
+export default function ProductCard({
+  product,
+  basePath = '/products',
+  isFlashSale = false,
+  priority = false,
+  variant = 'light',
+}) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
@@ -16,25 +22,24 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
   const [favLoading, setFavLoading] = useState(false);
   const [adding, setAdding] = useState(false);
 
+  const isDark = variant === 'dark';
+
   useEffect(() => {
     setFavorite(Boolean(product.is_favorite));
   }, [product.is_favorite]);
 
   const price = product.effective_price ?? product.price ?? 0;
-  const oldPrice = product.original_price && product.original_price > price
-    ? product.original_price
-    : isFlashSale && product.is_on_sale
-      ? Math.round(price * 1.25)
-      : null;
+  const oldPrice =
+    product.original_price && product.original_price > price
+      ? product.original_price
+      : isFlashSale && product.is_on_sale
+        ? Math.round(price * 1.25)
+        : null;
 
   const hasDiscount = Boolean(oldPrice && oldPrice > price);
   const discountPercent = hasDiscount
     ? Math.round(((oldPrice - price) / oldPrice) * 100)
     : 0;
-
-  const displayRating = product.rating && parseFloat(product.rating) > 0
-    ? parseFloat(product.rating).toFixed(1)
-    : null;
 
   const handleAddToCart = async (e) => {
     e.preventDefault();
@@ -49,7 +54,7 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
     try {
       await addToCart(product.id, 1);
     } catch {
-      // toast erreur géré par CartContext
+      // toast géré par CartContext
     } finally {
       setAdding(false);
     }
@@ -87,10 +92,17 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
   return (
     <Link
       to={`${basePath}/${product.id}`}
-      className="group flex flex-col h-full bg-white text-[#080808] no-underline"
+      className="group flex flex-col h-full no-underline"
+      style={{ color: isDark ? '#ffffff' : '#080808' }}
     >
-      {/* Image 4/5 épurée */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4f4f2] shrink-0">
+      {/* Image arrondie 20px fidèle à la maquette */}
+      <div
+        className="relative aspect-[4/5] w-full overflow-hidden shrink-0"
+        style={{
+          borderRadius: 20,
+          background: '#ffffff',
+        }}
+      >
         <ProductImage
           src={product.image}
           alt={product.title}
@@ -99,56 +111,65 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            transition: 'transform 0.65s cubic-bezier(0.2, 0.75, 0.18, 1)',
+            borderRadius: 20,
           }}
         />
 
-        {/* Badge discret (uniquement si promo) */}
         {hasDiscount && discountPercent > 0 && (
-          <span className="absolute top-3 left-3 z-10 bg-[#e12a12] text-white text-[11px] font-bold px-2 py-1 tracking-wide">
+          <span
+            className="absolute top-3 left-3 z-10 text-white text-[11px] font-bold px-2.5 py-1 rounded-full"
+            style={{ background: '#ff6b4a', color: '#000000' }}
+          >
             -{discountPercent}%
           </span>
         )}
 
-        {/* Favoris discret haut droite */}
         <button
           type="button"
           onClick={toggleFavorite}
           disabled={favLoading}
           aria-pressed={favorite}
           aria-label={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-          className={`absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center border transition-all cursor-pointer ${
-            favorite
-              ? 'bg-[#e12a12] border-[#e12a12] text-white'
-              : 'bg-white/90 border-black/10 text-[#080808] hover:border-[#080808]'
-          }`}
+          className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center border transition-all cursor-pointer"
+          style={{
+            background: favorite ? '#ff6b4a' : 'rgba(0, 0, 0, 0.55)',
+            borderColor: favorite ? '#ff6b4a' : 'rgba(255, 255, 255, 0.25)',
+            color: favorite ? '#000000' : '#ffffff',
+            backdropFilter: 'blur(6px)',
+          }}
         >
           <Heart size={14} fill={favorite ? 'currentColor' : 'none'} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 
-      {/* Infos alignées */}
-      <div className="flex flex-col flex-1 pt-3.5 pb-1">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-[#626262] uppercase tracking-wider mb-1">
-          <span className="truncate">{product.category || 'Sélection'}</span>
-          {displayRating && (
-            <span className="inline-flex items-center gap-1 shrink-0 text-[#080808] font-semibold">
-              <Star size={11} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-              {displayRating}
-            </span>
-          )}
-        </div>
+      {/* Infos produit épurées */}
+      <div className="flex flex-col flex-1 pt-3.5">
+        <span
+          className="text-[11.5px] font-medium mb-1 truncate"
+          style={{ color: isDark ? '#8e8e93' : '#626262' }}
+        >
+          {product.category || 'Sélection'}
+        </span>
 
-        <h3 className="text-[14.5px] font-semibold leading-snug text-[#080808] line-clamp-2 group-hover:underline underline-offset-4 m-0">
+        <h3
+          className="text-[15px] font-semibold leading-snug line-clamp-1 group-hover:underline underline-offset-4 m-0"
+          style={{ color: isDark ? '#ffffff' : '#080808' }}
+        >
           {product.title}
         </h3>
 
-        <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-          <span className="text-[15px] font-bold text-[#080808] tabular-nums">
+        <div className="mt-1 flex items-baseline gap-2 flex-wrap">
+          <span
+            className="text-[15.5px] font-bold tabular-nums"
+            style={{ color: isDark ? '#ffffff' : '#080808' }}
+          >
             {formatPrice(price)}
           </span>
           {hasDiscount && oldPrice && (
-            <span className="text-xs text-[#7a7a7a] line-through tabular-nums">
+            <span
+              className="text-xs line-through tabular-nums"
+              style={{ color: isDark ? '#6e6e73' : '#7a7a7a' }}
+            >
               {formatPrice(oldPrice)}
             </span>
           )}
@@ -162,13 +183,21 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
           style={{ background: 'none', border: 'none', padding: 0, cursor: adding ? 'default' : 'pointer' }}
         >
           <span
-            className={`mt-3 w-full h-10 flex items-center justify-center gap-2 border border-[#080808] text-xs font-semibold tracking-wide transition-colors ${
-              adding
-                ? 'bg-[#f4f4f2] text-[#626262] border-[#cecece]'
-                : 'bg-white text-[#080808] hover:bg-[#080808] hover:text-white'
-            }`}
+            className="mt-3 w-full h-10 rounded-full flex items-center justify-center text-[13px] font-semibold transition-colors"
+            style={
+              isDark
+                ? {
+                    background: adding ? '#1f1f22' : '#121214',
+                    border: '1px solid #2a2a2e',
+                    color: adding ? '#8e8e93' : '#ffffff',
+                  }
+                : {
+                    background: adding ? '#f4f4f2' : '#080808',
+                    border: '1px solid #080808',
+                    color: adding ? '#626262' : '#ffffff',
+                  }
+            }
           >
-            <ShoppingBag size={13} strokeWidth={2} aria-hidden="true" />
             {adding ? 'Ajout...' : 'Ajouter au panier'}
           </span>
         </button>

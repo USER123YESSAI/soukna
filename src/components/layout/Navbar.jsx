@@ -4,12 +4,14 @@ import { useCart } from '../../contexts/CartContext';
 import { useState, useEffect } from 'react';
 import { messageService } from '../../services/messageService';
 import NotificationCenter from './NotificationCenter';
-import { Menu, X, Search, MessageSquare, User, LogOut, ShoppingBag } from 'lucide-react';
+import { Menu, X, MessageSquare, User, LogOut, ShoppingBag } from 'lucide-react';
 
 const BrandMark = () => (
-  <Link to="/" className="ed-brand-link" aria-label="Soukna Accueil">
-    <img src="/soukna-mark.svg" alt="" width="28" height="28" className="ed-brand-mark" />
-    <span className="ed-brand-text">SOUKNA</span>
+  <Link to="/" className="dk-brand-link" aria-label="Soukna Accueil">
+    <img src="/soukna-mark.svg" alt="" width="28" height="28" className="dk-brand-mark" />
+    <span className="dk-brand-text">
+      soukna<span style={{ color: '#ff6b4a' }}>.</span>
+    </span>
   </Link>
 );
 
@@ -33,43 +35,39 @@ function PublicNavbar({ menuOpen, setMenuOpen }) {
   }, [location.pathname, setMenuOpen]);
 
   return (
-    <header className={`ed-header ${isScrolled ? 'ed-header-scrolled' : ''}`}>
-      <div className="ed-header-inner">
-        <div className="ed-header-left">
+    <header className={`dk-header ${isScrolled ? 'dk-header-scrolled' : ''}`}>
+      <div className="dk-header-inner">
+        <div className="dk-header-left">
           <BrandMark />
         </div>
 
-        <nav className="ed-header-nav ed-desktop-only" aria-label="Navigation principale">
-          <NavLink to="/" end className={({ isActive }) => `ed-nav-link ${isActive ? 'is-active' : ''}`}>
+        <nav className="dk-header-nav dk-desktop-only" aria-label="Navigation principale">
+          <NavLink to="/" end className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
             Accueil
           </NavLink>
-          <NavLink to="/products" className={({ isActive }) => `ed-nav-link ${isActive ? 'is-active' : ''}`}>
+          <NavLink to="/products" className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
             Catalogue
           </NavLink>
-          <NavLink to="/products?discount=true" className="ed-nav-link">
+          <NavLink to="/products?discount=true" className="dk-nav-link">
             Promos
+          </NavLink>
+          <NavLink to="/search" className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
+            Recherche
           </NavLink>
         </nav>
 
-        <div className="ed-header-right">
-          <Link to="/search" className="ed-icon-link ed-desktop-only" aria-label="Rechercher">
-            <Search size={18} strokeWidth={1.8} />
-            <span className="ed-search-label">Recherche</span>
-          </Link>
-          <NavLink to="/login" className={({ isActive }) => `ed-nav-link ed-desktop-only ${isActive ? 'is-active' : ''}`}>
+        <div className="dk-header-right">
+          <NavLink to="/login" className={({ isActive }) => `dk-nav-link dk-desktop-only ${isActive ? 'is-active' : ''}`}>
             Connexion
           </NavLink>
-          <Link to="/register" className="ed-cta-btn ed-desktop-only">
+          <Link to="/register" className="dk-cta-pill dk-desktop-only">
             S&apos;inscrire
           </Link>
 
-          <Link to="/search" className="ed-mobile-icon ed-mobile-only" aria-label="Rechercher">
-            <Search size={20} strokeWidth={1.8} />
-          </Link>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="ed-mobile-icon ed-mobile-only"
+            className="dk-mobile-icon dk-mobile-only"
             aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-expanded={menuOpen}
           >
@@ -79,26 +77,26 @@ function PublicNavbar({ menuOpen, setMenuOpen }) {
       </div>
 
       {menuOpen && (
-        <div className="ed-drawer">
-          <nav className="ed-drawer-nav" aria-label="Menu mobile">
-            <NavLink to="/" end className={({ isActive }) => `ed-drawer-link ${isActive ? 'is-active' : ''}`}>
+        <div className="dk-drawer">
+          <nav className="dk-drawer-nav" aria-label="Menu mobile">
+            <NavLink to="/" end className={({ isActive }) => `dk-drawer-link ${isActive ? 'is-active' : ''}`}>
               Accueil
             </NavLink>
-            <NavLink to="/products" className={({ isActive }) => `ed-drawer-link ${isActive ? 'is-active' : ''}`}>
+            <NavLink to="/products" className={({ isActive }) => `dk-drawer-link ${isActive ? 'is-active' : ''}`}>
               Catalogue
             </NavLink>
-            <NavLink to="/products?discount=true" className="ed-drawer-link">
+            <NavLink to="/products?discount=true" className="dk-drawer-link">
               Promos
             </NavLink>
-            <NavLink to="/search" className="ed-drawer-link">
+            <NavLink to="/search" className="dk-drawer-link">
               Recherche
             </NavLink>
           </nav>
-          <div className="ed-drawer-actions">
-            <Link to="/login" className="figma-btn-white" style={{ width: '100%' }}>
+          <div className="dk-drawer-actions">
+            <Link to="/login" className="dk-drawer-btn-secondary">
               Connexion
             </Link>
-            <Link to="/register" className="figma-btn-dark" style={{ width: '100%' }}>
+            <Link to="/register" className="dk-drawer-btn-primary">
               S&apos;inscrire
             </Link>
           </div>
@@ -124,49 +122,49 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
   }, [location.pathname, setMenuOpen]);
 
   return (
-    <header className={`ed-header ${isScrolled ? 'ed-header-scrolled' : ''}`}>
-      <div className="ed-header-inner">
-        <div className="ed-header-left">
+    <header className={`dk-header ${isScrolled ? 'dk-header-scrolled' : ''}`}>
+      <div className="dk-header-inner">
+        <div className="dk-header-left">
           <BrandMark />
         </div>
 
-        <nav className="ed-header-nav ed-desktop-only" aria-label="Navigation principale">
-          <NavLink to="/" end className={({ isActive }) => `ed-nav-link ${isActive ? 'is-active' : ''}`}>
+        <nav className="dk-header-nav dk-desktop-only" aria-label="Navigation principale">
+          <NavLink to="/" end className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
             Accueil
           </NavLink>
-          <NavLink to="/products" className={({ isActive }) => `ed-nav-link ${isActive ? 'is-active' : ''}`}>
+          <NavLink to="/products" className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
             Catalogue
           </NavLink>
-          <NavLink to={dashboardLink} className={({ isActive }) => `ed-nav-link ${isActive ? 'is-active' : ''}`}>
+          <NavLink to={dashboardLink} className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
             {dashboardLabel}
           </NavLink>
         </nav>
 
-        <div className="ed-header-right">
+        <div className="dk-header-right">
           {isBuyer && (
-            <Link to="/buyer/cart" className="ed-icon-link" aria-label="Voir mon panier">
+            <Link to="/buyer/cart" className="dk-icon-link" aria-label="Voir mon panier">
               <ShoppingBag size={18} strokeWidth={1.8} />
-              <span className="ed-desktop-only" style={{ fontVariantNumeric: 'tabular-nums' }}>
+              <span className="dk-desktop-only" style={{ fontVariantNumeric: 'tabular-nums' }}>
                 Panier ({itemCount})
               </span>
-              {itemCount > 0 && <span className="ed-mobile-only ed-count-dot">{itemCount > 9 ? '9+' : itemCount}</span>}
+              {itemCount > 0 && <span className="dk-mobile-only dk-count-dot">{itemCount > 9 ? '9+' : itemCount}</span>}
             </Link>
           )}
 
-          <div className="ed-desktop-only" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <div className="dk-desktop-only" style={{ display: 'inline-flex', alignItems: 'center', color: '#ffffff' }}>
             <NotificationCenter />
           </div>
 
-          <Link to={messagesLink} className="ed-icon-link ed-desktop-only" aria-label="Messages" style={{ position: 'relative' }}>
+          <Link to={messagesLink} className="dk-icon-link dk-desktop-only" aria-label="Messages" style={{ position: 'relative' }}>
             <MessageSquare size={18} strokeWidth={1.8} />
-            {unreadCount > 0 && <span className="ed-count-dot">{unreadCount > 9 ? '9+' : unreadCount}</span>}
+            {unreadCount > 0 && <span className="dk-count-dot">{unreadCount > 9 ? '9+' : unreadCount}</span>}
           </Link>
 
-          <div style={{ position: 'relative' }} className="ed-desktop-only">
+          <div style={{ position: 'relative' }} className="dk-desktop-only">
             <button
               type="button"
               onClick={() => setProfileMenuOpen((v) => !v)}
-              className="ed-avatar-btn"
+              className="dk-avatar-btn"
               aria-label="Menu profil"
               aria-expanded={profileMenuOpen}
             >
@@ -174,20 +172,20 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
             </button>
 
             {profileMenuOpen && (
-              <div className="ed-dropdown">
-                <div className="ed-dropdown-head">
-                  <div className="ed-dropdown-name">{user?.name}</div>
-                  <div className="ed-dropdown-email">{user?.email}</div>
-                  <span className="ed-dropdown-role">{roleLabel}</span>
+              <div className="dk-dropdown">
+                <div className="dk-dropdown-head">
+                  <div className="dk-dropdown-name">{user?.name}</div>
+                  <div className="dk-dropdown-email">{user?.email}</div>
+                  <span className="dk-dropdown-role">{roleLabel}</span>
                 </div>
-                <div className="ed-dropdown-list">
-                  <Link to={dashboardLink} className="ed-dropdown-item">
+                <div className="dk-dropdown-list">
+                  <Link to={dashboardLink} className="dk-dropdown-item">
                     <User size={15} /> {dashboardLabel}
                   </Link>
-                  <Link to="/profile" className="ed-dropdown-item">
+                  <Link to="/profile" className="dk-dropdown-item">
                     <User size={15} /> Mon profil
                   </Link>
-                  <button type="button" onClick={logout} className="ed-dropdown-item ed-dropdown-danger">
+                  <button type="button" onClick={logout} className="dk-dropdown-item dk-dropdown-danger">
                     <LogOut size={15} /> Déconnexion
                   </button>
                 </div>
@@ -198,7 +196,7 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="ed-mobile-icon ed-mobile-only"
+            className="dk-mobile-icon dk-mobile-only"
             aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-expanded={menuOpen}
           >
@@ -208,30 +206,30 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
       </div>
 
       {menuOpen && (
-        <div className="ed-drawer">
-          <div style={{ paddingBottom: 14, marginBottom: 10, borderBottom: '1px solid var(--rule)' }}>
-            <div style={{ fontWeight: 700, fontSize: 15 }}>{user?.name}</div>
-            <div style={{ fontSize: 13, color: 'var(--muted)' }}>{user?.email} · {roleLabel}</div>
+        <div className="dk-drawer">
+          <div style={{ paddingBottom: 14, marginBottom: 10, borderBottom: '1px solid #242427' }}>
+            <div style={{ fontWeight: 700, fontSize: 15, color: '#ffffff' }}>{user?.name}</div>
+            <div style={{ fontSize: 13, color: '#9a9a9f' }}>{user?.email} · {roleLabel}</div>
           </div>
-          <nav className="ed-drawer-nav" aria-label="Menu mobile">
-            <NavLink to="/" end className={({ isActive }) => `ed-drawer-link ${isActive ? 'is-active' : ''}`}>
+          <nav className="dk-drawer-nav" aria-label="Menu mobile">
+            <NavLink to="/" end className={({ isActive }) => `dk-drawer-link ${isActive ? 'is-active' : ''}`}>
               Accueil
             </NavLink>
-            <NavLink to="/products" className={({ isActive }) => `ed-drawer-link ${isActive ? 'is-active' : ''}`}>
+            <NavLink to="/products" className={({ isActive }) => `dk-drawer-link ${isActive ? 'is-active' : ''}`}>
               Catalogue
             </NavLink>
-            <NavLink to={dashboardLink} className={({ isActive }) => `ed-drawer-link ${isActive ? 'is-active' : ''}`}>
+            <NavLink to={dashboardLink} className={({ isActive }) => `dk-drawer-link ${isActive ? 'is-active' : ''}`}>
               {dashboardLabel}
             </NavLink>
-            <NavLink to={messagesLink} className="ed-drawer-link">
+            <NavLink to={messagesLink} className="dk-drawer-link">
               Messages {unreadCount > 0 ? `(${unreadCount})` : ''}
             </NavLink>
-            <NavLink to="/profile" className="ed-drawer-link">
+            <NavLink to="/profile" className="dk-drawer-link">
               Mon profil
             </NavLink>
           </nav>
-          <div className="ed-drawer-actions">
-            <button type="button" onClick={logout} className="figma-btn-white" style={{ width: '100%', color: 'var(--red)', borderColor: 'var(--red)' }}>
+          <div className="dk-drawer-actions">
+            <button type="button" onClick={logout} className="dk-drawer-btn-secondary" style={{ color: '#ff6b4a', borderColor: '#ff6b4a' }}>
               <LogOut size={16} /> Déconnexion
             </button>
           </div>
@@ -279,320 +277,337 @@ export default function Navbar() {
       )}
       <style>{`
         html {
-          scroll-padding-top: calc(var(--bar) + 12px);
+          scroll-padding-top: 80px;
         }
 
-        .ed-header {
+        .dk-header {
           position: sticky;
           top: 0;
           z-index: 50;
-          background: var(--paper);
-          border-bottom: 1px solid var(--rule);
+          background: rgba(0, 0, 0, 0.92);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border-bottom: 1px solid #18181b;
           transition: border-color 0.2s ease;
         }
 
-        .ed-header-scrolled {
-          border-bottom-color: var(--ink);
+        .dk-header-scrolled {
+          border-bottom-color: #2e2e32;
         }
 
-        .ed-header-inner {
+        .dk-header-inner {
+          max-width: 1360px;
+          margin: 0 auto;
           padding: 0 var(--edge);
-          height: var(--bar);
+          height: 68px;
           display: grid;
           grid-template-columns: 1fr auto 1fr;
           align-items: center;
           gap: 16px;
         }
 
-        .ed-header-left {
+        .dk-header-left {
           display: flex;
           align-items: center;
           justify-content: flex-start;
         }
 
-        .ed-brand-link {
+        .dk-brand-link {
           display: inline-flex;
           align-items: center;
           gap: 10px;
           text-decoration: none;
-          color: var(--ink);
+          color: #ffffff;
           min-height: 44px;
         }
 
-        .ed-brand-mark {
+        .dk-brand-mark {
           width: 28px;
           height: 28px;
           display: block;
+          border-radius: 6px;
           flex-shrink: 0;
         }
 
-        .ed-brand-text {
+        .dk-brand-text {
           font-family: 'Archivo', sans-serif;
-          font-weight: 900;
-          font-size: 18px;
-          letter-spacing: -0.06em;
+          font-weight: 800;
+          font-size: 19px;
+          letter-spacing: -0.04em;
           line-height: 1;
+          color: #ffffff;
         }
 
-        .ed-header-nav {
+        .dk-header-nav {
           display: flex;
           align-items: center;
-          gap: clamp(18px, 2.4vw, 38px);
+          gap: clamp(18px, 2.5vw, 34px);
         }
 
-        .ed-header-right {
+        .dk-header-right {
           display: flex;
           align-items: center;
           justify-content: flex-end;
-          gap: clamp(10px, 1.4vw, 22px);
+          gap: clamp(12px, 1.5vw, 22px);
         }
 
-        .ed-nav-link {
+        .dk-nav-link {
           position: relative;
           display: inline-flex;
           align-items: center;
-          min-height: 44px;
-          font-size: 14.5px;
-          font-weight: 560;
-          letter-spacing: -0.025em;
-          color: var(--ink);
-          text-decoration: none;
+          min-height: 40px;
+          font-size: 13.5px;
+          font-weight: 500;
+          color: #d4d4d8;
+          text-decoration: underline;
+          text-decoration-color: rgba(255, 255, 255, 0.25);
+          text-underline-offset: 4px;
           white-space: nowrap;
+          transition: color 0.15s ease, text-decoration-color 0.15s ease;
         }
 
-        .ed-nav-link::after {
-          content: '';
-          position: absolute;
-          bottom: 10px;
-          left: 0;
-          width: 100%;
-          height: 1.5px;
-          background: var(--ink);
-          transform: scaleX(0);
-          transform-origin: right;
-          transition: transform 0.35s var(--curve);
+        .dk-nav-link:hover,
+        .dk-nav-link.is-active {
+          color: #ffffff;
+          text-decoration-color: #ffffff;
         }
 
-        .ed-nav-link:hover::after,
-        .ed-nav-link.is-active::after {
-          transform: scaleX(1);
-          transform-origin: left;
-        }
-
-        .ed-nav-link.is-active {
-          font-weight: 700;
-        }
-
-        .ed-icon-link {
+        .dk-icon-link {
           position: relative;
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          min-height: 44px;
-          font-size: 14px;
-          font-weight: 560;
-          color: var(--ink);
+          min-height: 40px;
+          font-size: 13.5px;
+          font-weight: 500;
+          color: #e4e4e7;
           text-decoration: none;
           white-space: nowrap;
         }
 
-        .ed-icon-link:hover {
-          color: var(--muted);
+        .dk-icon-link:hover {
+          color: #ffffff;
         }
 
-        .ed-cta-btn {
+        .dk-cta-pill {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          min-height: 38px;
-          padding: 0 18px;
-          background: var(--ink);
-          color: #ffffff;
+          height: 38px;
+          padding: 0 20px;
+          border-radius: 999px;
+          background: #ffffff;
+          color: #000000;
           font-size: 13.5px;
           font-weight: 600;
-          letter-spacing: -0.015em;
           text-decoration: none;
-          transition: background-color 0.2s ease;
+          transition: background-color 0.2s ease, transform 0.15s ease;
           white-space: nowrap;
         }
 
-        .ed-cta-btn:hover {
-          background: #2c2c2b;
+        .dk-cta-pill:hover {
+          background: #e5e5e5;
+          transform: translateY(-1px);
         }
 
-        .ed-count-dot {
+        .dk-count-dot {
           position: absolute;
-          top: 6px;
+          top: 4px;
           right: -8px;
           min-width: 16px;
           height: 16px;
           padding: 0 4px;
-          background: var(--red);
-          color: #ffffff;
+          border-radius: 999px;
+          background: #ff6b4a;
+          color: #000000;
           font-size: 10px;
-          font-weight: 700;
+          font-weight: 800;
           display: flex;
           align-items: center;
           justify-content: center;
           line-height: 1;
         }
 
-        .ed-avatar-btn {
+        .dk-avatar-btn {
           width: 34px;
           height: 34px;
-          background: var(--ink);
-          color: #ffffff;
+          border-radius: 999px;
+          background: #ffffff;
+          color: #000000;
           border: none;
-          font-weight: 700;
+          font-weight: 800;
           font-size: 13px;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          transition: background-color 0.2s ease;
         }
 
-        .ed-avatar-btn:hover {
-          background: var(--red);
-        }
-
-        .ed-dropdown {
+        .dk-dropdown {
           position: absolute;
           top: calc(100% + 10px);
           right: 0;
           width: 240px;
-          background: var(--paper);
-          border: 1px solid var(--ink);
+          background: #0e0e0f;
+          border: 1px solid #28282b;
+          border-radius: 16px;
+          overflow: hidden;
           z-index: 100;
         }
 
-        .ed-dropdown-head {
+        .dk-dropdown-head {
           padding: 14px 16px;
-          border-bottom: 1px solid var(--rule);
-          background: var(--light);
+          border-bottom: 1px solid #242427;
+          background: #141416;
         }
 
-        .ed-dropdown-name {
+        .dk-dropdown-name {
           font-size: 14px;
           font-weight: 700;
-          color: var(--ink);
+          color: #ffffff;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
 
-        .ed-dropdown-email {
+        .dk-dropdown-email {
           font-size: 12px;
-          color: var(--muted);
+          color: #9a9a9f;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
 
-        .ed-dropdown-role {
+        .dk-dropdown-role {
           display: inline-block;
           margin-top: 8px;
-          padding: 2px 8px;
-          background: var(--ink);
-          color: #ffffff;
+          padding: 2px 10px;
+          border-radius: 999px;
+          background: #ffffff;
+          color: #000000;
           font-size: 10px;
           font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.06em;
         }
 
-        .ed-dropdown-list {
+        .dk-dropdown-list {
           display: flex;
           flex-direction: column;
+          padding: 6px;
         }
 
-        .ed-dropdown-item {
+        .dk-dropdown-item {
           display: flex;
           align-items: center;
           gap: 10px;
-          padding: 11px 16px;
+          padding: 10px 12px;
+          border-radius: 10px;
           font-size: 13.5px;
-          font-weight: 560;
-          color: var(--ink);
+          font-weight: 500;
+          color: #e4e4e7;
           text-decoration: none;
           background: transparent;
           border: none;
-          border-bottom: 1px solid var(--light);
           width: 100%;
           text-align: left;
           cursor: pointer;
           font-family: inherit;
         }
 
-        .ed-dropdown-item:hover {
-          background: var(--light);
+        .dk-dropdown-item:hover {
+          background: #1c1c1f;
+          color: #ffffff;
         }
 
-        .ed-dropdown-danger {
-          color: var(--red);
-          border-bottom: none;
+        .dk-dropdown-danger {
+          color: #ff6b4a;
         }
 
-        .ed-mobile-only {
+        .dk-mobile-only {
           display: none;
         }
 
-        .ed-mobile-icon {
+        .dk-mobile-icon {
           align-items: center;
           justify-content: center;
           width: 40px;
           height: 40px;
-          color: var(--ink);
+          color: #ffffff;
           background: transparent;
           border: none;
           cursor: pointer;
-          text-decoration: none;
           padding: 0;
         }
 
-        .ed-drawer {
-          border-top: 1px solid var(--ink);
-          background: var(--paper);
+        .dk-drawer {
+          border-top: 1px solid #242427;
+          background: #0a0a0b;
           padding: 18px var(--edge) 24px;
         }
 
-        .ed-drawer-nav {
+        .dk-drawer-nav {
           display: flex;
           flex-direction: column;
         }
 
-        .ed-drawer-link {
+        .dk-drawer-link {
           display: flex;
           align-items: center;
-          min-height: 52px;
-          font-size: 24px;
+          min-height: 48px;
+          font-size: 18px;
           font-weight: 600;
-          letter-spacing: -0.04em;
-          color: var(--ink);
+          color: #d4d4d8;
           text-decoration: none;
-          border-bottom: 1px solid var(--rule);
+          border-bottom: 1px solid #1e1e21;
         }
 
-        .ed-drawer-link.is-active {
-          color: var(--red);
+        .dk-drawer-link.is-active {
+          color: #ff6b4a;
         }
 
-        .ed-drawer-actions {
-          margin-top: 20px;
+        .dk-drawer-actions {
+          margin-top: 18px;
           display: flex;
           flex-direction: column;
           gap: 10px;
         }
 
+        .dk-drawer-btn-primary,
+        .dk-drawer-btn-secondary {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 44px;
+          border-radius: 999px;
+          font-size: 14px;
+          font-weight: 600;
+          text-decoration: none;
+          cursor: pointer;
+          font-family: inherit;
+        }
+
+        .dk-drawer-btn-primary {
+          background: #ffffff;
+          color: #000000;
+          border: none;
+        }
+
+        .dk-drawer-btn-secondary {
+          background: #141416;
+          color: #ffffff;
+          border: 1px solid #2c2c30;
+        }
+
         @media (max-width: 860px) {
-          .ed-header-inner {
+          .dk-header-inner {
             display: flex;
             justify-content: space-between;
           }
-          .ed-desktop-only {
+          .dk-desktop-only {
             display: none !important;
           }
-          .ed-mobile-only {
+          .dk-mobile-only {
             display: inline-flex !important;
           }
         }

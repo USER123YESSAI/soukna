@@ -1,39 +1,39 @@
 @import 'tailwindcss';
 
 :root {
-  /* Editorial Fashion Template Tokens (OUTNOON -> SOUKNA) */
-  --edge: clamp(14px, 1.8vw, 40px);
-  --gutter: clamp(8px, 0.7vw, 16px);
-  --column: clamp(56px, 7vw, 132px);
-  --bar: clamp(56px, 4.4vw, 80px);
+  /* Editorial Palette (light default for internal & dashboard pages) */
+  --edge: clamp(16px, 2.2vw, 40px);
+  --gutter: clamp(10px, 1vw, 18px);
+  --column: clamp(48px, 6vw, 96px);
+  --bar: 68px;
   --paper: #ffffff;
   --ink: #080808;
-  --light: #f1f1f1;
+  --light: #f4f4f2;
   --muted: #626262;
-  --rule: #cecece;
-  --red: #e12a12;
+  --rule: #e0e0dc;
+  --red: #ff6b4a;
   --curve: cubic-bezier(0.2, 0.75, 0.18, 1);
 
-  /* Legacy aliases mapped to the editorial palette */
+  /* Legacy aliases */
   --primary: #080808;
   --primary-dark: #262626;
-  --primary-light: #f1f1f1;
-  --primary-glow: rgba(8, 8, 8, 0.12);
-  --accent: #e12a12;
+  --primary-light: #f4f4f2;
+  --primary-glow: rgba(255, 107, 74, 0.18);
+  --accent: #ff6b4a;
   --surface: #ffffff;
-  --surface-2: #ffffff;
-  --surface-3: #f1f1f1;
-  --border: #cecece;
+  --surface-2: #f8f8f6;
+  --surface-3: #f1f1ef;
+  --border: #e0e0dc;
   --border-hover: #080808;
   --text: #080808;
   --text-muted: #626262;
-  --success: #0f766e;
-  --warning: #b45309;
+  --success: #065f46;
+  --warning: #92400e;
   --danger: #e12a12;
-  --radius-sm: 0px;
-  --radius: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
   --shadow-xs: none;
   --shadow-sm: none;
   --shadow: none;
