@@ -8,16 +8,18 @@ import StatusBadge from '../components/ui/StatusBadge';
 import InlineChat from '../components/messages/InlineChat';
 import { formatPrice, formatDate, getErrorMessage } from '../services/api';
 import toast from 'react-hot-toast';
-import { ArrowLeft, Star, Printer, XCircle, MessageSquare, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Star, Printer, XCircle, MessageSquare, ChevronDown, Check, Truck, PackageCheck } from 'lucide-react';
+import Button from '../components/ui/Button';
 
 
 function OrderDetail({ backTo = '/buyer/orders' }) {
   const { id } = useParams();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [openChats, setOpenChats] = useState({}); // { sellerId: true/false }
+  const [openChats, setOpenChats] = useState({}); // { targetId: true/false }
   const [printingInvoice, setPrintingInvoice] = useState(false);
+  const [updatingStatus, setUpdatingStatus] = useState(null);
 
   const load = () => {
     orderService
@@ -64,6 +66,20 @@ function OrderDetail({ backTo = '/buyer/orders' }) {
     }
   };
 
+  const handleStatusChange = async (nextStatus) => {
+    if (nextStatus === 'cancelled' && !window.confirm('Annuler cette commande ?')) return;
+    setUpdatingStatus(nextStatus);
+    try {
+      await orderService.updateStatus(id, nextStatus);
+      toast.success('Statut mis à jour');
+      load();
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setUpdatingStatus(null);
+    }
+  };
+
   // Extraire les vendeurs uniques de la commande
   const uniqueSellers = useMemo(() => {
     if (!order?.items) return [];
@@ -90,6 +106,11 @@ function OrderDetail({ backTo = '/buyer/orders' }) {
 
   if (!order) return <p>Commande introuvable.</p>;
 
+  const isSellerView = backTo.startsWith('/seller') || (user?.role === 'seller' && order.buyer?.id !== user?.id);
+  const chatTargets = isSellerView
+    ? (order.buyer && order.buyer.id !== user?.id ? [order.buyer] : [])
+    : uniqueSellers.filter((s) => s.id !== user?.id);
+
   return (
     <div className="mx-auto max-w-2xl">
       <Link to={backTo} className="inline-flex items-center gap-1.5 text-sm text-indigo-600 hover:underline">
@@ -101,6 +122,11 @@ function OrderDetail({ backTo = '/buyer/orders' }) {
           <StatusBadge status={order.status} />
         </div>
         <p className="mt-1 text-sm text-slate-500">{formatDate(order.created_at)}</p>
+        {isSellerView && order.buyer && (
+          <p className="mt-1 text-sm text-slate-600">
+            Acheteur : <strong className="text-slate-900">{order.buyer.name}</strong>
+          </p>
+        )}
 
         <div className="mt-6 space-y-3">
           {order.items?.map((item) => (
@@ -115,11 +141,11 @@ function OrderDetail({ backTo = '/buyer/orders' }) {
                 <p className="text-sm text-slate-500">
                   {item.quantity} × {formatPrice(item.unit_price)}
                 </p>
-                {item.seller && <p className="text-xs text-slate-400">Vendeur : {item.seller.name}</p>}
+                {!isSellerView && item.seller && <p className="text-xs text-slate-400">Vendeur : {item.seller.name}</p>}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
                 <p className="font-medium" style={{ margin: 0 }}>{formatPrice(item.subtotal)}</p>
-                {item.product?.id && (
+                {!isSellerView && item.product?.id && (
                   <Link
                     to={`/products/${item.product.id}#reviews-section`}
                     style={{
@@ -189,56 +215,91 @@ function OrderDetail({ backTo = '/buyer/orders' }) {
           {order.notes && <p className="mt-2 text-xs text-slate-600"><strong>Note :</strong> {order.notes}</p>}
         </div>
 
-        {order.status === 'pending' && (
-          <button
-            type="button"
-            onClick={handleCancel}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
-          >
-            <XCircle size={15} />
-            Annuler la commande
-          </button>
+        {isSellerView ? (
+          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500 mr-1">Changer statut :</span>
+            {[
+              { key: 'confirmed', label: 'Confirmer', icon: <Check size={13} /> },
+              { key: 'shipped', label: 'Expédier', icon: <Truck size={13} /> },
+              { key: 'delivered', label: 'Livrer', icon: <PackageCheck size={13} /> },
+            ].map(({ key, label, icon }) => {
+              const isCurrent = order.status === key;
+              return (
+                <Button
+                  key={key}
+                  variant={isCurrent ? 'primary' : 'secondary'}
+                  size="sm"
+                  iconLeft={icon}
+                  disabled={isCurrent || order.status === 'cancelled' || order.status === 'delivered'}
+                  loading={updatingStatus === key}
+                  onClick={() => handleStatusChange(key)}
+                >
+                  {label}
+                </Button>
+              );
+            })}
+            {(order.status === 'pending' || order.status === 'confirmed') && (
+              <Button
+                variant="danger"
+                size="sm"
+                iconLeft={<XCircle size={13} />}
+                loading={updatingStatus === 'cancelled'}
+                onClick={() => handleStatusChange('cancelled')}
+              >
+                Annuler
+              </Button>
+            )}
+          </div>
+        ) : (
+          order.status === 'pending' && (
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+            >
+              <XCircle size={15} />
+              Annuler la commande
+            </button>
+          )
         )}
       </div>
 
-      {/* ── Messagerie avec le(s) vendeur(s) ── */}
-      {isAuthenticated && uniqueSellers.length > 0 && (
+      {/* ── Messagerie avec l'acheteur (vue vendeur) ou le(s) vendeur(s) (vue acheteur) ── */}
+      {isAuthenticated && chatTargets.length > 0 && (
         <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {uniqueSellers.map(seller => (
-            <div key={seller.id}>
+          {chatTargets.map(target => (
+            <div key={target.id}>
               {/* Bouton toggle */}
               <button
                 type="button"
-                onClick={() => toggleChat(seller.id)}
+                onClick={() => toggleChat(target.id)}
                 style={{
                   width: '100%', padding: '12px 16px',
-                  borderRadius: openChats[seller.id] ? '14px 14px 0 0' : 14,
+                  borderRadius: openChats[target.id] ? '14px 14px 0 0' : 14,
                   border: '1px solid var(--border-color)',
-                  borderBottom: openChats[seller.id] ? 'none' : '1px solid var(--border-color)',
-                  background: openChats[seller.id] ? '#f8fafc' : 'white',
+                  borderBottom: openChats[target.id] ? 'none' : '1px solid var(--border-color)',
+                  background: openChats[target.id] ? 'var(--surface-alt)' : 'var(--surface)',
                   cursor: 'pointer', fontFamily: 'inherit',
                   display: 'flex', alignItems: 'center', gap: 10,
                   transition: 'all .15s',
                 }}
-                onMouseEnter={e => { if (!openChats[seller.id]) e.currentTarget.style.borderColor = '#6366f1'; }}
-                onMouseLeave={e => { if (!openChats[seller.id]) e.currentTarget.style.borderColor = 'var(--border)'; }}
               >
                 <MessageSquare size={18} className="text-indigo-600 shrink-0" />
                 <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--fg)' }}>
-                  Contacter {seller.name}
+                  Contacter {target.name}{isSellerView ? ' (acheteur)' : ''}
                 </span>
-                <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', color: 'var(--fg-muted)', transition: 'transform .2s', transform: openChats[seller.id] ? 'rotate(180deg)' : 'rotate(0)' }}>
+                <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', color: 'var(--fg-muted)', transition: 'transform .2s', transform: openChats[target.id] ? 'rotate(180deg)' : 'rotate(0)' }}>
                   <ChevronDown size={16} />
                 </span>
               </button>
 
               {/* Chat inline */}
-              {openChats[seller.id] && (
+              {openChats[target.id] && (
                 <div style={{ borderRadius: '0 0 14px 14px', overflow: 'hidden', marginTop: -1 }}>
                   <InlineChat
-                    recipientId={seller.id}
-                    recipientName={seller.name}
-                    title={`Discussion avec ${seller.name}`}
+                    recipientId={target.id}
+                    recipientName={target.name}
+                    title={`Commande ${order.order_number} · ${target.name}`}
                     maxHeight={300}
                   />
                 </div>

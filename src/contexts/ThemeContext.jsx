@@ -10,7 +10,7 @@ function readInitialTheme() {
   } catch {
     /* ignore */
   }
-  return 'dark';
+  return 'light';
 }
 
 export function ThemeProvider({ children }) {
@@ -54,8 +54,8 @@ export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) {
     return {
-      theme: 'dark',
-      isDark: true,
+      theme: 'light',
+      isDark: false,
       setTheme: () => {},
       toggleTheme: () => {},
     };
