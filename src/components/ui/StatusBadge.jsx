@@ -1,34 +1,38 @@
 const MAP = {
-  pending:   { label: 'En attente', color: '#f59e0b', bg: '#fffbeb' },
-  confirmed: { label: 'Confirmée',  color: '#3b82f6', bg: '#eff6ff' },
-  processing: { label: 'En cours', color: '#6366f1', bg: '#eef2ff' },
-  shipped:   { label: 'Expédiée',   color: '#8b5cf6', bg: '#f5f3ff' },
-  delivered: { label: 'Livrée',     color: '#10b981', bg: '#f0fdf4' },
-  cancelled: { label: 'Annulée',    color: '#ef4444', bg: '#fef2f2' },
-  published: { label: 'Publié',     color: '#10b981', bg: '#f0fdf4' },
-  draft:     { label: 'Brouillon',  color: '#64748b', bg: '#f8fafc' },
-  sold:      { label: 'Vendu',      color: '#6366f1', bg: '#eef2ff' },
-  inactive:  { label: 'Inactif',    color: '#94a3b8', bg: '#f8fafc' },
-  active:    { label: 'Actif',      color: '#10b981', bg: '#f0fdf4' },
-  suspended: { label: 'Suspendu',   color: '#ef4444', bg: '#fef2f2' },
+  pending:    { label: 'En attente', color: '#92400e', bg: '#fef3c7', border: '#fde68a' },
+  confirmed:  { label: 'Confirmée',  color: '#080808', bg: '#f1f1f1', border: '#cecece' },
+  processing: { label: 'En cours',   color: '#080808', bg: '#f1f1f1', border: '#080808' },
+  shipped:    { label: 'Expédiée',   color: '#1e3a8a', bg: '#eff6ff', border: '#bfdbfe' },
+  delivered:  { label: 'Livrée',     color: '#065f46', bg: '#ecfdf5', border: '#a7f3d0' },
+  cancelled:  { label: 'Annulée',    color: '#b91c1c', bg: '#fff5f4', border: '#fecaca' },
+  published:  { label: 'Publié',     color: '#065f46', bg: '#ecfdf5', border: '#a7f3d0' },
+  draft:      { label: 'Brouillon',  color: '#626262', bg: '#f5f5f3', border: '#e5e5e2' },
+  sold:       { label: 'Vendu',      color: '#ffffff', bg: '#080808', border: '#080808' },
+  inactive:   { label: 'Inactif',    color: '#626262', bg: '#f5f5f3', border: '#e5e5e2' },
+  active:     { label: 'Actif',      color: '#065f46', bg: '#ecfdf5', border: '#a7f3d0' },
+  suspended:  { label: 'Suspendu',   color: '#e12a12', bg: '#fff5f4', border: '#e12a12' },
 };
 
 export default function StatusBadge({ status }) {
-  const s = MAP[status] ?? { label: status, color: '#64748b', bg: '#f8fafc' };
+  const s = MAP[status] ?? { label: status, color: '#626262', bg: '#f5f5f3', border: '#e5e5e2' };
   return (
     <span
       style={{
-        padding: '3px 10px',
-        borderRadius: 99,
-        fontSize: 11,
+        padding: '3px 9px',
+        borderRadius: 0,
+        fontSize: 10.5,
         fontWeight: 700,
+        textTransform: 'uppercase',
+        letterSpacing: '0.05em',
         color: s.color,
         background: s.bg,
+        border: `1px solid ${s.border}`,
         display: 'inline-block',
+        lineHeight: 1.3,
+        whiteSpace: 'nowrap',
       }}
     >
       {s.label}
     </span>
   );
 }
-
