@@ -5,6 +5,7 @@ import { productService } from '../services/productService';
 import { categoryService } from '../services/categoryService';
 import ProductCard from '../components/products/ProductCard';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
+import RevealSection from '../components/ui/RevealSection';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,8 +13,30 @@ import {
   ShieldCheck,
   Truck,
   MessageSquare,
+  Star,
 } from 'lucide-react';
 import { getCategoryIcon } from '../utils/categoryIcons';
+
+const TESTIMONIALS = [
+  {
+    name: 'Amina K.',
+    city: 'Dakar',
+    quote: 'Interface claire, commande passée en deux minutes et vendeur très réactif dans le chat.',
+    label: 'Acheteuse vérifiée',
+  },
+  {
+    name: 'Moussa D.',
+    city: 'N’Djamena',
+    quote: 'J’ai ouvert ma boutique rapidement et je suis toutes mes commandes depuis un seul espace.',
+    label: 'Vendeur Soukna',
+  },
+  {
+    name: 'Sarah B.',
+    city: 'Lyon',
+    quote: 'Sélection soignée et suivi de livraison lisible à chaque étape. Je recommande sans hésiter.',
+    label: 'Acheteuse vérifiée',
+  },
+];
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -94,7 +117,10 @@ export default function HomePage() {
                 Tout voir <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div
+              className="grid gap-3"
+              style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}
+            >
               {categories.slice(0, 6).map((cat) => (
                 <Link
                   key={cat.id}
@@ -248,7 +274,7 @@ export default function HomePage() {
 
       {/* ── CATÉGORIES / UNIVERS ── */}
       {categories.length > 0 && (
-        <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-16">
+        <RevealSection className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-16">
           <div className="flex items-end justify-between gap-4 mb-5">
             <h2 className="text-lg sm:text-xl font-bold tracking-[-0.03em] text-[#080808] m-0">
               Explorer par univers
@@ -260,7 +286,10 @@ export default function HomePage() {
               Toutes les catégories <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div
+            className="grid gap-3"
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}
+          >
             {categories.slice(0, 6).map((cat) => (
               <Link
                 key={cat.id}
@@ -274,11 +303,11 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </section>
+        </RevealSection>
       )}
 
       {/* ── SÉLECTION DU MOMENT (GRILLE UNIQUE & ÉPURÉE) ── */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
+      <RevealSection className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
         <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-8 border-b border-[#080808]">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#626262] mb-1 m-0">
@@ -314,10 +343,10 @@ export default function HomePage() {
             ))}
           </div>
         )}
-      </section>
+      </RevealSection>
 
       {/* ── SECTION VENDEUR ÉPURÉE & MODERNE ── */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-20 sm:mt-24">
+      <RevealSection className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-20 sm:mt-24">
         <div className="bg-[#0f0f0e] text-[#f7f5ec] px-6 py-12 sm:px-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e12a12] mb-3 m-0">
@@ -353,10 +382,49 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </RevealSection>
+
+      {/* ── AVIS & PREUVE SOCIALE ── */}
+      <RevealSection className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-4 mb-6 border-b border-[#080808]">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#626262] mb-1 m-0">
+              Communauté
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-[#080808] m-0">
+              Ils font confiance à Soukna
+            </h2>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#080808]">
+            <Star size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+            Expérience pensée pour acheteurs &amp; vendeurs
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-[#e5e5e2] divide-y md:divide-y-0 md:divide-x divide-[#e5e5e2] bg-[#f5f5f3]">
+          {TESTIMONIALS.map((t) => (
+            <figure key={t.name} className="p-6 sm:p-8 m-0 flex flex-col justify-between gap-6">
+              <div>
+                <div className="flex items-center gap-1 text-[#080808] mb-4" aria-label="Note 5 sur 5">
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <Star key={s} size={13} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+                  ))}
+                </div>
+                <blockquote className="text-[15px] text-[#080808] leading-relaxed m-0">
+                  “{t.quote}”
+                </blockquote>
+              </div>
+              <figcaption className="pt-4 border-t border-[#deded9] flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#080808]">{t.name} · {t.city}</span>
+                <span className="text-[#626262]">{t.label}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </RevealSection>
 
       {/* ── GARANTIES / ENGAGEMENTS ── */}
-      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-16">
+      <RevealSection className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-16">
         <div className="grid grid-cols-1 md:grid-cols-3 border border-[#e5e5e2] divide-y md:divide-y-0 md:divide-x divide-[#e5e5e2]">
           {[
             {
@@ -382,7 +450,7 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+      </RevealSection>
     </div>
   );
 }

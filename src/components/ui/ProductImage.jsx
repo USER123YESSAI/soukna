@@ -5,13 +5,9 @@ const PLACEHOLDER_SVG =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">` +
-      `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
-      `<stop offset="0" stop-color="#e0e7ff"/>` +
-      `<stop offset="1" stop-color="#f1f5f9"/>` +
-      `</linearGradient></defs>` +
-      `<rect width="160" height="160" rx="24" fill="url(#g)"/>` +
-      `<path d="M32 102 L60 78 L80 96 L104 70 L128 92" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` +
-      `<circle cx="56" cy="56" r="12" fill="#94a3b8"/>` +
+      `<rect width="160" height="160" fill="#f5f5f3"/>` +
+      `<path d="M36 106 L64 78 L84 96 L108 68 L126 88" fill="none" stroke="#c4c4be" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>` +
+      `<circle cx="58" cy="56" r="10" fill="#c4c4be"/>` +
       `</svg>`
   );
 
@@ -66,8 +62,8 @@ export default function ProductImage({
         width: width ?? '100%',
         height: height ?? '100%',
         overflow: 'hidden',
-        borderRadius: style?.borderRadius ?? 12,
-        backgroundColor: '#f1f5f9',
+        borderRadius: style?.borderRadius ?? 0,
+        backgroundColor: '#f5f5f3',
         ...style,
       }}
       className={`product-image-container ${className}`}
