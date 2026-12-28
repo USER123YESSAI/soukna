@@ -7,7 +7,7 @@ import { categoryService } from '../services/categoryService';
 import ProductCard from '../components/products/ProductCard';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import ProductImage from '../components/ui/ProductImage';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageSquare, MapPin, ShieldCheck } from 'lucide-react';
 
 export default function HomePage() {
   const { isAuthenticated, user, isSeller, isAdmin } = useAuth();
@@ -289,6 +289,75 @@ export default function HomePage() {
               ))}
             </div>
           )}
+        </section>
+
+        {/* ── FONCTIONNALITÉS ── */}
+        <section id="fonctionnalites" className="scroll-mt-24 pt-2">
+          <div className="mb-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--accent-coral)' }}>
+              Fonctionnalités
+            </span>
+            <h2 className="text-2xl sm:text-[32px] font-bold tracking-[-0.035em] mt-1 m-0" style={{ color: 'var(--fg)' }}>
+              Pensé pour le commerce local
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                icon: <MessageSquare size={20} strokeWidth={1.9} aria-hidden="true" />,
+                title: 'Chat intégré direct',
+                desc: 'Négociez le prix, la disponibilité et les frais de livraison directement avec le vendeur.',
+              },
+              {
+                icon: <MapPin size={20} strokeWidth={1.9} aria-hidden="true" />,
+                title: 'Livraison flexible',
+                desc: 'Remise en main propre, livraison au quartier ou coursier moto-taxi : vous choisissez.',
+              },
+              {
+                icon: <ShieldCheck size={20} strokeWidth={1.9} aria-hidden="true" />,
+                title: 'Paiement adapté',
+                desc: 'Réglez en espèces à la livraison, via Airtel Money ou Moov Money en toute simplicité.',
+              },
+            ].map((feat) => (
+              <div key={feat.title} className="rounded-[24px] p-6 sm:p-7 flex flex-col gap-3" style={surfaceStyle}>
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center"
+                  style={{ ...statCardStyle, color: 'var(--accent-coral)' }}
+                >
+                  {feat.icon}
+                </div>
+                <h3 className="text-lg font-bold m-0" style={{ color: 'var(--fg)' }}>{feat.title}</h3>
+                <p className="text-sm leading-relaxed m-0" style={{ color: 'var(--fg-muted)' }}>{feat.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── COMMENT ÇA MARCHE ── */}
+        <section id="comment-ca-marche" className="scroll-mt-24 pt-2">
+          <div className="mb-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--accent-coral)' }}>
+              Simple &amp; rapide
+            </span>
+            <h2 className="text-2xl sm:text-[32px] font-bold tracking-[-0.035em] mt-1 m-0" style={{ color: 'var(--fg)' }}>
+              Comment ça marche ?
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              { step: '01', title: 'Trouvez ou publiez', desc: 'Parcourez le catalogue près de chez vous ou ajoutez vos produits en 2 minutes.' },
+              { step: '02', title: 'Discutez par chat', desc: 'Utilisez les messages rapides pour convenir du lieu, de l’heure et de la livraison.' },
+              { step: '03', title: 'Remettez & payez', desc: 'Vérifiez l’article sur place et payez en espèces, Airtel Money ou Moov Money.' },
+            ].map((item) => (
+              <div key={item.step} className="rounded-[24px] p-6 sm:p-7" style={statCardStyle}>
+                <span className="text-xs font-bold tracking-[0.1em] tabular-nums" style={{ color: 'var(--accent-coral)' }}>
+                  ÉTAPE {item.step}
+                </span>
+                <h3 className="text-lg font-bold mt-2 mb-1.5 m-0" style={{ color: 'var(--fg)' }}>{item.title}</h3>
+                <p className="text-sm leading-relaxed m-0" style={{ color: 'var(--fg-muted)' }}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* ── CARTE VENDEUR ── */}

@@ -63,12 +63,12 @@ function PublicNavbar({ menuOpen, setMenuOpen, isDark, toggleTheme }) {
           <NavLink to="/products" className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
             Catalogue
           </NavLink>
-          <NavLink to="/products?discount=true" className="dk-nav-link">
-            Promos
-          </NavLink>
-          <NavLink to="/search" className={({ isActive }) => `dk-nav-link ${isActive ? 'is-active' : ''}`}>
-            Recherche
-          </NavLink>
+          <a href="/#fonctionnalites" className="dk-nav-link">
+            Fonctionnalités
+          </a>
+          <a href="/#comment-ca-marche" className="dk-nav-link">
+            Comment ça marche
+          </a>
         </nav>
 
         <div className="dk-header-right">
@@ -101,9 +101,12 @@ function PublicNavbar({ menuOpen, setMenuOpen, isDark, toggleTheme }) {
             <NavLink to="/products" className={({ isActive }) => `dk-drawer-link ${isActive ? 'is-active' : ''}`}>
               Catalogue
             </NavLink>
-            <NavLink to="/products?discount=true" className="dk-drawer-link">
-              Promos
-            </NavLink>
+            <a href="/#fonctionnalites" className="dk-drawer-link" onClick={() => setMenuOpen(false)}>
+              Fonctionnalités
+            </a>
+            <a href="/#comment-ca-marche" className="dk-drawer-link" onClick={() => setMenuOpen(false)}>
+              Comment ça marche
+            </a>
             <NavLink to="/search" className="dk-drawer-link">
               Recherche
             </NavLink>
