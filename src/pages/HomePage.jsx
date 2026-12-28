@@ -143,23 +143,23 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen pb-14" style={{ background: 'var(--bg)', color: 'var(--fg)' }}>
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-10 sm:space-y-12">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-10 sm:space-y-14">
         {/* ── HERO BENTO ── */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           <div
-            className="lg:col-span-7 rounded-[28px] px-6 py-8 sm:px-10 sm:py-10 flex flex-col justify-center"
+            className="lg:col-span-7 rounded-[28px] px-7 py-10 sm:px-12 sm:py-16 flex flex-col justify-center"
             style={surfaceStyle}
           >
             <div>
               <span
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-5"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-7"
                 style={statCardStyle}
               >
                 <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent-coral)' }} />
                 Neuf &amp; Occasion · Tchad
               </span>
 
-              <h1 className="text-4xl sm:text-5xl xl:text-[56px] font-bold tracking-[-0.045em] leading-[1.03] m-0" style={{ color: 'var(--fg)' }}>
+              <h1 className="text-4xl sm:text-6xl xl:text-[64px] font-bold tracking-[-0.045em] leading-[1.03] m-0" style={{ color: 'var(--fg)' }}>
                 Achetez local.
                 <br />
                 Livrez comme
@@ -167,14 +167,14 @@ export default function HomePage() {
                 <span style={{ color: 'var(--accent-coral)' }}>vous voulez.</span>
               </h1>
 
-              <p className="mt-4 text-[15px] leading-relaxed max-w-md m-0" style={{ color: 'var(--fg-muted)' }}>
+              <p className="mt-6 text-[15px] sm:text-base leading-relaxed max-w-md m-0" style={{ color: 'var(--fg-muted)' }}>
                 Produits neufs ou d&apos;occasion partout au Tchad. Discutez avec le vendeur, convenez du lieu et payez à la livraison.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   to="/products"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 no-underline"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 no-underline"
                   style={primaryPillStyle}
                 >
                   Explorer le catalogue
@@ -182,7 +182,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors no-underline"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-colors no-underline"
                   style={secondaryPillStyle}
                 >
                   Devenir vendeur
@@ -191,10 +191,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 grid-rows-[220px_150px] sm:grid-rows-[250px_165px] gap-4">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
             <Link
               to={heroMain ? `/products/${heroMain.id}` : '/products'}
-              className="col-span-2 relative overflow-hidden rounded-[24px] block min-h-0"
+              className="col-span-2 relative overflow-hidden rounded-[24px] min-h-[240px] sm:min-h-[300px] block"
               style={{ background: 'var(--surface-alt)' }}
             >
               <ProductImage
@@ -207,7 +207,7 @@ export default function HomePage() {
 
             <Link
               to={heroLeft ? `/products/${heroLeft.id}` : '/products'}
-              className="relative overflow-hidden rounded-[24px] bg-white block min-h-0"
+              className="relative overflow-hidden rounded-[24px] bg-white min-h-[160px] sm:min-h-[200px] block"
             >
               <ProductImage
                 src={heroLeft?.image}
@@ -219,7 +219,7 @@ export default function HomePage() {
 
             <Link
               to={heroRight ? `/products/${heroRight.id}` : '/products'}
-              className="relative overflow-hidden rounded-[24px] block min-h-0"
+              className="relative overflow-hidden rounded-[24px] min-h-[160px] sm:min-h-[200px] block"
               style={{ background: 'var(--surface-alt)' }}
             >
               <ProductImage
