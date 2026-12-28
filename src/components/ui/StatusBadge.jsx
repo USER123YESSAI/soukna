@@ -18,8 +18,8 @@ export default function StatusBadge({ status }) {
   return (
     <span
       style={{
-        padding: '3px 9px',
-        borderRadius: 0,
+        padding: '3px 10px',
+        borderRadius: 999,
         fontSize: 10.5,
         fontWeight: 700,
         textTransform: 'uppercase',

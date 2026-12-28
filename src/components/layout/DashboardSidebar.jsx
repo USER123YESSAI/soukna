@@ -92,7 +92,7 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
 
   return (
     <>
-      {/* ── Desktop Sidebar (Editorial Monochrome) ── */}
+      {/* ── Desktop Sidebar (Theme-Aware) ── */}
       <aside
         className="dashboard-sidebar"
         aria-label="Navigation de l'espace"
@@ -105,8 +105,9 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
           alignSelf: 'flex-start',
           height: 'fit-content',
           maxHeight: 'calc(100vh - 104px)',
-          background: '#ffffff',
-          border: '1px solid #080808',
+          background: 'var(--surface)',
+          border: '1px solid var(--border-color)',
+          borderRadius: 20,
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -117,11 +118,11 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
         <div
           style={{
             padding: collapsed ? '16px 8px' : '18px 16px',
-            borderBottom: '1px solid #e5e5e2',
+            borderBottom: '1px solid var(--border-color)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: collapsed ? 'center' : 'space-between',
-            background: '#f5f5f3',
+            background: 'var(--surface-alt)',
             gap: 8,
             minHeight: 74,
           }}
@@ -132,11 +133,12 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
                 style={{
                   width: 38,
                   height: 38,
-                  background: '#080808',
+                  borderRadius: 999,
+                  background: 'var(--pill-bg)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#ffffff',
+                  color: 'var(--pill-fg)',
                   fontWeight: 700,
                   fontSize: 14,
                   flexShrink: 0,
@@ -149,7 +151,7 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
                   style={{
                     fontSize: 13.5,
                     fontWeight: 700,
-                    color: '#080808',
+                    color: 'var(--fg)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -161,7 +163,7 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
                   <div
                     style={{
                       fontSize: 11.5,
-                      color: '#626262',
+                      color: 'var(--fg-muted)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
@@ -174,9 +176,10 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
                 <span
                   style={{
                     display: 'inline-block',
-                    background: '#080808',
-                    color: '#ffffff',
-                    padding: '2px 7px',
+                    background: 'var(--pill-bg)',
+                    color: 'var(--pill-fg)',
+                    borderRadius: 999,
+                    padding: '2px 8px',
                     fontSize: 9.5,
                     fontWeight: 700,
                     textTransform: 'uppercase',
@@ -258,8 +261,8 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
         <div
           style={{
             padding: collapsed ? '10px 8px' : '12px',
-            borderTop: '1px solid #e5e5e2',
-            background: '#ffffff',
+            borderTop: '1px solid var(--border-color)',
+            background: 'var(--surface)',
           }}
         >
           <button
@@ -270,30 +273,27 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
             style={{
               width: '100%',
               height: 38,
+              borderRadius: 999,
               fontSize: 12.5,
               fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
               cursor: 'pointer',
-              background: '#ffffff',
-              color: '#080808',
+              background: 'var(--surface-alt)',
+              color: 'var(--fg)',
               fontFamily: 'inherit',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: 8,
               transition: 'all 0.15s ease',
-              border: '1px solid #cecece',
+              border: '1px solid var(--border-color)',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#fff5f4';
-              e.currentTarget.style.color = '#e12a12';
-              e.currentTarget.style.borderColor = '#e12a12';
+              e.currentTarget.style.color = 'var(--accent-coral)';
+              e.currentTarget.style.borderColor = 'var(--accent-coral)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#ffffff';
-              e.currentTarget.style.color = '#080808';
-              e.currentTarget.style.borderColor = '#cecece';
+              e.currentTarget.style.color = 'var(--fg)';
+              e.currentTarget.style.borderColor = 'var(--border-color)';
             }}
           >
             <LogOut size={14} strokeWidth={2} aria-hidden="true" />
@@ -312,8 +312,9 @@ export default function DashboardSidebar({ title, subtitle, navItems }) {
           overflowX: 'auto',
           padding: 8,
           marginBottom: 14,
-          background: '#ffffff',
-          border: '1px solid #e5e5e2',
+          background: 'var(--surface)',
+          border: '1px solid var(--border-color)',
+          borderRadius: 14,
           WebkitOverflowScrolling: 'touch',
         }}
       >
@@ -454,8 +455,9 @@ function SidebarItem({ item, collapsed, unread = 0 }) {
         alignItems: 'center',
         justifyContent: collapsed ? 'center' : 'space-between',
         padding: collapsed ? '10px 0' : '10px 12px',
-        background: isItemActive ? '#080808' : 'transparent',
-        color: isItemActive ? '#ffffff' : '#080808',
+        borderRadius: 10,
+        background: isItemActive ? 'var(--pill-bg)' : 'transparent',
+        color: isItemActive ? 'var(--pill-fg)' : 'var(--fg)',
         fontWeight: isItemActive ? 600 : 500,
         fontSize: 13.5,
         marginBottom: 2,
@@ -465,7 +467,7 @@ function SidebarItem({ item, collapsed, unread = 0 }) {
       }}
       title={collapsed ? item.label : undefined}
       onMouseEnter={(e) => {
-        if (!isItemActive) e.currentTarget.style.background = '#f5f5f3';
+        if (!isItemActive) e.currentTarget.style.background = 'var(--surface-alt)';
       }}
       onMouseLeave={(e) => {
         if (!isItemActive) e.currentTarget.style.background = 'transparent';
@@ -522,14 +524,15 @@ function MobileSidebarItem({ item, unread = 0 }) {
         display: 'inline-flex',
         alignItems: 'center',
         gap: 6,
-        padding: '7px 12px',
+        padding: '7px 14px',
+        borderRadius: 999,
         fontSize: 12.5,
         fontWeight: isItemActive ? 700 : 500,
         textDecoration: 'none',
         whiteSpace: 'nowrap',
-        background: isItemActive ? '#080808' : '#ffffff',
-        color: isItemActive ? '#ffffff' : '#080808',
-        border: `1px solid ${isItemActive ? '#080808' : '#cecece'}`,
+        background: isItemActive ? 'var(--pill-bg)' : 'var(--surface-alt)',
+        color: isItemActive ? 'var(--pill-fg)' : 'var(--fg)',
+        border: `1px solid ${isItemActive ? 'var(--pill-bg)' : 'var(--border-color)'}`,
         flexShrink: 0,
       }}
     >

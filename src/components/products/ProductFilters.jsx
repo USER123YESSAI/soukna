@@ -5,12 +5,12 @@ export default function ProductFilters({ filters, categories, onChange }) {
     width: '100%',
     height: 42,
     padding: '0 12px',
-    borderRadius: 0,
-    border: '1px solid var(--rule)',
+    borderRadius: 12,
+    border: '1px solid var(--border-color)',
     fontSize: 14,
     outline: 'none',
-    background: '#ffffff',
-    color: 'var(--ink)',
+    background: 'var(--surface-alt)',
+    color: 'var(--fg)',
     transition: 'border-color 0.15s ease',
     fontFamily: 'inherit',
     boxSizing: 'border-box',
@@ -20,7 +20,7 @@ export default function ProductFilters({ filters, categories, onChange }) {
     display: 'block',
     fontSize: 11,
     fontWeight: 700,
-    color: 'var(--muted)',
+    color: 'var(--fg-muted)',
     textTransform: 'uppercase',
     letterSpacing: '0.06em',
     marginBottom: 6,
@@ -57,15 +57,15 @@ export default function ProductFilters({ filters, categories, onChange }) {
   return (
     <div
       style={{
-        background: '#ffffff',
-        border: '1px solid var(--rule)',
+        background: 'var(--surface)',
+        border: '1px solid var(--border-color)',
+        borderRadius: 20,
         padding: 'clamp(16px, 2vw, 24px)',
         display: 'flex',
         flexDirection: 'column',
         gap: 18,
       }}
     >
-      {/* Filtres rapides style éditorial */}
       <div
         role="group"
         aria-label="Filtres rapides"
@@ -76,10 +76,10 @@ export default function ProductFilters({ filters, categories, onChange }) {
           justifyContent: 'space-between',
           gap: 12,
           paddingBottom: 14,
-          borderBottom: '1px solid var(--rule)',
+          borderBottom: '1px solid var(--border-color)',
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {quickTabs.map((tab) => (
             <button
               key={tab.key}
@@ -87,16 +87,14 @@ export default function ProductFilters({ filters, categories, onChange }) {
               onClick={tab.onClick}
               aria-pressed={tab.active}
               style={{
-                background: 'none',
-                border: 'none',
-                borderBottom: tab.active ? '2px solid var(--ink)' : '2px solid transparent',
-                padding: '6px 0',
-                fontSize: 13.5,
-                fontWeight: tab.active ? 700 : 500,
-                color: tab.active ? 'var(--ink)' : 'var(--muted)',
+                background: tab.active ? 'var(--pill-bg)' : 'var(--surface-alt)',
+                color: tab.active ? 'var(--pill-fg)' : 'var(--fg)',
+                border: `1px solid ${tab.active ? 'var(--pill-bg)' : 'var(--border-color)'}`,
+                borderRadius: 999,
+                padding: '7px 16px',
+                fontSize: 12.5,
+                fontWeight: 600,
                 cursor: 'pointer',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
                 minHeight: 36,
               }}
             >
@@ -110,13 +108,12 @@ export default function ProductFilters({ filters, categories, onChange }) {
             type="button"
             onClick={handleReset}
             style={{
-              background: '#ffffff',
-              border: '1px solid var(--ink)',
-              color: 'var(--ink)',
+              background: 'transparent',
+              border: '1px solid var(--border-strong)',
+              borderRadius: 999,
+              color: 'var(--fg)',
               fontSize: 12,
               fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em',
               padding: '7px 14px',
               cursor: 'pointer',
               display: 'inline-flex',
@@ -130,7 +127,6 @@ export default function ProductFilters({ filters, categories, onChange }) {
         )}
       </div>
 
-      {/* Grille de filtres responsive sans overflow mobile */}
       <div
         style={{
           display: 'grid',
@@ -139,14 +135,12 @@ export default function ProductFilters({ filters, categories, onChange }) {
         }}
       >
         <div>
-          <label htmlFor="filter-search" style={labelStyle}>
-            Recherche
-          </label>
+          <label htmlFor="filter-search" style={labelStyle}>Recherche</label>
           <div style={{ position: 'relative' }}>
             <Search
               size={15}
               aria-hidden="true"
-              style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)', pointerEvents: 'none' }}
+              style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--fg-muted)', pointerEvents: 'none' }}
             />
             <input
               id="filter-search"
@@ -155,8 +149,6 @@ export default function ProductFilters({ filters, categories, onChange }) {
               onChange={(e) => onChange({ search: e.target.value })}
               placeholder="Nom, marque..."
               style={{ ...inputStyle, paddingLeft: 36, paddingRight: 34 }}
-              onFocus={(e) => { e.target.style.borderColor = 'var(--ink)'; }}
-              onBlur={(e) => { e.target.style.borderColor = 'var(--rule)'; }}
             />
             {filters.search && (
               <button
@@ -170,7 +162,7 @@ export default function ProductFilters({ filters, categories, onChange }) {
                   transform: 'translateY(-50%)',
                   border: 'none',
                   background: 'transparent',
-                  color: 'var(--ink)',
+                  color: 'var(--fg)',
                   width: 28,
                   height: 28,
                   cursor: 'pointer',
@@ -186,30 +178,22 @@ export default function ProductFilters({ filters, categories, onChange }) {
         </div>
 
         <div>
-          <label htmlFor="filter-category" style={labelStyle}>
-            Catégorie
-          </label>
+          <label htmlFor="filter-category" style={labelStyle}>Catégorie</label>
           <select
             id="filter-category"
             value={filters.category_id || ''}
             onChange={(e) => onChange({ category_id: e.target.value })}
             style={inputStyle}
-            onFocus={(e) => { e.target.style.borderColor = 'var(--ink)'; }}
-            onBlur={(e) => { e.target.style.borderColor = 'var(--rule)'; }}
           >
             <option value="">Toutes les catégories</option>
             {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
+              <option key={cat.id} value={cat.id}>{cat.name}</option>
             ))}
           </select>
         </div>
 
         <div>
-          <label htmlFor="filter-min-price" style={labelStyle}>
-            Prix min (FCFA)
-          </label>
+          <label htmlFor="filter-min-price" style={labelStyle}>Prix min (FCFA)</label>
           <input
             id="filter-min-price"
             type="number"
@@ -218,15 +202,11 @@ export default function ProductFilters({ filters, categories, onChange }) {
             onChange={(e) => onChange({ min_price: e.target.value })}
             placeholder="0"
             style={inputStyle}
-            onFocus={(e) => { e.target.style.borderColor = 'var(--ink)'; }}
-            onBlur={(e) => { e.target.style.borderColor = 'var(--rule)'; }}
           />
         </div>
 
         <div>
-          <label htmlFor="filter-max-price" style={labelStyle}>
-            Prix max (FCFA)
-          </label>
+          <label htmlFor="filter-max-price" style={labelStyle}>Prix max (FCFA)</label>
           <input
             id="filter-max-price"
             type="number"
@@ -235,22 +215,16 @@ export default function ProductFilters({ filters, categories, onChange }) {
             onChange={(e) => onChange({ max_price: e.target.value })}
             placeholder="Max"
             style={inputStyle}
-            onFocus={(e) => { e.target.style.borderColor = 'var(--ink)'; }}
-            onBlur={(e) => { e.target.style.borderColor = 'var(--rule)'; }}
           />
         </div>
 
         <div>
-          <label htmlFor="filter-sort" style={labelStyle}>
-            Trier par
-          </label>
+          <label htmlFor="filter-sort" style={labelStyle}>Trier par</label>
           <select
             id="filter-sort"
             value={filters.sort || 'newest'}
             onChange={(e) => onChange({ sort: e.target.value })}
             style={inputStyle}
-            onFocus={(e) => { e.target.style.borderColor = 'var(--ink)'; }}
-            onBlur={(e) => { e.target.style.borderColor = 'var(--rule)'; }}
           >
             <option value="newest">Plus récents</option>
             <option value="popular">Plus populaires</option>

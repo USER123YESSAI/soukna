@@ -27,7 +27,7 @@ const Input = forwardRef(function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
+          className="block text-xs font-bold text-[var(--fg-muted)] uppercase tracking-wider mb-1.5"
         >
           {label}
         </label>
@@ -48,15 +48,15 @@ const Input = forwardRef(function Input({
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
           className={`
-            w-full h-11 px-3.5 text-sm bg-white text-[#080808] placeholder-[#626262]
-            rounded-none border transition-colors duration-150 outline-none
+            w-full h-11 px-3.5 text-sm bg-[var(--surface)] text-[var(--fg)] placeholder-[var(--fg-muted)]
+            rounded-xl border transition-colors duration-150 outline-none
             ${iconLeft ? 'pl-10' : ''}
             ${iconRight ? 'pr-10' : ''}
             ${error
-              ? 'border-[#e12a12] focus:border-[#e12a12] focus:ring-1 focus:ring-[#e12a12]'
-              : 'border-[#cecece] hover:border-[#080808] focus:border-[#080808] focus:ring-1 focus:ring-[#080808]'
+              ? 'border-[#ff6b4a] focus:border-[#ff6b4a] focus:ring-1 focus:ring-[#ff6b4a]'
+              : 'border-[var(--border-color)] hover:border-[var(--border-strong)] focus:border-[var(--fg)] focus:ring-1 focus:ring-[var(--fg)]'
             }
-            ${disabled ? 'bg-[#f1f1f1] text-[#626262] cursor-not-allowed border-[#cecece]' : ''}
+            ${disabled ? 'bg-[var(--surface-alt)] text-[var(--fg-muted)] cursor-not-allowed' : ''}
             ${className}
           `}
           {...props}
@@ -77,7 +77,7 @@ const Input = forwardRef(function Input({
       )}
 
       {helperText && !error && (
-        <p id={helperId} className="mt-1.5 text-xs text-slate-500">{helperText}</p>
+        <p id={helperId} className="mt-1.5 text-xs text-[var(--fg-muted)]">{helperText}</p>
       )}
     </div>
   );

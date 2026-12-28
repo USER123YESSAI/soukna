@@ -28,10 +28,10 @@ export default function Card({
     <div
       onClick={onClick}
       className={`
-        bg-white rounded-none border border-[#cecece]
+        bg-[var(--surface)] text-[var(--fg)] rounded-2xl border border-[var(--border-color)]
         ${padding ? 'p-6' : ''}
-        ${hoverable ? 'transition-colors duration-200 hover:border-[#080808]' : ''}
-        ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1243dd]' : ''}
+        ${hoverable ? 'transition-colors duration-200 hover:border-[var(--border-strong)]' : ''}
+        ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b4a]' : ''}
         ${className}
       `}
       style={style}
@@ -45,10 +45,10 @@ export default function Card({
 
 Card.Header = function CardHeader({ children, className = '', actions, title, subtitle }) {
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100 ${className}`}>
+    <div className={`flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[var(--border-color)] ${className}`}>
       <div>
-        {title && <h3 className="text-base font-bold text-slate-900">{title}</h3>}
-        {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+        {title && <h3 className="text-base font-bold text-[var(--fg)]">{title}</h3>}
+        {subtitle && <p className="text-xs text-[var(--fg-muted)] mt-0.5">{subtitle}</p>}
         {!title && !subtitle && children}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
@@ -62,7 +62,7 @@ Card.Body = function CardBody({ children, className = '' }) {
 
 Card.Footer = function CardFooter({ children, className = '' }) {
   return (
-    <div className={`pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-3 ${className}`}>
+    <div className={`pt-4 mt-4 border-t border-[var(--border-color)] flex items-center justify-between gap-3 ${className}`}>
       {children}
     </div>
   );

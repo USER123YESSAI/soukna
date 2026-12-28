@@ -22,19 +22,19 @@ export default function Button({
   const baseStyles = 'inline-flex items-center justify-center font-semibold transition-all duration-150 select-none cursor-pointer text-center no-underline border';
 
   const sizeStyles = {
-    sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-none',
-    md: 'px-5 py-2.5 text-sm gap-2 rounded-none min-h-[42px]',
-    lg: 'px-6 py-3 text-base gap-2.5 rounded-none min-h-[48px]',
+    sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-full',
+    md: 'px-5 py-2.5 text-sm gap-2 rounded-full min-h-[42px]',
+    lg: 'px-6 py-3 text-base gap-2.5 rounded-full min-h-[48px]',
   };
 
   const variantStyles = {
-    primary: 'bg-[#080808] hover:bg-[#2c2c2b] active:bg-black text-white border-[#080808]',
-    secondary: 'bg-white hover:bg-[#f1f1f1] text-[#080808] border-[#cecece] hover:border-[#080808]',
-    dark: 'bg-[#080808] hover:bg-[#2c2c2b] active:bg-black text-white border-[#080808]',
+    primary: 'bg-[var(--pill-bg)] hover:opacity-90 text-[var(--pill-fg)] border-[var(--pill-bg)]',
+    secondary: 'bg-[var(--surface)] hover:bg-[var(--surface-alt)] text-[var(--fg)] border-[var(--border-color)] hover:border-[var(--border-strong)]',
+    dark: 'bg-[var(--pill-bg)] hover:opacity-90 text-[var(--pill-fg)] border-[var(--pill-bg)]',
     danger: 'bg-[#fff5f4] hover:bg-[#fee4e2] text-[#e12a12] border-[#e12a12]',
     dangerSolid: 'bg-[#e12a12] hover:bg-[#b8200d] text-white border-[#e12a12]',
-    outline: 'bg-transparent hover:bg-[#080808] hover:text-white text-[#080808] border-[#080808]',
-    ghost: 'bg-transparent hover:bg-[#f1f1f1] text-[#080808] border-transparent',
+    outline: 'bg-transparent hover:bg-[var(--surface-alt)] text-[var(--fg)] border-[var(--border-strong)]',
+    ghost: 'bg-transparent hover:bg-[var(--surface-alt)] text-[var(--fg)] border-transparent',
   };
 
   const disabledStyles = (disabled || loading) ? 'opacity-50 cursor-not-allowed pointer-events-none' : '';

@@ -105,10 +105,10 @@ export default function NotificationCenter() {
         style={{
           position: 'relative',
           padding: 8,
-          borderRadius: 10,
-          color: '#475569',
+          borderRadius: 999,
+          color: 'var(--fg)',
           border: 'none',
-          background: open ? '#f1f5f9' : 'transparent',
+          background: open ? 'var(--surface-alt)' : 'transparent',
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
