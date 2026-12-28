@@ -48,15 +48,15 @@ const Input = forwardRef(function Input({
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
           className={`
-            w-full h-11 px-3.5 text-sm bg-white text-slate-900 placeholder-slate-400
-            rounded-xl border transition-all duration-150 outline-none
+            w-full h-11 px-3.5 text-sm bg-white text-[#080808] placeholder-[#626262]
+            rounded-none border transition-colors duration-150 outline-none
             ${iconLeft ? 'pl-10' : ''}
             ${iconRight ? 'pr-10' : ''}
             ${error
-              ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-200'
-              : 'border-slate-200 hover:border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20'
+              ? 'border-[#e12a12] focus:border-[#e12a12] focus:ring-1 focus:ring-[#e12a12]'
+              : 'border-[#cecece] hover:border-[#080808] focus:border-[#080808] focus:ring-1 focus:ring-[#080808]'
             }
-            ${disabled ? 'bg-slate-50 text-slate-400 cursor-not-allowed border-slate-200' : ''}
+            ${disabled ? 'bg-[#f1f1f1] text-[#626262] cursor-not-allowed border-[#cecece]' : ''}
             ${className}
           `}
           {...props}

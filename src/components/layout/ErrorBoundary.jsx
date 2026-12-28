@@ -37,10 +37,10 @@ export default class ErrorBoundary extends Component {
       return (
         <div
           role="alert"
-          className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-12"
+          className="min-h-screen flex items-center justify-center bg-white px-4 py-12"
         >
-          <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-8 text-center">
-            <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <div className="max-w-md w-full bg-white rounded-none border border-[#080808] p-8 text-center">
+            <div className="mx-auto mb-4 w-14 h-14 rounded-none bg-[#fff5f4] border border-[#e12a12] text-[#e12a12] flex items-center justify-center">
               <AlertTriangle size={28} aria-hidden="true" />
             </div>
             <h1 className="text-xl font-bold text-slate-900">
@@ -59,7 +59,7 @@ export default class ErrorBoundary extends Component {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-[#080808] hover:bg-[#2c2c2b] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 <RotateCcw size={16} aria-hidden="true" />
                 Recharger la page
@@ -67,7 +67,7 @@ export default class ErrorBoundary extends Component {
               <button
                 type="button"
                 onClick={this.handleGoHome}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-none bg-white hover:bg-[#f1f1f1] border border-[#080808] text-[#080808] text-sm font-semibold transition-colors cursor-pointer"
               >
                 <Home size={16} aria-hidden="true" />
                 Accueil

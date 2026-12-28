@@ -17,7 +17,7 @@ export default function Pagination({ pagination, onPageChange }) {
         disabled={current_page <= 1}
         aria-label="Page précédente"
         onClick={() => onPageChange(current_page - 1)}
-        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition-colors cursor-pointer disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-1 rounded-none border border-[#cecece] px-3 py-1.5 text-sm font-medium text-[#080808] disabled:opacity-35 hover:border-[#080808] transition-colors cursor-pointer disabled:cursor-not-allowed"
       >
         <ChevronLeft size={16} aria-hidden="true" />
         <span>Précédent</span>
@@ -29,10 +29,10 @@ export default function Pagination({ pagination, onPageChange }) {
           aria-label={`Page ${page}`}
           aria-current={page === current_page ? 'page' : undefined}
           onClick={() => onPageChange(page)}
-          className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+          className={`rounded-none px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
             page === current_page
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : 'border border-slate-200 text-slate-700 hover:bg-slate-50'
+              ? 'bg-[#080808] text-white border border-[#080808]'
+              : 'border border-[#cecece] text-[#080808] hover:border-[#080808]'
           }`}
         >
           {page}
@@ -43,7 +43,7 @@ export default function Pagination({ pagination, onPageChange }) {
         disabled={current_page >= last_page}
         aria-label="Page suivante"
         onClick={() => onPageChange(current_page + 1)}
-        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 disabled:opacity-40 hover:bg-slate-50 transition-colors cursor-pointer disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-1 rounded-none border border-[#cecece] px-3 py-1.5 text-sm font-medium text-[#080808] disabled:opacity-35 hover:border-[#080808] transition-colors cursor-pointer disabled:cursor-not-allowed"
       >
         <span>Suivant</span>
         <ChevronRight size={16} aria-hidden="true" />

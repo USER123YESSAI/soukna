@@ -1,122 +1,162 @@
 import { Link } from 'react-router-dom';
-import { ShoppingBag } from 'lucide-react';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer style={{ borderTop: '1px solid var(--border)', background: 'white', marginTop: 80, color: '#0f172a' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '56px 24px 36px' }}>
-        <div
-          className="footer-grid"
-          style={{
-            display: 'grid',
-            gap: 64,
-            marginBottom: 44
-          }}
-        >
-          {/* Marque */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <img
-              src="/soukna-icon.jpg"
-              alt="Soukna Logo"
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 9,
-                objectFit: 'cover',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 2px 6px rgba(99, 102, 241, 0.12)',
-              }}
-            />
-            <span style={{ fontWeight: 800, fontSize: 20, color: '#0f172a', letterSpacing: '-0.5px' }}>
-              Soukna<span style={{ color: '#4f46e5' }}>.</span>
-            </span>
-          </div>
+    <footer className="ed-footer">
+      <div className="ed-footer-top">
+        <Link to="/" aria-label="Soukna Accueil">
+          <img src="/soukna-mark.svg" alt="Soukna" width="52" height="52" className="ed-footer-mark" />
+        </Link>
 
-          {/* Navigation */}
-          <div>
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              Navigation
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {[
-                { to: '/', label: 'Accueil' },
-                { to: '/products', label: 'Catalogue des produits' },
-              ].map(({ to, label }) => (
-                <Link
-                  key={label}
-                  to={to}
-                  style={{ fontSize: 14, color: '#475569', textDecoration: 'none', transition: 'color 0.15s' }}
-                  onMouseEnter={e => e.target.style.color = '#4f46e5'}
-                  onMouseLeave={e => e.target.style.color = '#475569'}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Légal */}
-          <div>
-            <h4 style={{ fontSize: 13, fontWeight: 700, color: '#0f172a', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              Informations Légales
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {[
-                { to: '/terms', label: 'Conditions d\'utilisation' },
-                { to: '/privacy', label: 'Politique de confidentialité' },
-              ].map(({ to, label }) => (
-                <Link
-                  key={label}
-                  to={to}
-                  style={{ fontSize: 14, color: '#475569', textDecoration: 'none', transition: 'color 0.15s' }}
-                  onMouseEnter={e => e.target.style.color = '#4f46e5'}
-                  onMouseLeave={e => e.target.style.color = '#475569'}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
+        <div className="ed-footer-col">
+          <span className="ed-footer-heading">Navigation</span>
+          <Link to="/" className="ed-link-line">Accueil</Link>
+          <Link to="/products" className="ed-link-line">Catalogue</Link>
+          <Link to="/products?discount=true" className="ed-link-line">Promotions</Link>
         </div>
 
-        {/* Barre de pied de page minimaliste */}
-        <div
-          className="footer-bottom"
-          style={{
-            borderTop: '1px solid #f1f5f9',
-            paddingTop: 24,
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 12
-          }}
-        >
-          <span style={{ fontSize: 13, color: '#64748b' }}>
-            © {currentYear} Soukna. Tous droits réservés.
-          </span>
-          <div style={{ display: 'flex', gap: 24, fontSize: 13, color: '#64748b' }}>
-            <Link
-              to="/privacy"
-              style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.15s' }}
-              onMouseEnter={e => e.target.style.color = '#0f172a'}
-              onMouseLeave={e => e.target.style.color = '#64748b'}
-            >
-              Politique de confidentialité
-            </Link>
-            <Link
-              to="/terms"
-              style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.15s' }}
-              onMouseEnter={e => e.target.style.color = '#0f172a'}
-              onMouseLeave={e => e.target.style.color = '#64748b'}
-            >
-              Conditions d&apos;utilisation
-            </Link>
-          </div>
+        <div className="ed-footer-col">
+          <span className="ed-footer-heading">Compte</span>
+          <Link to="/login" className="ed-link-line">Connexion</Link>
+          <Link to="/register" className="ed-link-line">
+            Devenir vendeur <ArrowUpRight size={14} style={{ marginLeft: 4 }} />
+          </Link>
+        </div>
+
+        <div className="ed-footer-col">
+          <span className="ed-footer-heading">Légal</span>
+          <Link to="/terms" className="ed-link-line">Conditions d&apos;utilisation</Link>
+          <Link to="/privacy" className="ed-link-line">Politique de confidentialité</Link>
+        </div>
+
+        <button type="button" onClick={scrollToTop} className="ed-arrow ed-footer-top-btn">
+          <span>Haut de page</span>
+          <ArrowUp size={16} />
+        </button>
+      </div>
+
+      <img
+        src="/soukna-wordmark.svg"
+        alt="SOUKNA"
+        className="ed-footer-wordmark"
+        width="1320"
+        height="200"
+      />
+
+      <div className="ed-footer-bottom">
+        <span>© {currentYear} SOUKNA. Tous droits réservés.</span>
+        <div className="ed-footer-legal">
+          <Link to="/privacy" className="ed-link-line">Confidentialité</Link>
+          <Link to="/terms" className="ed-link-line">Conditions</Link>
         </div>
       </div>
+
+      <style>{`
+        .ed-footer {
+          border-top: 1px solid var(--ink);
+          background: var(--paper);
+          color: var(--ink);
+          margin-top: var(--column);
+          padding: clamp(28px, 3vw, 48px) var(--edge) 18px;
+        }
+
+        .ed-footer-top {
+          display: grid;
+          grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto;
+          align-items: start;
+          gap: clamp(24px, 4vw, 56px);
+          padding-bottom: clamp(32px, 5vw, 64px);
+        }
+
+        .ed-footer-mark {
+          width: 48px;
+          height: 48px;
+          display: block;
+        }
+
+        .ed-footer-col {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+          font-size: 14.5px;
+        }
+
+        .ed-footer-col a {
+          min-height: 30px;
+          color: var(--ink);
+          text-decoration: none;
+        }
+
+        .ed-footer-heading {
+          font-size: 11px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--muted);
+          margin-bottom: 6px;
+        }
+
+        .ed-footer-top-btn {
+          font-size: 14px;
+          font-weight: 600;
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          color: var(--ink);
+          min-height: 32px;
+        }
+
+        .ed-footer-wordmark {
+          display: block;
+          width: 100%;
+          height: clamp(54px, 12vw, 180px);
+          object-fit: fill;
+        }
+
+        .ed-footer-bottom {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-top: 14px;
+          margin-top: 12px;
+          border-top: 1px solid var(--rule);
+          font-size: 12.5px;
+          color: var(--muted);
+        }
+
+        .ed-footer-legal {
+          display: flex;
+          gap: 20px;
+        }
+
+        .ed-footer-legal a {
+          color: var(--ink);
+          text-decoration: none;
+          min-height: 28px;
+        }
+
+        @media (max-width: 820px) {
+          .ed-footer-top {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px 20px;
+          }
+          .ed-footer-top-btn {
+            grid-column: 1 / -1;
+            justify-self: start;
+          }
+        }
+      `}</style>
     </footer>
   );
 }

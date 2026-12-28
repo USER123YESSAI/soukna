@@ -22,19 +22,19 @@ export default function Button({
   const baseStyles = 'inline-flex items-center justify-center font-semibold transition-all duration-150 select-none cursor-pointer text-center no-underline border';
 
   const sizeStyles = {
-    sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-lg',
-    md: 'px-4 py-2 text-sm gap-2 rounded-xl min-h-[40px]',
-    lg: 'px-6 py-3 text-base gap-2.5 rounded-xl min-h-[46px]',
+    sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-none',
+    md: 'px-5 py-2.5 text-sm gap-2 rounded-none min-h-[42px]',
+    lg: 'px-6 py-3 text-base gap-2.5 rounded-none min-h-[48px]',
   };
 
   const variantStyles = {
-    primary: 'bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white border-transparent shadow-sm hover:shadow active:scale-[0.99]',
-    secondary: 'bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 hover:text-slate-900 border-slate-200 hover:border-slate-300 shadow-xs',
-    dark: 'bg-slate-900 hover:bg-slate-800 active:bg-black text-white border-transparent shadow-sm active:scale-[0.99]',
-    danger: 'bg-rose-50 hover:bg-rose-100 text-rose-600 border-rose-200 active:scale-[0.99]',
-    dangerSolid: 'bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white border-transparent shadow-sm active:scale-[0.99]',
-    outline: 'bg-transparent hover:bg-indigo-50 text-indigo-600 border-indigo-200 hover:border-indigo-400 active:scale-[0.99]',
-    ghost: 'bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border-transparent',
+    primary: 'bg-[#080808] hover:bg-[#2c2c2b] active:bg-black text-white border-[#080808]',
+    secondary: 'bg-white hover:bg-[#f1f1f1] text-[#080808] border-[#cecece] hover:border-[#080808]',
+    dark: 'bg-[#080808] hover:bg-[#2c2c2b] active:bg-black text-white border-[#080808]',
+    danger: 'bg-[#fff5f4] hover:bg-[#fee4e2] text-[#e12a12] border-[#e12a12]',
+    dangerSolid: 'bg-[#e12a12] hover:bg-[#b8200d] text-white border-[#e12a12]',
+    outline: 'bg-transparent hover:bg-[#080808] hover:text-white text-[#080808] border-[#080808]',
+    ghost: 'bg-transparent hover:bg-[#f1f1f1] text-[#080808] border-transparent',
   };
 
   const disabledStyles = (disabled || loading) ? 'opacity-50 cursor-not-allowed pointer-events-none' : '';

@@ -91,28 +91,29 @@ export default function ProductsPage({ basePath = '/products' }) {
   };
 
   return (
-    <div style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 0 64px' }}>
-      {/* Header */}
-      <div style={{ marginBottom: 32 }}>
+    <div style={{ padding: '16px 0 64px' }}>
+      {/* Header éditorial */}
+      <div style={{ marginBottom: 32, paddingBottom: 16, borderBottom: '1px solid var(--ink)' }}>
         <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 6,
-          padding: '4px 14px', borderRadius: 99, fontSize: 12, fontWeight: 700,
-          background: '#e0e7ff', color: '#4f46e5', marginBottom: 12
+          display: 'inline-flex', alignItems: 'center',
+          fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em',
+          color: 'var(--muted)', marginBottom: 10
         }}>
+          <span className="ed-sun" />
           Explorez l&apos;univers Soukna
         </span>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16 }}>
           <div>
-            <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800, color: '#0f172a', letterSpacing: '-0.5px' }}>
-              Catalogue Produits
+            <h1 className="ed-display" style={{ fontSize: 'clamp(36px, 5vw, 72px)', color: 'var(--ink)' }}>
+              Catalogue
             </h1>
-            <p style={{ margin: '6px 0 0', fontSize: 15, color: '#64748b' }}>
-              Découvrez notre sélection complète de produits authentiques et vérifiés
+            <p style={{ margin: '8px 0 0', fontSize: 15, color: 'var(--muted)' }}>
+              Sélection complète de produits authentiques et vérifiés
             </p>
           </div>
           {pagination && (
-            <span style={{ fontSize: 14, fontWeight: 700, color: '#475569', background: 'white', padding: '8px 16px', borderRadius: 99, border: '1px solid var(--border)', boxShadow: 'var(--shadow-xs)' }}>
-              {pagination.total || products.length} article{(pagination.total || products.length) > 1 ? 's' : ''} disponible{(pagination.total || products.length) > 1 ? 's' : ''}
+            <span style={{ fontSize: 13, fontWeight: 650, color: 'var(--ink)', border: '1px solid var(--ink)', padding: '6px 14px', fontVariantNumeric: 'tabular-nums' }}>
+              {pagination.total || products.length} article{(pagination.total || products.length) > 1 ? 's' : ''}
             </span>
           )}
         </div>

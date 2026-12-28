@@ -5,16 +5,31 @@ import Footer from './Footer';
 export default function Layout() {
   const location = useLocation();
 
-  // Masquer le footer dans les espaces acheteur, vendeur et admin
   const isDashboardSpace =
     location.pathname.startsWith('/buyer') ||
     location.pathname.startsWith('/seller') ||
     location.pathname.startsWith('/admin');
 
+  const isHome = location.pathname === '/';
+
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', flexDirection: 'column', background: 'var(--surface-2)' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', flexDirection: 'column', background: 'var(--paper)', color: 'var(--ink)' }}>
       <Navbar />
-      <main style={{ flex: 1, maxWidth: 1280, width: '100%', margin: '0 auto', padding: '32px 24px', boxSizing: 'border-box' }}>
+      <main
+        id="main-content"
+        style={
+          isHome
+            ? { flex: 1, width: '100%', padding: 0, boxSizing: 'border-box' }
+            : {
+                flex: 1,
+                maxWidth: isDashboardSpace ? 1320 : 1440,
+                width: '100%',
+                margin: '0 auto',
+                padding: 'clamp(20px, 2.5vw, 36px) var(--edge)',
+                boxSizing: 'border-box',
+              }
+        }
+      >
         <Outlet />
       </main>
       {!isDashboardSpace && <Footer />}

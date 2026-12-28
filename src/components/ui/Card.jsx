@@ -28,10 +28,10 @@ export default function Card({
     <div
       onClick={onClick}
       className={`
-        bg-white rounded-2xl border border-slate-200/80 shadow-xs
+        bg-white rounded-none border border-[#cecece]
         ${padding ? 'p-6' : ''}
-        ${hoverable ? 'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300' : ''}
-        ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40' : ''}
+        ${hoverable ? 'transition-colors duration-200 hover:border-[#080808]' : ''}
+        ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1243dd]' : ''}
         ${className}
       `}
       style={style}
