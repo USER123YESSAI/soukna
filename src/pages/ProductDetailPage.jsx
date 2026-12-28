@@ -13,7 +13,7 @@ import ProductSeoSchema from '../components/seo/ProductSeoSchema';
 import ProductReviews from '../components/products/ProductReviews';
 import toast from 'react-hot-toast';
 import Button from '../components/ui/Button';
-import { Star, ShoppingCart, Zap, Heart, MessageSquare, Plus } from 'lucide-react';
+import { Star, ShoppingCart, Zap, Heart, MessageSquare, Plus, Share2, Check } from 'lucide-react';
 
 export default function ProductDetailPage({ basePath = '/products' }) {
   const { id } = useParams();
@@ -26,6 +26,7 @@ export default function ProductDetailPage({ basePath = '/products' }) {
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
   const [showChat, setShowChat] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -112,6 +113,27 @@ export default function ProductDetailPage({ basePath = '/products' }) {
   const price = product.effective_price ?? product.price;
   const conditionMeta = getConditionMeta(product.condition);
   const canContactSeller = isAuthenticated && product.seller && product.seller.id !== user?.id;
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const whatsappText = [
+    `${product.title} (${conditionMeta.label})`,
+    `Prix : ${formatPrice(price)}`,
+    product.seller?.city ? `Ville : ${product.seller.city}` : null,
+    `Voir sur Soukna : ${shareUrl}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      toast.success('Lien copié !');
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      toast.error('Impossible de copier le lien');
+    }
+  };
 
   return (
     <div className="pb-16">
@@ -281,6 +303,35 @@ export default function ProductDetailPage({ basePath = '/products' }) {
               pour ajouter ce produit à votre panier ou contacter le vendeur.
             </div>
           )}
+
+          {/* Partage rapide WhatsApp / lien (visible pour tous) */}
+          <div className="flex flex-wrap gap-2.5">
+            <a
+              href={whatsappShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 min-w-[190px] h-10 px-4 rounded-full inline-flex items-center justify-center gap-2 text-xs font-semibold no-underline transition-opacity hover:opacity-90"
+              style={{ background: '#25D366', color: '#052e16' }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
+              </svg>
+              <span>Partager sur WhatsApp</span>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="h-10 px-4 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer border transition-colors"
+              style={{
+                background: 'var(--surface-alt)',
+                color: 'var(--fg)',
+                borderColor: 'var(--border-color)',
+              }}
+            >
+              {copiedLink ? <Check size={14} aria-hidden="true" /> : <Share2 size={14} aria-hidden="true" />}
+              <span>{copiedLink ? 'Copié' : 'Copier le lien'}</span>
+            </button>
+          </div>
 
           {showChat && canContactSeller && (
             <div className="pt-2">

@@ -1,4 +1,5 @@
 import { Search, X, RotateCcw } from 'lucide-react';
+import { CHAD_CITIES } from '../../utils/chadCities';
 
 export default function ProductFilters({ filters, categories, onChange }) {
   const inputStyle = {
@@ -30,6 +31,7 @@ export default function ProductFilters({ filters, categories, onChange }) {
     filters.search ||
     filters.category_id ||
     filters.condition ||
+    filters.city ||
     filters.min_price ||
     filters.max_price ||
     filters.in_stock ||
@@ -41,6 +43,7 @@ export default function ProductFilters({ filters, categories, onChange }) {
       search: '',
       category_id: '',
       condition: '',
+      city: '',
       min_price: '',
       max_price: '',
       in_stock: false,
@@ -230,6 +233,21 @@ export default function ProductFilters({ filters, categories, onChange }) {
             <option value="">Toutes les catégories</option>
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>{cat.name}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="filter-city" style={labelStyle}>Ville</label>
+          <select
+            id="filter-city"
+            value={filters.city || ''}
+            onChange={(e) => onChange({ city: e.target.value })}
+            style={inputStyle}
+          >
+            <option value="">Toutes les villes</option>
+            {CHAD_CITIES.map((city) => (
+              <option key={city} value={city}>{city}</option>
             ))}
           </select>
         </div>
