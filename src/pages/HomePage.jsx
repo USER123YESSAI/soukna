@@ -156,7 +156,7 @@ export default function HomePage() {
                 style={statCardStyle}
               >
                 <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent-coral)' }} />
-                Marketplace locale · Tchad
+                Neuf &amp; Occasion · Tchad
               </span>
 
               <h1 className="text-4xl sm:text-6xl xl:text-[64px] font-bold tracking-[-0.045em] leading-[1.03] m-0" style={{ color: 'var(--fg)' }}>
@@ -168,7 +168,7 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-6 text-[15px] sm:text-base leading-relaxed max-w-md m-0" style={{ color: 'var(--fg-muted)' }}>
-                Tout ce qu&apos;il vous faut partout au Tchad. Discutez avec le vendeur, convenez du lieu et payez à la livraison.
+                Produits neufs ou d&apos;occasion partout au Tchad. Discutez avec le vendeur, convenez du lieu et payez à la livraison.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -360,41 +360,105 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── CARTE VENDEUR ── */}
-        <section className="rounded-[28px] px-7 py-10 sm:px-12 sm:py-14" style={surfaceStyle}>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] m-0" style={{ color: 'var(--fg)' }}>
-            Vendez simplement sur Soukna.
-          </h2>
-          <p className="mt-3 text-sm sm:text-base max-w-xl m-0" style={{ color: 'var(--fg-muted)' }}>
-            Publiez vos produits en 2 minutes, touchez des clients près de chez vous et encaissez directement.
-          </p>
+        {/* ── CARTES ACHETEURS & VENDEURS ── */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Espace Acheteurs */}
+          <div className="rounded-[28px] px-7 py-10 sm:px-10 sm:py-12 flex flex-col justify-between" style={surfaceStyle}>
+            <div>
+              <span
+                className="inline-block text-xs font-semibold uppercase tracking-[0.12em] mb-3"
+                style={{ color: 'var(--accent-coral)' }}
+              >
+                Espace Acheteurs
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] m-0" style={{ color: 'var(--fg)' }}>
+                Achetez sans stress, près de chez vous.
+              </h2>
+              <p className="mt-3 text-sm sm:text-base m-0" style={{ color: 'var(--fg-muted)' }}>
+                Produits neufs ou d&apos;occasion : comparez, discutez avec le vendeur et vérifiez avant de payer.
+              </p>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              { stat: '0 FCFA', label: 'Pour ouvrir votre boutique' },
-              { stat: '100 % direct', label: 'Échangez par chat avec vos clients' },
-              { stat: 'À votre façon', label: 'Cash, Airtel Money ou Moov Money' },
-            ].map((item) => (
-              <div key={item.label} className="rounded-2xl px-6 py-5" style={statCardStyle}>
-                <div className="text-2xl sm:text-[26px] font-bold tabular-nums" style={{ color: 'var(--fg)' }}>
-                  {item.stat}
-                </div>
-                <div className="mt-1 text-xs sm:text-sm" style={{ color: 'var(--fg-muted)' }}>
-                  {item.label}
-                </div>
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { stat: 'Prix clair', label: 'Comparez & négociez avant achat' },
+                  { stat: 'Zéro risque', label: 'Payez après vérification' },
+                  { stat: 'Local', label: 'Remise dans votre quartier' },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-2xl px-4 py-4" style={statCardStyle}>
+                    <div className="text-base sm:text-lg font-bold" style={{ color: 'var(--fg)' }}>
+                      {item.stat}
+                    </div>
+                    <div className="mt-1 text-xs" style={{ color: 'var(--fg-muted)' }}>
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/products"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 no-underline"
+                style={primaryPillStyle}
+              >
+                Parcourir le catalogue
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/register"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-colors no-underline"
+                style={secondaryPillStyle}
+              >
+                Créer un compte
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-8">
-            <Link
-              to="/register"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 no-underline"
-              style={primaryPillStyle}
-            >
-              Créer ma boutique
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+          {/* Espace Vendeurs */}
+          <div className="rounded-[28px] px-7 py-10 sm:px-10 sm:py-12 flex flex-col justify-between" style={surfaceStyle}>
+            <div>
+              <span
+                className="inline-block text-xs font-semibold uppercase tracking-[0.12em] mb-3"
+                style={{ color: 'var(--accent-coral)' }}
+              >
+                Espace Vendeurs
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.04em] m-0" style={{ color: 'var(--fg)' }}>
+                Vendez simplement sur Soukna.
+              </h2>
+              <p className="mt-3 text-sm sm:text-base m-0" style={{ color: 'var(--fg-muted)' }}>
+                Vendez vos produits neufs ou ce que vous n&apos;utilisez plus en 2 minutes, et encaissez directement.
+              </p>
+
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { stat: '0 FCFA', label: 'Pour ouvrir votre boutique' },
+                  { stat: '100 % direct', label: 'Échangez par chat avec vos clients' },
+                  { stat: 'À votre façon', label: 'Cash, Airtel Money ou Moov Money' },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-2xl px-4 py-4" style={statCardStyle}>
+                    <div className="text-base sm:text-lg font-bold tabular-nums" style={{ color: 'var(--fg)' }}>
+                      {item.stat}
+                    </div>
+                    <div className="mt-1 text-xs" style={{ color: 'var(--fg-muted)' }}>
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <Link
+                to="/register"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 no-underline"
+                style={primaryPillStyle}
+              >
+                Créer ma boutique
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
       </div>
