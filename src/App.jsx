@@ -117,6 +117,7 @@ export default function App() {
                     <Route path="products/new" element={<SellerProductFormPage />} />
                     <Route path="products/:id/edit" element={<SellerProductFormPage />} />
                     <Route path="orders" element={<SellerOrdersPage />} />
+                    <Route path="orders/:id" element={<OrderDetailPage backTo="/seller/orders" />} />
                     <Route path="messages" element={<MessagesPage />} />
                   </Route>
 

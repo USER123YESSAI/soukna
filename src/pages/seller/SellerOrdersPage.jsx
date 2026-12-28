@@ -22,7 +22,9 @@ import {
   FileText,
   X,
   Package,
+  ExternalLink,
 } from 'lucide-react';
+import ProductImage from '../../components/ui/ProductImage';
 
 const STATUS_TABS = [
   { value: '', label: 'Toutes' },
@@ -291,11 +293,11 @@ function SellerOrders() {
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             {item.product?.image ? (
-                              <img
+                              <ProductImage
                                 src={item.product.image}
                                 alt={item.product.title || 'Article'}
                                 className="w-11 h-11 rounded-lg object-cover shrink-0 border"
-                                style={{ borderColor: 'var(--border-color)' }}
+                                style={{ width: 44, height: 44, borderRadius: 8, objectFit: 'cover', borderColor: 'var(--border-color)' }}
                               />
                             ) : (
                               <div
@@ -440,16 +442,26 @@ function SellerOrders() {
                     )}
                   </div>
 
-                  {order.buyer && (
+                  <div className="flex flex-wrap items-center gap-2">
                     <Button
-                      variant={openChats[order.id] ? 'outline' : 'secondary'}
+                      variant="secondary"
                       size="sm"
-                      onClick={() => toggleChat(order.id)}
-                      iconLeft={<MessageSquare size={14} />}
+                      to={`/seller/orders/${order.id}`}
+                      iconLeft={<ExternalLink size={14} />}
                     >
-                      {openChats[order.id] ? 'Fermer le chat' : 'Contacter l’acheteur'}
+                      Voir détails
                     </Button>
-                  )}
+                    {order.buyer && (
+                      <Button
+                        variant={openChats[order.id] ? 'outline' : 'secondary'}
+                        size="sm"
+                        onClick={() => toggleChat(order.id)}
+                        iconLeft={<MessageSquare size={14} />}
+                      >
+                        {openChats[order.id] ? 'Fermer le chat' : 'Contacter l’acheteur'}
+                      </Button>
+                    )}
+                  </div>
                 </div>
 
                 {/* Chat direct vendeur-acheteur (props corrigées) */}

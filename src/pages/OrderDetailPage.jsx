@@ -11,7 +11,7 @@ import toast from 'react-hot-toast';
 import { ArrowLeft, Star, Printer, XCircle, MessageSquare, ChevronDown } from 'lucide-react';
 
 
-function OrderDetail() {
+function OrderDetail({ backTo = '/buyer/orders' }) {
   const { id } = useParams();
   const { isAuthenticated } = useAuth();
   const [order, setOrder] = useState(null);
@@ -92,7 +92,7 @@ function OrderDetail() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link to="/buyer/orders" className="inline-flex items-center gap-1.5 text-sm text-indigo-600 hover:underline">
+      <Link to={backTo} className="inline-flex items-center gap-1.5 text-sm text-indigo-600 hover:underline">
         <ArrowLeft size={16} /> Retour aux commandes
       </Link>
       <div className="mt-4 rounded-xl border border-slate-200 bg-white p-6">
@@ -159,9 +159,11 @@ function OrderDetail() {
             <span className="text-slate-600">
               {order.payment_method === 'card' && 'Carte bancaire'}
               {order.payment_method === 'paypal' && 'PayPal'}
-              {order.payment_method === 'mobile_pay' && 'Mobile Money (Wave / OM)'}
-              {order.payment_method === 'cod' && 'Paiement à la livraison'}
-              {!['card', 'paypal', 'mobile_pay', 'cod'].includes(order.payment_method) && (order.payment_method || 'Non renseigné')}
+              {order.payment_method === 'airtel_money' && 'Airtel Money'}
+              {order.payment_method === 'moov_money' && 'Moov Money'}
+              {order.payment_method === 'mobile_pay' && 'Mobile Money'}
+              {order.payment_method === 'cod' && 'Espèces à la livraison'}
+              {!['card', 'paypal', 'airtel_money', 'moov_money', 'mobile_pay', 'cod'].includes(order.payment_method) && (order.payment_method || 'Non renseigné')}
             </span>
             <span className={`ml-3 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${order.payment_status === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
               {order.payment_status === 'paid' ? 'Payé' : 'En attente de paiement'}
@@ -182,8 +184,9 @@ function OrderDetail() {
         <div className="mt-4 rounded-lg bg-slate-50 p-4 text-sm">
           <p className="font-semibold text-slate-700 mb-1">Adresse de livraison :</p>
           <p>{order.shipping_address}</p>
-          <p>{order.shipping_postal_code} {order.shipping_city}</p>
-          <p>{order.shipping_phone}</p>
+          <p>{order.shipping_city}</p>
+          {order.shipping_phone && <p>{order.shipping_phone}</p>}
+          {order.notes && <p className="mt-2 text-xs text-slate-600"><strong>Note :</strong> {order.notes}</p>}
         </div>
 
         {order.status === 'pending' && (
@@ -248,6 +251,6 @@ function OrderDetail() {
   );
 }
 
-export default function OrderDetailPage() {
-  return <OrderDetail />;
+export default function OrderDetailPage({ backTo = '/buyer/orders' }) {
+  return <OrderDetail backTo={backTo} />;
 }
