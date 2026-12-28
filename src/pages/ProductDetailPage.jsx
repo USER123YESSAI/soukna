@@ -187,24 +187,38 @@ export default function ProductDetailPage({ basePath = '/products' }) {
         )}
       </nav>
 
-      {/* Mise en page 2 colonnes éditoriale (galerie sticky gauche) */}
-      <div className="grid gap-10 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-7 lg:sticky lg:top-24 bg-[#f1f1f1] overflow-hidden">
+      {/* Mise en page 2 colonnes équilibrée (galerie sticky gauche) */}
+      <div className="grid gap-8 lg:grid-cols-12 items-start">
+        <div
+          className="lg:col-span-6 lg:sticky lg:top-24 rounded-2xl border overflow-hidden flex items-center justify-center p-4"
+          style={{
+            background: 'var(--surface-alt)',
+            borderColor: 'var(--border-color)',
+            height: 'min(70vh, 520px)',
+          }}
+        >
           {product.image ? (
             <ProductImage
               src={product.image}
               alt={product.title}
               priority
-              style={{ width: '100%', height: '100%', objectFit: 'cover', aspectRatio: '4/5' }}
+              style={{
+                maxWidth: '100%',
+                maxHeight: '100%',
+                width: 'auto',
+                height: 'auto',
+                objectFit: 'contain',
+                borderRadius: 12,
+              }}
             />
           ) : (
-            <div className="flex aspect-[4/5] items-center justify-center bg-[#f1f1f1] text-[#626262]">
+            <div className="flex h-full w-full items-center justify-center" style={{ color: 'var(--fg-muted)' }}>
               Sans image
             </div>
           )}
         </div>
 
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-6 space-y-6">
           <div className="pb-5 border-b border-[#cecece]">
             <div className="flex items-center gap-2.5 flex-wrap mb-2">
               {product.category && (
