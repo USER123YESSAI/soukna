@@ -5,6 +5,7 @@ import { favoriteService } from '../services/favoriteService';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
 import { formatPrice, getErrorMessage } from '../services/api';
+import { getConditionMeta } from '../utils/productCondition';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import ProductImage from '../components/ui/ProductImage';
 import InlineChat from '../components/messages/InlineChat';
@@ -109,6 +110,7 @@ export default function ProductDetailPage({ basePath = '/products' }) {
   }
 
   const price = product.effective_price ?? product.price;
+  const conditionMeta = getConditionMeta(product.condition);
   const canContactSeller = isAuthenticated && product.seller && product.seller.id !== user?.id;
 
   return (
@@ -149,14 +151,26 @@ export default function ProductDetailPage({ basePath = '/products' }) {
 
         <div className="lg:col-span-5 space-y-6">
           <div className="pb-5 border-b border-[#cecece]">
-            {product.category && (
-              <Link
-                to={`${basePath}?category_id=${product.category.id}`}
-                className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#626262] hover:text-[#080808] no-underline mb-2"
+            <div className="flex items-center gap-2.5 flex-wrap mb-2">
+              {product.category && (
+                <Link
+                  to={`${basePath}?category_id=${product.category.id}`}
+                  className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#626262] hover:text-[#080808] no-underline"
+                >
+                  {product.category.name}
+                </Link>
+              )}
+              <span
+                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold border"
+                style={{
+                  background: conditionMeta.pillBg,
+                  color: conditionMeta.pillColor,
+                  borderColor: conditionMeta.pillBorder,
+                }}
               >
-                {product.category.name}
-              </Link>
-            )}
+                {conditionMeta.label}
+              </span>
+            </div>
             <h1 className="ed-display text-3xl sm:text-5xl text-[#080808]">
               {product.title}
             </h1>

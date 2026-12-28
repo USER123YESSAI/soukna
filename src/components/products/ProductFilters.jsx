@@ -29,6 +29,7 @@ export default function ProductFilters({ filters, categories, onChange }) {
   const hasActiveFilters =
     filters.search ||
     filters.category_id ||
+    filters.condition ||
     filters.min_price ||
     filters.max_price ||
     filters.in_stock ||
@@ -39,6 +40,7 @@ export default function ProductFilters({ filters, categories, onChange }) {
     onChange({
       search: '',
       category_id: '',
+      condition: '',
       min_price: '',
       max_price: '',
       in_stock: false,
@@ -48,8 +50,13 @@ export default function ProductFilters({ filters, categories, onChange }) {
     });
   };
 
+  const conditionTabs = [
+    { key: 'all', label: 'Tous', value: '' },
+    { key: 'new', label: 'Neuf', value: 'new' },
+    { key: 'second_hand', label: 'Occasion', value: 'second_hand' },
+  ];
+
   const quickTabs = [
-    { key: 'all', label: 'Tous', active: !filters.on_sale && !filters.in_stock, onClick: () => onChange({ on_sale: false, in_stock: false }) },
     { key: 'sale', label: 'En promo', active: !!filters.on_sale, onClick: () => onChange({ on_sale: !filters.on_sale }) },
     { key: 'stock', label: 'En stock', active: !!filters.in_stock, onClick: () => onChange({ in_stock: !filters.in_stock }) },
   ];
@@ -79,7 +86,42 @@ export default function ProductFilters({ filters, categories, onChange }) {
           borderBottom: '1px solid var(--border-color)',
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+          {conditionTabs.map((tab) => {
+            const active = (filters.condition || '') === tab.value;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => onChange({ condition: tab.value })}
+                aria-pressed={active}
+                style={{
+                  background: active ? 'var(--pill-bg)' : 'var(--surface-alt)',
+                  color: active ? 'var(--pill-fg)' : 'var(--fg)',
+                  border: `1px solid ${active ? 'var(--pill-bg)' : 'var(--border-color)'}`,
+                  borderRadius: 999,
+                  padding: '7px 16px',
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  minHeight: 36,
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+
+          <span
+            aria-hidden="true"
+            style={{
+              width: 1,
+              height: 20,
+              background: 'var(--border-color)',
+              margin: '0 4px',
+            }}
+          />
+
           {quickTabs.map((tab) => (
             <button
               key={tab.key}

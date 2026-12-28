@@ -5,6 +5,7 @@ import { useCart } from '../../contexts/CartContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { favoriteService } from '../../services/favoriteService';
+import { getConditionMeta } from '../../utils/productCondition';
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { Heart } from 'lucide-react';
@@ -42,6 +43,7 @@ export default function ProductCard({
   const discountPercent = hasDiscount
     ? Math.round(((oldPrice - price) / oldPrice) * 100)
     : 0;
+  const conditionMeta = getConditionMeta(product.condition);
 
   const handleAddToCart = async (e) => {
     e.preventDefault();
@@ -117,14 +119,27 @@ export default function ProductCard({
           }}
         />
 
-        {hasDiscount && discountPercent > 0 && (
+        <div className="absolute top-3 left-3 z-10 flex flex-col items-start gap-1.5">
+          {hasDiscount && discountPercent > 0 && (
+            <span
+              className="text-[11px] font-bold px-2.5 py-1 rounded-full"
+              style={{ background: '#ff6b4a', color: '#000000' }}
+            >
+              -{discountPercent}%
+            </span>
+          )}
           <span
-            className="absolute top-3 left-3 z-10 text-white text-[11px] font-bold px-2.5 py-1 rounded-full"
-            style={{ background: '#ff6b4a', color: '#000000' }}
+            className="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full border"
+            style={{
+              background: conditionMeta.badgeBg,
+              color: conditionMeta.badgeColor,
+              borderColor: conditionMeta.badgeBorder,
+              backdropFilter: 'blur(6px)',
+            }}
           >
-            -{discountPercent}%
+            {conditionMeta.label}
           </span>
-        )}
+        </div>
 
         <button
           type="button"

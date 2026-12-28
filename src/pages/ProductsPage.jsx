@@ -21,6 +21,7 @@ export default function ProductsPage({ basePath = '/products' }) {
   const [filters, setFilters] = useState({
     search: searchParams.get('search') || searchParams.get('q') || '',
     category_id: searchParams.get('category_id') || '',
+    condition: searchParams.get('condition') || '',
     min_price: searchParams.get('min_price') || '',
     max_price: searchParams.get('max_price') || '',
     in_stock: searchParams.get('in_stock') === 'true',
@@ -41,6 +42,7 @@ export default function ProductsPage({ basePath = '/products' }) {
       };
       if (debouncedSearch) params.search = debouncedSearch;
       if (filters.category_id) params.category_id = filters.category_id;
+      if (filters.condition) params.condition = filters.condition;
       if (filters.min_price) params.min_price = filters.min_price;
       if (filters.max_price) params.max_price = filters.max_price;
       if (filters.in_stock) params.in_stock = 'true';
@@ -61,7 +63,7 @@ export default function ProductsPage({ basePath = '/products' }) {
     } finally {
       setLoading(false);
     }
-  }, [filters.page, filters.sort, filters.category_id, filters.min_price, filters.max_price, filters.in_stock, filters.on_sale, debouncedSearch]);
+  }, [filters.page, filters.sort, filters.category_id, filters.condition, filters.min_price, filters.max_price, filters.in_stock, filters.on_sale, debouncedSearch]);
 
   useEffect(() => {
     categoryService.getAll().then(({ data }) => {
@@ -77,6 +79,7 @@ export default function ProductsPage({ basePath = '/products' }) {
     const params = new URLSearchParams();
     if (filters.search) params.set('search', filters.search);
     if (filters.category_id) params.set('category_id', filters.category_id);
+    if (filters.condition) params.set('condition', filters.condition);
     if (filters.min_price) params.set('min_price', filters.min_price);
     if (filters.max_price) params.set('max_price', filters.max_price);
     if (filters.in_stock) params.set('in_stock', 'true');

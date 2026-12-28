@@ -11,8 +11,9 @@ import Input from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
 import { getErrorMessage } from '../../services/api';
 import { compressImage, compressImages } from '../../utils/imageCompressor';
+import { PRODUCT_CONDITIONS } from '../../utils/productCondition';
 import toast from 'react-hot-toast';
-import { Check, X } from 'lucide-react';
+import { Check, X, Camera } from 'lucide-react';
 
 
 function ProductForm() {
@@ -23,9 +24,11 @@ function ProductForm() {
   const [loading, setLoading] = useState(isEdit);
   const [submitting, setSubmitting] = useState(false);
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({
-    defaultValues: { status: 'published', quantity: 1 },
+  const { register, handleSubmit, reset, watch, formState: { errors } } = useForm({
+    defaultValues: { status: 'published', condition: 'new', quantity: 1 },
   });
+
+  const selectedCondition = watch('condition');
 
   useEffect(() => {
     let cancelled = false;
@@ -56,6 +59,7 @@ function ProductForm() {
           quantity: data.quantity,
           category_id: data.category?.id,
           status: data.status,
+          condition: data.condition || 'new',
           image_url: data.image && (data.image.startsWith('http://') || data.image.startsWith('https://')) ? data.image : '',
           sale_price: data.sale_price || '',
           sale_starts_at: data.sale_starts_at?.slice(0, 16) || '',
@@ -182,6 +186,16 @@ function ProductForm() {
             </Select>
 
             <Select
+              label="État du produit *"
+              error={errors.condition?.message}
+              {...register('condition', { required: "Veuillez préciser l'état du produit" })}
+            >
+              {PRODUCT_CONDITIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </Select>
+
+            <Select
               label="Statut de publication"
               {...register('status')}
             >
@@ -193,6 +207,22 @@ function ProductForm() {
           {/* Photos */}
           <div className="space-y-4 pt-2 border-t border-slate-100">
             <h4 className="text-sm font-bold text-slate-900">Photos de l'article</h4>
+
+            {selectedCondition && selectedCondition !== 'new' && (
+              <div
+                className="flex items-start gap-2.5 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed"
+                style={{
+                  background: 'var(--status-warning-bg)',
+                  color: 'var(--status-warning-fg)',
+                  border: '1px solid var(--status-warning-border)',
+                }}
+              >
+                <Camera size={15} className="shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  <strong>Conseil occasion :</strong> ajoutez de vraies photos prises avec votre téléphone (évitez les images trouvées sur Google) pour rassurer les acheteurs et vendre plus vite.
+                </span>
+              </div>
+            )}
 
             <div>
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
