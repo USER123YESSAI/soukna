@@ -140,7 +140,7 @@ function SellerProducts() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredProducts.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-50/70 transition-colors">
+                  <tr key={p.id} className="hover:bg-[var(--surface-alt)] transition-colors">
                     <td className="py-3.5 px-4 font-semibold text-slate-900">
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
@@ -167,8 +167,8 @@ function SellerProducts() {
                         className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums"
                         style={
                           p.quantity > 0
-                            ? { color: '#34d399', background: 'rgba(52, 211, 153, 0.14)', border: '1px solid rgba(52, 211, 153, 0.32)' }
-                            : { color: '#ff6b4a', background: 'rgba(255, 107, 74, 0.14)', border: '1px solid rgba(255, 107, 74, 0.32)' }
+                            ? { color: 'var(--status-success-fg)', background: 'var(--status-success-bg)', border: '1px solid var(--status-success-border)' }
+                            : { color: 'var(--status-danger-fg)', background: 'var(--status-danger-bg)', border: '1px solid var(--status-danger-border)' }
                         }
                       >
                         {p.quantity > 0 ? `${p.quantity} en stock` : 'Rupture'}

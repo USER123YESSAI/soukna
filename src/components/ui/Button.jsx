@@ -31,7 +31,7 @@ export default function Button({
     primary: 'bg-[var(--pill-bg)] hover:opacity-90 text-[var(--pill-fg)] border-[var(--pill-bg)]',
     secondary: 'bg-[var(--surface)] hover:bg-[var(--surface-alt)] text-[var(--fg)] border-[var(--border-color)] hover:border-[var(--border-strong)]',
     dark: 'bg-[var(--pill-bg)] hover:opacity-90 text-[var(--pill-fg)] border-[var(--pill-bg)]',
-    danger: 'bg-[var(--surface-alt)] hover:bg-[#ff6b4a]/15 text-[#ff6b4a] border-[#ff6b4a]/40 hover:border-[#ff6b4a]',
+    danger: 'bg-[var(--status-danger-bg)] hover:opacity-85 text-[var(--status-danger-fg)] border-[var(--status-danger-border)]',
     dangerSolid: 'bg-[#e12a12] hover:bg-[#b8200d] text-white border-[#e12a12]',
     outline: 'bg-transparent hover:bg-[var(--surface-alt)] text-[var(--fg)] border-[var(--border-strong)]',
     ghost: 'bg-transparent hover:bg-[var(--surface-alt)] text-[var(--fg)] border-transparent',
