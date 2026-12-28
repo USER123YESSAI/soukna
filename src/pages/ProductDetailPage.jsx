@@ -295,11 +295,11 @@ export default function ProductDetailPage({ basePath = '/products' }) {
             )}
             <details className="border-b border-[#cecece] py-3">
               <summary className="flex items-center justify-between cursor-pointer text-sm font-semibold text-[#080808] list-none">
-                <span>Livraison &amp; Retours</span>
+                <span>Livraison &amp; Remise locale</span>
                 <Plus size={16} aria-hidden="true" />
               </summary>
               <p className="pt-2 pb-1 text-sm text-[#626262]">
-                Expédition suivie et garantie acheteur Soukna incluse sur chaque commande.
+                Convenez directement avec le vendeur via le chat : remise en main propre, livraison dans votre quartier ou coursier / moto-taxi. Privilégiez un lieu public et vérifiez l’article avant de payer.
               </p>
             </details>
             <details className="border-b border-[#cecece] py-3">
@@ -308,7 +308,7 @@ export default function ProductDetailPage({ basePath = '/products' }) {
                 <Plus size={16} aria-hidden="true" />
               </summary>
               <p className="pt-2 pb-1 text-sm text-[#626262]">
-                Paiement sécurisé par carte ou à la livraison selon les options du vendeur.
+                Espèces à la livraison, Airtel Money ou Moov Money selon l’accord convenu avec le vendeur.
               </p>
             </details>
           </div>

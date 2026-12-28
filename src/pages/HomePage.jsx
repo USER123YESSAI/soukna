@@ -156,19 +156,19 @@ export default function HomePage() {
                 style={statCardStyle}
               >
                 <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent-coral)' }} />
-                Nouvelle saison
+                Marketplace locale · Tchad
               </span>
 
               <h1 className="text-4xl sm:text-6xl xl:text-[64px] font-bold tracking-[-0.045em] leading-[1.03] m-0" style={{ color: 'var(--fg)' }}>
-                L&apos;essentiel,
+                Achetez local,
                 <br />
-                sélectionné avec
+                négociez la livraison
                 <br />
-                <span style={{ color: 'var(--accent-coral)' }}>exigence.</span>
+                <span style={{ color: 'var(--accent-coral)' }}>directement.</span>
               </h1>
 
               <p className="mt-6 text-[15px] sm:text-base leading-relaxed max-w-md m-0" style={{ color: 'var(--fg-muted)' }}>
-                Mode, high-tech et maison, directement auprès de vendeurs de confiance.
+                Mode, high-tech et maison à N&apos;Djamena et partout au Tchad. Échangez via le chat avec le vendeur pour convenir du lieu et du paiement.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -303,8 +303,8 @@ export default function HomePage() {
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               { stat: '0 FCFA', label: "Frais d'ouverture de boutique" },
-              { stat: '2 min', label: 'Pour publier votre premier article' },
-              { stat: 'Direct', label: 'Messagerie avec les acheteurs' },
+              { stat: 'Direct', label: 'Négociez livraison & remise par chat' },
+              { stat: 'Local', label: 'Paiement cash, Airtel ou Moov Money' },
             ].map((item) => (
               <div key={item.label} className="rounded-2xl px-6 py-5" style={statCardStyle}>
                 <div className="text-2xl sm:text-[26px] font-bold tabular-nums" style={{ color: 'var(--fg)' }}>

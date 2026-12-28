@@ -191,12 +191,44 @@ export default function InlineChat({
         )}
       </div>
 
-      {/* Zone saisie */}
+      {/* Zone saisie + messages rapides négociation livraison */}
       <div style={{
         padding: '8px 10px',
-        borderTop: '1px solid var(--border)',
+        borderTop: '1px solid var(--border-color)',
         background: 'var(--surface)',
       }}>
+        <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 8 }}>
+          {[
+            'Disponible ?',
+            'Livraison à mon quartier ?',
+            'Frais de livraison ?',
+            'Point de rencontre ?',
+          ].map((quick) => (
+            <button
+              key={quick}
+              type="button"
+              onClick={() => {
+                setText(quick);
+                inputRef.current?.focus();
+              }}
+              style={{
+                padding: '4px 10px',
+                borderRadius: 999,
+                border: '1px solid var(--border-color)',
+                background: 'var(--surface-alt)',
+                color: 'var(--fg)',
+                fontSize: 11,
+                fontWeight: 500,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              {quick}
+            </button>
+          ))}
+        </div>
+
         <form onSubmit={handleSend} style={{ display: 'flex', gap: 6 }}>
           <input
             ref={inputRef}
@@ -205,40 +237,36 @@ export default function InlineChat({
             onKeyDown={e => {
               if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(e); }
             }}
-            placeholder="Écrire un message..."
+            placeholder="Négocier le prix ou la livraison..."
             style={{
               flex: 1, padding: '8px 12px',
               border: '1px solid var(--border-color)',
-              borderRadius: 10, fontSize: 13,
+              borderRadius: 999, fontSize: 13,
+              background: 'var(--surface-alt)', color: 'var(--fg)',
               outline: 'none', fontFamily: 'inherit',
-              transition: 'border-color .15s',
             }}
-            onFocus={e => e.target.style.borderColor = accentColor}
-            onBlur={e => e.target.style.borderColor = 'var(--border)'}
           />
           <button
             type="submit"
             disabled={!text.trim() || sending}
+            aria-label="Envoyer"
             style={{
-              width: 34, height: 34, borderRadius: 10,
+              width: 36, height: 36, borderRadius: 999,
               border: 'none',
               cursor: !text.trim() || sending ? 'not-allowed' : 'pointer',
-              background: !text.trim() || sending
-                ? '#e2e8f0'
-                : `linear-gradient(135deg, ${accentColor}, #8b5cf6)`,
-              color: !text.trim() || sending ? '#94a3b8' : 'white',
+              background: !text.trim() || sending ? 'var(--surface-alt)' : 'var(--pill-bg)',
+              color: !text.trim() || sending ? 'var(--fg-muted)' : 'var(--pill-fg)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               flexShrink: 0, transition: 'all .15s',
-              boxShadow: !text.trim() || sending ? 'none' : `0 2px 8px ${accentColor}40`,
             }}
           >
             {sending
               ? <div style={{
                   width: 14, height: 14, borderRadius: 99,
-                  border: '2px solid #94a3b8', borderTopColor: 'transparent',
+                  border: '2px solid currentColor', borderTopColor: 'transparent',
                   animation: 'spin .6s linear infinite',
                 }} />
-              : <Send size={14} strokeWidth={2.5} />
+              : <Send size={14} strokeWidth={2.2} />
             }
           </button>
         </form>

@@ -306,6 +306,38 @@ function MessagesContent() {
               </div>
 
               <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border-color)', background: 'var(--surface)' }}>
+                <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 10 }}>
+                  {[
+                    'Bonjour, est-ce disponible ?',
+                    'Livraison possible à mon quartier ?',
+                    'Quels sont les frais de livraison ?',
+                    'On peut se retrouver en lieu public ?',
+                    'Paiement à la livraison possible ?',
+                  ].map((quick) => (
+                    <button
+                      key={quick}
+                      type="button"
+                      onClick={() => {
+                        setNewMessage(quick);
+                        inputRef.current?.focus();
+                      }}
+                      style={{
+                        padding: '5px 12px',
+                        borderRadius: 999,
+                        border: '1px solid var(--border-color)',
+                        background: 'var(--surface-alt)',
+                        color: 'var(--fg)',
+                        fontSize: 12,
+                        fontWeight: 500,
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {quick}
+                    </button>
+                  ))}
+                </div>
                 <form onSubmit={handleSend} style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
                   <textarea
                     ref={inputRef}
