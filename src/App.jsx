@@ -48,6 +48,7 @@ const SellerOrdersPage = lazy(() => import('./pages/seller/SellerOrdersPage'));
 const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'));
 const AdminUsersPage = lazy(() => import('./pages/admin/AdminUsersPage'));
 const AdminProductsPage = lazy(() => import('./pages/admin/AdminProductsPage'));
+const AdminReportsPage = lazy(() => import('./pages/admin/AdminReportsPage'));
 const AdminCouponsPage = lazy(() => import('./pages/admin/AdminCouponsPage'));
 const AdminCategoriesPage = lazy(() => import('./pages/admin/AdminCategoriesPage'));
 const BuyerDashboardPage = lazy(() => import('./pages/buyer/BuyerDashboardPage'));
@@ -126,6 +127,7 @@ export default function App() {
                     <Route path="catalogue/:id" element={<ProductDetailPage basePath="/admin/catalogue" />} />
                     <Route path="users" element={<AdminUsersPage />} />
                     <Route path="products" element={<AdminProductsPage />} />
+                    <Route path="reports" element={<AdminReportsPage />} />
                     <Route path="categories" element={<AdminCategoriesPage />} />
                     <Route path="coupons" element={<AdminCouponsPage />} />
                     <Route path="messages" element={<MessagesPage />} />

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productService } from '../services/productService';
 import { favoriteService } from '../services/favoriteService';
+import { reportService, REPORT_REASONS } from '../services/reportService';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
 import { formatPrice, getErrorMessage } from '../services/api';
@@ -13,7 +14,7 @@ import ProductSeoSchema from '../components/seo/ProductSeoSchema';
 import ProductReviews from '../components/products/ProductReviews';
 import toast from 'react-hot-toast';
 import Button from '../components/ui/Button';
-import { Star, ShoppingCart, Zap, Heart, MessageSquare, Plus, Share2, Check } from 'lucide-react';
+import { Star, ShoppingCart, Zap, Heart, MessageSquare, Plus, Share2, Check, Flag, X } from 'lucide-react';
 
 export default function ProductDetailPage({ basePath = '/products' }) {
   const { id } = useParams();
@@ -27,6 +28,10 @@ export default function ProductDetailPage({ basePath = '/products' }) {
   const [adding, setAdding] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [reportReason, setReportReason] = useState('scam');
+  const [reportDetails, setReportDetails] = useState('');
+  const [reportSubmitting, setReportSubmitting] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -132,6 +137,34 @@ export default function ProductDetailPage({ basePath = '/products' }) {
       setTimeout(() => setCopiedLink(false), 2000);
     } catch {
       toast.error('Impossible de copier le lien');
+    }
+  };
+
+  const handleOpenReport = () => {
+    if (!isAuthenticated) {
+      toast.error('Connectez-vous pour signaler une annonce');
+      navigate('/login');
+      return;
+    }
+    setShowReportModal(true);
+  };
+
+  const handleSubmitReport = async (e) => {
+    e.preventDefault();
+    setReportSubmitting(true);
+    try {
+      const { data } = await reportService.reportProduct(product.id, {
+        reason: reportReason,
+        details: reportDetails.trim() || null,
+      });
+      toast.success(data?.message || 'Signalement envoyé');
+      setShowReportModal(false);
+      setReportDetails('');
+      setReportReason('scam');
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setReportSubmitting(false);
     }
   };
 
@@ -332,6 +365,127 @@ export default function ProductDetailPage({ basePath = '/products' }) {
               <span>{copiedLink ? 'Copié' : 'Copier le lien'}</span>
             </button>
           </div>
+
+          {product.seller?.id !== user?.id && (
+            <button
+              type="button"
+              onClick={handleOpenReport}
+              className="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer bg-transparent border-0 p-0 hover:underline underline-offset-4"
+              style={{ color: 'var(--fg-muted)' }}
+            >
+              <Flag size={13} aria-hidden="true" />
+              <span>Signaler cette annonce</span>
+            </button>
+          )}
+
+          {showReportModal && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Signaler cette annonce"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4"
+              style={{ background: 'rgba(0, 0, 0, 0.6)', backdropFilter: 'blur(4px)' }}
+            >
+              <div
+                className="w-full max-w-md rounded-2xl p-6 space-y-4 border"
+                style={{
+                  background: 'var(--surface)',
+                  color: 'var(--fg)',
+                  borderColor: 'var(--border-color)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-base font-bold m-0" style={{ color: 'var(--fg)' }}>
+                    Signaler cette annonce
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setShowReportModal(false)}
+                    aria-label="Fermer"
+                    className="w-8 h-8 rounded-full flex items-center justify-center border cursor-pointer"
+                    style={{
+                      background: 'var(--surface-alt)',
+                      color: 'var(--fg)',
+                      borderColor: 'var(--border-color)',
+                    }}
+                  >
+                    <X size={14} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <form onSubmit={handleSubmitReport} className="space-y-4">
+                  <div>
+                    <label
+                      htmlFor="report-reason"
+                      className="block text-xs font-bold uppercase tracking-wider mb-1.5"
+                      style={{ color: 'var(--fg-muted)' }}
+                    >
+                      Motif du signalement *
+                    </label>
+                    <select
+                      id="report-reason"
+                      value={reportReason}
+                      onChange={(e) => setReportReason(e.target.value)}
+                      className="w-full h-11 rounded-xl px-3 text-sm border outline-none"
+                      style={{
+                        background: 'var(--surface-alt)',
+                        color: 'var(--fg)',
+                        borderColor: 'var(--border-color)',
+                      }}
+                    >
+                      {REPORT_REASONS.map((r) => (
+                        <option key={r.value} value={r.value}>{r.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="report-details"
+                      className="block text-xs font-bold uppercase tracking-wider mb-1.5"
+                      style={{ color: 'var(--fg-muted)' }}
+                    >
+                      Précisions (optionnel)
+                    </label>
+                    <textarea
+                      id="report-details"
+                      rows={3}
+                      maxLength={1000}
+                      value={reportDetails}
+                      onChange={(e) => setReportDetails(e.target.value)}
+                      placeholder="Décrivez brièvement le problème..."
+                      className="w-full rounded-xl p-3 text-sm border outline-none resize-none"
+                      style={{
+                        background: 'var(--surface-alt)',
+                        color: 'var(--fg)',
+                        borderColor: 'var(--border-color)',
+                      }}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2.5 pt-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setShowReportModal(false)}
+                    >
+                      Annuler
+                    </Button>
+                    <Button
+                      type="submit"
+                      variant="danger"
+                      size="sm"
+                      loading={reportSubmitting}
+                      iconLeft={<Flag size={14} />}
+                    >
+                      Envoyer
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
 
           {showChat && canContactSeller && (
             <div className="pt-2">

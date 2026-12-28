@@ -7,6 +7,7 @@ const ADMIN_NAV = [
   { type: 'section', label: 'GESTION' },
   { to: '/admin/users', label: 'Utilisateurs', icon: 'users' },
   { to: '/admin/products', label: 'Modération produits', icon: 'shield' },
+  { to: '/admin/reports', label: 'Signalements', icon: 'shield' },
   { to: '/admin/catalogue', label: 'Catalogue global', icon: 'grid' },
   { type: 'section', label: 'CONFIG & MARKETING' },
   {
