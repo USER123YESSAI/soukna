@@ -40,7 +40,7 @@ function CartContent() {
   const total = cart?.total ?? items.reduce((sum, item) => sum + parseFloat(item.subtotal || 0), 0);
 
   return (
-    <div className="max-w-6xl mx-auto py-4">
+    <div className="max-w-6xl mx-auto py-2">
       <PageHeader
         title={`Mon Panier (${items.length})`}
         subtitle="Vérifiez vos articles avant de finaliser votre commande"
@@ -56,97 +56,122 @@ function CartContent() {
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        {/* Liste des articles */}
-        <div className="lg:col-span-2 divide-y divide-[#cecece] border-t border-b border-[#080808]">
-          {items.map((item) => (
-            <div key={item.id} className="py-5 flex flex-wrap sm:flex-nowrap items-center gap-4">
-              <div className="w-20 aspect-[4/5] overflow-hidden bg-[#f1f1f1] shrink-0">
-                <ProductImage
-                  src={item.product?.image}
-                  alt={item.product?.title || 'Produit'}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="flex-1 min-w-[180px]">
-                <Link
-                  to={`/products/${item.product?.id}`}
-                  className="font-semibold text-[#080808] text-base hover:underline underline-offset-4 line-clamp-2 no-underline"
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* Liste compacte des articles */}
+        <Card padding={false} className="lg:col-span-8 overflow-hidden">
+          <div className="divide-y" style={{ borderColor: 'var(--border-color)' }}>
+            {items.map((item) => (
+              <div
+                key={item.id}
+                className="px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-3.5 transition-colors hover:bg-[var(--surface-alt)]"
+                style={{ borderColor: 'var(--border-color)' }}
+              >
+                <div
+                  className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border"
+                  style={{ background: 'var(--surface-alt)', borderColor: 'var(--border-color)' }}
                 >
-                  {item.product?.title}
-                </Link>
-                <p className="text-xs text-[#626262] mt-1 font-medium tabular-nums">
-                  Prix unitaire : <span className="text-[#080808]">{formatPrice(item.product?.price || item.unit_price)}</span>
-                </p>
-                {item.product?.seller && (
-                  <p className="text-xs text-[#626262] mt-0.5">Vendeur : {item.product.seller.name}</p>
-                )}
-              </div>
-
-              {/* Sélecteur quantité accessible (36px+) et sous-total */}
-              <div className="flex items-center gap-4 shrink-0 ml-auto">
-                <div className="flex items-center border border-[#cecece] bg-white">
-                  <button
-                    type="button"
-                    aria-label={`Diminuer la quantité de ${item.product?.title || 'cet article'}`}
-                    onClick={() => updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
-                    disabled={item.quantity <= 1}
-                    className="w-9 h-9 flex items-center justify-center text-[#080808] hover:bg-[#f1f1f1] disabled:opacity-35 cursor-pointer transition-colors"
-                  >
-                    <Minus size={14} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                  <span className="w-9 text-center text-sm font-semibold text-[#080808] tabular-nums">
-                    {item.quantity}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={`Augmenter la quantité de ${item.product?.title || 'cet article'}`}
-                    onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
-                    className="w-9 h-9 flex items-center justify-center text-[#080808] hover:bg-[#f1f1f1] cursor-pointer transition-colors"
-                  >
-                    <Plus size={14} strokeWidth={2} aria-hidden="true" />
-                  </button>
+                  <ProductImage
+                    src={item.product?.image}
+                    alt={item.product?.title || 'Produit'}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
                 </div>
 
-                <div className="w-24 text-right">
-                  <p className="font-bold text-sm sm:text-base text-[#080808] tabular-nums">{formatPrice(item.subtotal)}</p>
+                <div className="flex-1 min-w-[140px]">
+                  <Link
+                    to={`/products/${item.product?.id}`}
+                    className="font-semibold text-sm hover:underline underline-offset-4 line-clamp-1 no-underline"
+                    style={{ color: 'var(--fg)' }}
+                  >
+                    {item.product?.title}
+                  </Link>
+                  <p className="text-xs m-0 mt-0.5 tabular-nums" style={{ color: 'var(--fg-muted)' }}>
+                    {formatPrice(item.product?.price || item.unit_price)} / unité
+                    {item.product?.seller ? ` · ${item.product.seller.name}` : ''}
+                  </p>
                 </div>
 
-                <button
-                  type="button"
-                  aria-label={`Retirer ${item.product?.title || 'cet article'} du panier`}
-                  onClick={() => removeItem(item.id)}
-                  className="w-9 h-9 flex items-center justify-center text-[#626262] hover:text-[#e12a12] hover:bg-[#fff5f4] transition-colors cursor-pointer"
-                >
-                  <Trash2 size={16} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+                {/* Contrôles compacts */}
+                <div className="flex items-center gap-3 shrink-0 ml-auto">
+                  <div
+                    className="flex items-center rounded-full border"
+                    style={{ background: 'var(--surface)', borderColor: 'var(--border-color)' }}
+                  >
+                    <button
+                      type="button"
+                      aria-label={`Diminuer la quantité de ${item.product?.title || 'cet article'}`}
+                      onClick={() => updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
+                      disabled={item.quantity <= 1}
+                      className="w-8 h-8 flex items-center justify-center rounded-full disabled:opacity-35 cursor-pointer transition-colors hover:bg-[var(--surface-alt)]"
+                      style={{ color: 'var(--fg)' }}
+                    >
+                      <Minus size={13} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                    <span className="w-7 text-center text-xs font-bold tabular-nums" style={{ color: 'var(--fg)' }}>
+                      {item.quantity}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={`Augmenter la quantité de ${item.product?.title || 'cet article'}`}
+                      onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
+                      className="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer transition-colors hover:bg-[var(--surface-alt)]"
+                      style={{ color: 'var(--fg)' }}
+                    >
+                      <Plus size={13} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                  </div>
 
-        {/* Sidebar Résumé Sticky */}
-        <div className="lg:col-span-1 sticky top-24">
-          <Card className="p-6 border-[#080808]">
-            <h2 className="text-base font-bold uppercase tracking-wider text-[#080808] pb-4 border-b border-[#cecece]">
+                  <p
+                    className="w-24 text-right font-bold text-sm tabular-nums m-0 whitespace-nowrap"
+                    style={{ color: 'var(--fg)' }}
+                  >
+                    {formatPrice(item.subtotal)}
+                  </p>
+
+                  <button
+                    type="button"
+                    aria-label={`Retirer ${item.product?.title || 'cet article'} du panier`}
+                    onClick={() => removeItem(item.id)}
+                    className="w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer"
+                    style={{ color: 'var(--fg-muted)' }}
+                    title="Retirer"
+                  >
+                    <Trash2 size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+
+        {/* Résumé compact sticky */}
+        <div className="lg:col-span-4 lg:sticky lg:top-24">
+          <Card className="p-5">
+            <h2
+              className="text-sm font-bold uppercase tracking-wider pb-3 m-0 border-b"
+              style={{ color: 'var(--fg)', borderColor: 'var(--border-color)' }}
+            >
               Résumé
             </h2>
 
-            <div className="space-y-3 py-4 border-b border-[#cecece] text-sm">
-              <div className="flex justify-between text-[#626262]">
+            <div className="space-y-2.5 py-3.5 border-b text-xs" style={{ borderColor: 'var(--border-color)' }}>
+              <div className="flex justify-between gap-2" style={{ color: 'var(--fg-muted)' }}>
                 <span>Sous-total ({items.length} article{items.length > 1 ? 's' : ''})</span>
-                <span className="font-semibold text-[#080808] tabular-nums">{formatPrice(total)}</span>
+                <span className="font-semibold tabular-nums" style={{ color: 'var(--fg)' }}>
+                  {formatPrice(total)}
+                </span>
               </div>
-              <div className="flex justify-between text-[#626262]">
-                <span>Livraison standard</span>
-                <span className="font-semibold text-[#080808]">Gratuite</span>
+              <div className="flex justify-between gap-2" style={{ color: 'var(--fg-muted)' }}>
+                <span>Livraison</span>
+                <span className="font-semibold" style={{ color: 'var(--fg)' }}>À convenir</span>
               </div>
             </div>
 
-            <div className="flex justify-between items-baseline py-5">
-              <span className="text-sm font-bold uppercase tracking-wider text-[#080808]">Total</span>
-              <span className="text-2xl font-bold text-[#080808] tabular-nums">
+            <div className="flex justify-between items-baseline py-4">
+              <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--fg)' }}>
+                Total
+              </span>
+              <span className="text-xl font-bold tabular-nums" style={{ color: 'var(--fg)' }}>
                 {formatPrice(total)}
               </span>
             </div>
@@ -154,21 +179,21 @@ function CartContent() {
             <Button
               to="/checkout"
               variant="primary"
-              size="lg"
-              className="w-full uppercase tracking-wider text-xs"
-              iconRight={<ArrowRight size={16} />}
+              size="md"
+              className="w-full whitespace-nowrap"
+              iconRight={<ArrowRight size={15} />}
             >
-              Commander maintenant
+              Passer la commande
             </Button>
 
-            <div className="mt-6 pt-5 border-t border-[#cecece] space-y-2.5 text-xs text-[#626262]">
+            <div className="mt-4 pt-3.5 border-t space-y-2 text-[11.5px]" style={{ borderColor: 'var(--border-color)', color: 'var(--fg-muted)' }}>
               <div className="flex items-center gap-2">
-                <ShieldCheck size={15} className="text-[#080808] shrink-0" aria-hidden="true" />
-                <span>Paiement sécurisé et protégé</span>
+                <ShieldCheck size={14} className="shrink-0" style={{ color: 'var(--fg)' }} aria-hidden="true" />
+                <span>Paiement à la livraison ou Mobile Money</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check size={15} className="text-[#080808] shrink-0" aria-hidden="true" />
-                <span>Garantie acheteur Soukna</span>
+                <Check size={14} className="shrink-0" style={{ color: 'var(--fg)' }} aria-hidden="true" />
+                <span>Négociez la remise directement par chat</span>
               </div>
             </div>
           </Card>
