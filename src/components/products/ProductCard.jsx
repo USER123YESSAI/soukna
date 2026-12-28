@@ -3,6 +3,7 @@ import { formatPrice } from '../../services/api';
 import ProductImage from '../ui/ProductImage';
 import { useCart } from '../../contexts/CartContext';
 import { useAuth } from '../../contexts/AuthContext';
+import { useTheme } from '../../contexts/ThemeContext';
 import { favoriteService } from '../../services/favoriteService';
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
@@ -13,16 +14,17 @@ export default function ProductCard({
   basePath = '/products',
   isFlashSale = false,
   priority = false,
-  variant = 'light',
+  variant,
 }) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
+  const { isDark: themeIsDark } = useTheme();
   const [favorite, setFavorite] = useState(Boolean(product.is_favorite));
   const [favLoading, setFavLoading] = useState(false);
   const [adding, setAdding] = useState(false);
 
-  const isDark = variant === 'dark';
+  const isDark = variant ? variant === 'dark' : themeIsDark;
 
   useEffect(() => {
     setFavorite(Boolean(product.is_favorite));

@@ -9,7 +9,7 @@ export default function Footer() {
         <Link to="/" className="dk-footer-brand" aria-label="Soukna Accueil">
           <img src="/soukna-mark.svg" alt="" width="24" height="24" style={{ borderRadius: 5 }} />
           <span>
-            soukna<span style={{ color: '#ff6b4a' }}>.</span>
+            soukna<span style={{ color: 'var(--accent-coral)' }}>.</span>
           </span>
         </Link>
 
@@ -25,10 +25,11 @@ export default function Footer() {
 
       <style>{`
         .dk-footer {
-          background: #000000;
-          color: #ffffff;
-          border-top: 1px solid #1c1c1f;
+          background: var(--bg);
+          color: var(--fg);
+          border-top: 1px solid var(--border-color);
           padding: 28px var(--edge);
+          transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .dk-footer-inner {
@@ -46,7 +47,7 @@ export default function Footer() {
           align-items: center;
           gap: 8px;
           text-decoration: none;
-          color: #ffffff;
+          color: var(--fg);
           font-weight: 800;
           font-size: 17px;
           letter-spacing: -0.04em;
@@ -60,22 +61,22 @@ export default function Footer() {
         }
 
         .dk-footer-links a {
-          color: #d4d4d8;
+          color: var(--nav-link);
           font-size: 13.5px;
           text-decoration: underline;
-          text-decoration-color: rgba(255, 255, 255, 0.25);
+          text-decoration-color: var(--nav-underline);
           text-underline-offset: 4px;
           transition: color 0.15s ease, text-decoration-color 0.15s ease;
         }
 
         .dk-footer-links a:hover {
-          color: #ffffff;
-          text-decoration-color: #ffffff;
+          color: var(--fg);
+          text-decoration-color: var(--fg);
         }
 
         .dk-footer-copy {
           font-size: 12.5px;
-          color: #7c7c82;
+          color: var(--fg-muted);
           letter-spacing: 0.03em;
         }
 

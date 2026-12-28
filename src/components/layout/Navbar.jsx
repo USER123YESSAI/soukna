@@ -1,19 +1,34 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useCart } from '../../contexts/CartContext';
+import { useTheme } from '../../contexts/ThemeContext';
 import { useState, useEffect } from 'react';
 import { messageService } from '../../services/messageService';
 import NotificationCenter from './NotificationCenter';
-import { Menu, X, MessageSquare, User, LogOut, ShoppingBag } from 'lucide-react';
+import { Menu, X, MessageSquare, User, LogOut, ShoppingBag, Sun, Moon } from 'lucide-react';
 
 const BrandMark = () => (
   <Link to="/" className="dk-brand-link" aria-label="Soukna Accueil">
     <img src="/soukna-mark.svg" alt="" width="28" height="28" className="dk-brand-mark" />
     <span className="dk-brand-text">
-      soukna<span style={{ color: '#ff6b4a' }}>.</span>
+      soukna<span style={{ color: 'var(--accent-coral)' }}>.</span>
     </span>
   </Link>
 );
+
+function ThemeToggle({ isDark, toggleTheme }) {
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="dk-theme-btn"
+      aria-label={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+      title={isDark ? 'Mode clair' : 'Mode sombre'}
+    >
+      {isDark ? <Sun size={17} strokeWidth={1.9} aria-hidden="true" /> : <Moon size={17} strokeWidth={1.9} aria-hidden="true" />}
+    </button>
+  );
+}
 
 function useScrolled(threshold = 8) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -26,7 +41,7 @@ function useScrolled(threshold = 8) {
   return isScrolled;
 }
 
-function PublicNavbar({ menuOpen, setMenuOpen }) {
+function PublicNavbar({ menuOpen, setMenuOpen, isDark, toggleTheme }) {
   const isScrolled = useScrolled(8);
   const location = useLocation();
 
@@ -57,6 +72,7 @@ function PublicNavbar({ menuOpen, setMenuOpen }) {
         </nav>
 
         <div className="dk-header-right">
+          <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
           <NavLink to="/login" className={({ isActive }) => `dk-nav-link dk-desktop-only ${isActive ? 'is-active' : ''}`}>
             Connexion
           </NavLink>
@@ -106,7 +122,7 @@ function PublicNavbar({ menuOpen, setMenuOpen }) {
   );
 }
 
-function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, logout, menuOpen, setMenuOpen }) {
+function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, logout, menuOpen, setMenuOpen, isDark, toggleTheme }) {
   const isScrolled = useScrolled(8);
   const location = useLocation();
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
@@ -141,6 +157,8 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
         </nav>
 
         <div className="dk-header-right">
+          <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
+
           {isBuyer && (
             <Link to="/buyer/cart" className="dk-icon-link" aria-label="Voir mon panier">
               <ShoppingBag size={18} strokeWidth={1.8} />
@@ -151,7 +169,7 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
             </Link>
           )}
 
-          <div className="dk-desktop-only" style={{ display: 'inline-flex', alignItems: 'center', color: '#ffffff' }}>
+          <div className="dk-desktop-only" style={{ display: 'inline-flex', alignItems: 'center', color: 'var(--fg)' }}>
             <NotificationCenter />
           </div>
 
@@ -207,9 +225,9 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
 
       {menuOpen && (
         <div className="dk-drawer">
-          <div style={{ paddingBottom: 14, marginBottom: 10, borderBottom: '1px solid #242427' }}>
-            <div style={{ fontWeight: 700, fontSize: 15, color: '#ffffff' }}>{user?.name}</div>
-            <div style={{ fontSize: 13, color: '#9a9a9f' }}>{user?.email} · {roleLabel}</div>
+          <div style={{ paddingBottom: 14, marginBottom: 10, borderBottom: '1px solid var(--border-color)' }}>
+            <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--fg)' }}>{user?.name}</div>
+            <div style={{ fontSize: 13, color: 'var(--fg-muted)' }}>{user?.email} · {roleLabel}</div>
           </div>
           <nav className="dk-drawer-nav" aria-label="Menu mobile">
             <NavLink to="/" end className={({ isActive }) => `dk-drawer-link ${isActive ? 'is-active' : ''}`}>
@@ -229,7 +247,7 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
             </NavLink>
           </nav>
           <div className="dk-drawer-actions">
-            <button type="button" onClick={logout} className="dk-drawer-btn-secondary" style={{ color: '#ff6b4a', borderColor: '#ff6b4a' }}>
+            <button type="button" onClick={logout} className="dk-drawer-btn-secondary" style={{ color: 'var(--accent-coral)', borderColor: 'var(--accent-coral)' }}>
               <LogOut size={16} /> Déconnexion
             </button>
           </div>
@@ -242,6 +260,7 @@ function AuthNavbar({ user, isBuyer, isSeller, isAdmin, itemCount, unreadCount, 
 export default function Navbar() {
   const { user, isAuthenticated, isBuyer, isSeller, isAdmin, logout } = useAuth();
   const { itemCount } = useCart();
+  const { isDark, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
@@ -271,9 +290,16 @@ export default function Navbar() {
           logout={logout}
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
+          isDark={isDark}
+          toggleTheme={toggleTheme}
         />
       ) : (
-        <PublicNavbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+        <PublicNavbar
+          menuOpen={menuOpen}
+          setMenuOpen={setMenuOpen}
+          isDark={isDark}
+          toggleTheme={toggleTheme}
+        />
       )}
       <style>{`
         html {
@@ -284,15 +310,15 @@ export default function Navbar() {
           position: sticky;
           top: 0;
           z-index: 50;
-          background: rgba(0, 0, 0, 0.92);
+          background: var(--header-bg);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
-          border-bottom: 1px solid #18181b;
-          transition: border-color 0.2s ease;
+          border-bottom: 1px solid var(--border-color);
+          transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .dk-header-scrolled {
-          border-bottom-color: #2e2e32;
+          border-bottom-color: var(--border-strong);
         }
 
         .dk-header-inner {
@@ -317,7 +343,7 @@ export default function Navbar() {
           align-items: center;
           gap: 10px;
           text-decoration: none;
-          color: #ffffff;
+          color: var(--fg);
           min-height: 44px;
         }
 
@@ -335,7 +361,7 @@ export default function Navbar() {
           font-size: 19px;
           letter-spacing: -0.04em;
           line-height: 1;
-          color: #ffffff;
+          color: var(--fg);
         }
 
         .dk-header-nav {
@@ -348,7 +374,27 @@ export default function Navbar() {
           display: flex;
           align-items: center;
           justify-content: flex-end;
-          gap: clamp(12px, 1.5vw, 22px);
+          gap: clamp(10px, 1.3vw, 18px);
+        }
+
+        .dk-theme-btn {
+          width: 36px;
+          height: 36px;
+          border-radius: 999px;
+          border: 1px solid var(--border-color);
+          background: var(--surface);
+          color: var(--fg);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: border-color 0.15s ease, background-color 0.15s ease;
+          flex-shrink: 0;
+        }
+
+        .dk-theme-btn:hover {
+          border-color: var(--border-strong);
+          background: var(--surface-alt);
         }
 
         .dk-nav-link {
@@ -358,9 +404,9 @@ export default function Navbar() {
           min-height: 40px;
           font-size: 13.5px;
           font-weight: 500;
-          color: #d4d4d8;
+          color: var(--nav-link);
           text-decoration: underline;
-          text-decoration-color: rgba(255, 255, 255, 0.25);
+          text-decoration-color: var(--nav-underline);
           text-underline-offset: 4px;
           white-space: nowrap;
           transition: color 0.15s ease, text-decoration-color 0.15s ease;
@@ -368,8 +414,8 @@ export default function Navbar() {
 
         .dk-nav-link:hover,
         .dk-nav-link.is-active {
-          color: #ffffff;
-          text-decoration-color: #ffffff;
+          color: var(--fg);
+          text-decoration-color: var(--fg);
         }
 
         .dk-icon-link {
@@ -380,13 +426,13 @@ export default function Navbar() {
           min-height: 40px;
           font-size: 13.5px;
           font-weight: 500;
-          color: #e4e4e7;
+          color: var(--fg);
           text-decoration: none;
           white-space: nowrap;
         }
 
         .dk-icon-link:hover {
-          color: #ffffff;
+          color: var(--fg-muted);
         }
 
         .dk-cta-pill {
@@ -396,17 +442,17 @@ export default function Navbar() {
           height: 38px;
           padding: 0 20px;
           border-radius: 999px;
-          background: #ffffff;
-          color: #000000;
+          background: var(--pill-bg);
+          color: var(--pill-fg);
           font-size: 13.5px;
           font-weight: 600;
           text-decoration: none;
-          transition: background-color 0.2s ease, transform 0.15s ease;
+          transition: opacity 0.2s ease, transform 0.15s ease;
           white-space: nowrap;
         }
 
         .dk-cta-pill:hover {
-          background: #e5e5e5;
+          opacity: 0.88;
           transform: translateY(-1px);
         }
 
@@ -418,8 +464,8 @@ export default function Navbar() {
           height: 16px;
           padding: 0 4px;
           border-radius: 999px;
-          background: #ff6b4a;
-          color: #000000;
+          background: var(--accent-coral);
+          color: #ffffff;
           font-size: 10px;
           font-weight: 800;
           display: flex;
@@ -432,8 +478,8 @@ export default function Navbar() {
           width: 34px;
           height: 34px;
           border-radius: 999px;
-          background: #ffffff;
-          color: #000000;
+          background: var(--pill-bg);
+          color: var(--pill-fg);
           border: none;
           font-weight: 800;
           font-size: 13px;
@@ -448,8 +494,8 @@ export default function Navbar() {
           top: calc(100% + 10px);
           right: 0;
           width: 240px;
-          background: #0e0e0f;
-          border: 1px solid #28282b;
+          background: var(--surface);
+          border: 1px solid var(--border-color);
           border-radius: 16px;
           overflow: hidden;
           z-index: 100;
@@ -457,14 +503,14 @@ export default function Navbar() {
 
         .dk-dropdown-head {
           padding: 14px 16px;
-          border-bottom: 1px solid #242427;
-          background: #141416;
+          border-bottom: 1px solid var(--border-color);
+          background: var(--surface-alt);
         }
 
         .dk-dropdown-name {
           font-size: 14px;
           font-weight: 700;
-          color: #ffffff;
+          color: var(--fg);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -472,7 +518,7 @@ export default function Navbar() {
 
         .dk-dropdown-email {
           font-size: 12px;
-          color: #9a9a9f;
+          color: var(--fg-muted);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -483,8 +529,8 @@ export default function Navbar() {
           margin-top: 8px;
           padding: 2px 10px;
           border-radius: 999px;
-          background: #ffffff;
-          color: #000000;
+          background: var(--pill-bg);
+          color: var(--pill-fg);
           font-size: 10px;
           font-weight: 700;
           text-transform: uppercase;
@@ -504,7 +550,7 @@ export default function Navbar() {
           border-radius: 10px;
           font-size: 13.5px;
           font-weight: 500;
-          color: #e4e4e7;
+          color: var(--fg);
           text-decoration: none;
           background: transparent;
           border: none;
@@ -515,12 +561,11 @@ export default function Navbar() {
         }
 
         .dk-dropdown-item:hover {
-          background: #1c1c1f;
-          color: #ffffff;
+          background: var(--surface-alt);
         }
 
         .dk-dropdown-danger {
-          color: #ff6b4a;
+          color: var(--accent-coral);
         }
 
         .dk-mobile-only {
@@ -532,7 +577,7 @@ export default function Navbar() {
           justify-content: center;
           width: 40px;
           height: 40px;
-          color: #ffffff;
+          color: var(--fg);
           background: transparent;
           border: none;
           cursor: pointer;
@@ -540,8 +585,8 @@ export default function Navbar() {
         }
 
         .dk-drawer {
-          border-top: 1px solid #242427;
-          background: #0a0a0b;
+          border-top: 1px solid var(--border-color);
+          background: var(--surface);
           padding: 18px var(--edge) 24px;
         }
 
@@ -556,13 +601,13 @@ export default function Navbar() {
           min-height: 48px;
           font-size: 18px;
           font-weight: 600;
-          color: #d4d4d8;
+          color: var(--fg);
           text-decoration: none;
-          border-bottom: 1px solid #1e1e21;
+          border-bottom: 1px solid var(--border-color);
         }
 
         .dk-drawer-link.is-active {
-          color: #ff6b4a;
+          color: var(--accent-coral);
         }
 
         .dk-drawer-actions {
@@ -588,15 +633,15 @@ export default function Navbar() {
         }
 
         .dk-drawer-btn-primary {
-          background: #ffffff;
-          color: #000000;
+          background: var(--pill-bg);
+          color: var(--pill-fg);
           border: none;
         }
 
         .dk-drawer-btn-secondary {
-          background: #141416;
-          color: #ffffff;
-          border: 1px solid #2c2c30;
+          background: var(--surface-alt);
+          color: var(--fg);
+          border: 1px solid var(--border-color);
         }
 
         @media (max-width: 860px) {

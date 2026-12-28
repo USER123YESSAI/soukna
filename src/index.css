@@ -1,7 +1,23 @@
 @import 'tailwindcss';
 
-:root {
-  /* Editorial Palette (light default for internal & dashboard pages) */
+:root,
+[data-theme='light'] {
+  /* Palette Light */
+  --bg: #f8f8f6;
+  --surface: #ffffff;
+  --surface-alt: #f0f0ec;
+  --fg: #080808;
+  --fg-muted: #5c5c58;
+  --border-color: #e0e0db;
+  --border-strong: #c2c2bc;
+  --accent-coral: #e12a12;
+  --pill-bg: #080808;
+  --pill-fg: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --nav-link: #3f3f46;
+  --nav-underline: rgba(8, 8, 8, 0.28);
+
+  /* Shared layout tokens */
   --edge: clamp(16px, 2.2vw, 40px);
   --gutter: clamp(10px, 1vw, 18px);
   --column: clamp(48px, 6vw, 96px);
@@ -11,7 +27,7 @@
   --light: #f4f4f2;
   --muted: #626262;
   --rule: #e0e0dc;
-  --red: #ff6b4a;
+  --red: #e12a12;
   --curve: cubic-bezier(0.2, 0.75, 0.18, 1);
 
   /* Legacy aliases */
@@ -19,8 +35,7 @@
   --primary-dark: #262626;
   --primary-light: #f4f4f2;
   --primary-glow: rgba(255, 107, 74, 0.18);
-  --accent: #ff6b4a;
-  --surface: #ffffff;
+  --accent: #e12a12;
   --surface-2: #f8f8f6;
   --surface-3: #f1f1ef;
   --border: #e0e0dc;
@@ -40,6 +55,69 @@
   --shadow-lg: none;
   --shadow-xl: none;
   --shadow-glow: none;
+}
+
+[data-theme='dark'] {
+  /* Palette Dark Bento */
+  --bg: #000000;
+  --surface: #0e0e0f;
+  --surface-alt: #161618;
+  --fg: #ffffff;
+  --fg-muted: #9a9a9f;
+  --border-color: #242427;
+  --border-strong: #48484f;
+  --accent-coral: #ff6b4a;
+  --pill-bg: #ffffff;
+  --pill-fg: #000000;
+  --header-bg: rgba(0, 0, 0, 0.92);
+  --nav-link: #d4d4d8;
+  --nav-underline: rgba(255, 255, 255, 0.25);
+
+  --paper: #000000;
+  --ink: #ffffff;
+  --light: #161618;
+  --muted: #9a9a9f;
+  --rule: #242427;
+  --red: #ff6b4a;
+  --surface-2: #000000;
+  --surface-3: #161618;
+  --border: #242427;
+  --border-hover: #48484f;
+  --text: #ffffff;
+  --text-muted: #9a9a9f;
+}
+
+/* Adaptation automatique douce des pages internes en mode sombre */
+[data-theme='dark'] body {
+  background: #000000;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .bg-white {
+  background-color: #0e0e0f;
+}
+
+[data-theme='dark'] .bg-slate-50,
+[data-theme='dark'] .bg-slate-100 {
+  background-color: #161618;
+}
+
+[data-theme='dark'] .text-slate-900,
+[data-theme='dark'] .text-slate-800,
+[data-theme='dark'] .text-slate-700 {
+  color: #f4f4f5;
+}
+
+[data-theme='dark'] .text-slate-600,
+[data-theme='dark'] .text-slate-500,
+[data-theme='dark'] .text-slate-400 {
+  color: #a1a1aa;
+}
+
+[data-theme='dark'] .border-slate-200,
+[data-theme='dark'] .border-slate-100,
+[data-theme='dark'] .border-slate-300 {
+  border-color: #26262a;
 }
 
 @layer base {

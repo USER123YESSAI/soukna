@@ -6,6 +6,7 @@ import ProtectedRoute from './components/auth/ProtectedRoute';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import Layout from './components/layout/Layout';
 import ErrorBoundary from './components/layout/ErrorBoundary';
 import LoadingSpinner from './components/ui/LoadingSpinner';
@@ -63,10 +64,11 @@ const queryClient = new QueryClient({
 export default function App() {
   return (
     <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <CartProvider>
-            <BrowserRouter>
+      <ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <CartProvider>
+              <BrowserRouter>
             <Suspense fallback={<LoadingSpinner />}>
               <Routes>
                 <Route element={<Layout />}>
@@ -134,10 +136,11 @@ export default function App() {
             </Suspense>
             <TermsUpdateModal />
           </BrowserRouter>
-            <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
-          </CartProvider>
-        </AuthProvider>
-      </QueryClientProvider>
+              <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+            </CartProvider>
+          </AuthProvider>
+        </QueryClientProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }
