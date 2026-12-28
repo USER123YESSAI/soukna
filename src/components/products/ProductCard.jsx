@@ -6,7 +6,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { favoriteService } from '../../services/favoriteService';
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import { Heart, Star } from 'lucide-react';
+import { Heart, ShoppingBag, Star } from 'lucide-react';
 
 export default function ProductCard({ product, basePath = '/products', isFlashSale = false, priority = false }) {
   const navigate = useNavigate();
@@ -23,8 +23,8 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
   const price = product.effective_price ?? product.price ?? 0;
   const oldPrice = product.original_price && product.original_price > price
     ? product.original_price
-    : isFlashSale
-      ? Math.round(price * 1.35)
+    : isFlashSale && product.is_on_sale
+      ? Math.round(price * 1.25)
       : null;
 
   const hasDiscount = Boolean(oldPrice && oldPrice > price);
@@ -32,17 +32,9 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
     ? Math.round(((oldPrice - price) / oldPrice) * 100)
     : 0;
 
-  const soldCount = product.sales_count || ((product.id || 1) * 17) % 85 + 15;
-  const totalStock = Math.max(soldCount + 20, 100);
-  const soldPercent = Math.min(Math.round((soldCount / totalStock) * 100), 95);
-
-  const isBestseller = !hasDiscount && (product.sales_count >= 50 || (product.id || 1) % 3 === 0);
-  const isNew = !hasDiscount && !isBestseller;
-
-  const displayRating = product.rating
+  const displayRating = product.rating && parseFloat(product.rating) > 0
     ? parseFloat(product.rating).toFixed(1)
-    : (4 + ((product.id || 1) % 9) / 10).toFixed(1);
-  const displayReviews = product.total_reviews || ((product.id || 1) * 13) % 90 + 12;
+    : null;
 
   const handleAddToCart = async (e) => {
     e.preventDefault();
@@ -93,110 +85,94 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
   };
 
   return (
-    <Link to={`${basePath}/${product.id}`} className="ed-card">
-      {/* Image 4/5 éditoriale */}
-      <div className="ed-card-media">
+    <Link
+      to={`${basePath}/${product.id}`}
+      className="group flex flex-col h-full bg-white text-[#080808] no-underline"
+    >
+      {/* Image 4/5 épurée */}
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4f4f2] shrink-0">
         <ProductImage
           src={product.image}
           alt={product.title}
           priority={priority}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transition: 'transform 0.65s cubic-bezier(0.2, 0.75, 0.18, 1)',
+          }}
         />
 
-        {/* Badge éditorial haut gauche */}
-        <div style={{ position: 'absolute', top: 10, left: 10, zIndex: 5, display: 'flex', gap: 6 }}>
-          {hasDiscount && discountPercent > 0 && (
-            <span className="figma-promo-badge">-{discountPercent}%</span>
-          )}
-          {!hasDiscount && isBestseller && (
-            <span className="figma-bestseller-badge">Bestseller</span>
-          )}
-          {!hasDiscount && !isBestseller && isNew && (
-            <span className="figma-new-badge">Nouveau</span>
-          )}
-        </div>
+        {/* Badge discret (uniquement si promo) */}
+        {hasDiscount && discountPercent > 0 && (
+          <span className="absolute top-3 left-3 z-10 bg-[#e12a12] text-white text-[11px] font-bold px-2 py-1 tracking-wide">
+            -{discountPercent}%
+          </span>
+        )}
 
-        {/* Favoris haut droite */}
+        {/* Favoris discret haut droite */}
         <button
           type="button"
           onClick={toggleFavorite}
           disabled={favLoading}
           aria-pressed={favorite}
           aria-label={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-          style={{
-            position: 'absolute',
-            top: 10,
-            right: 10,
-            zIndex: 5,
-            width: 34,
-            height: 34,
-            borderRadius: 0,
-            background: favorite ? 'var(--red)' : 'rgba(255, 255, 255, 0.92)',
-            border: '1px solid ' + (favorite ? 'var(--red)' : 'var(--ink)'),
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            color: favorite ? '#ffffff' : 'var(--ink)',
-            transition: 'all 0.15s ease',
-          }}
+          className={`absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center border transition-all cursor-pointer ${
+            favorite
+              ? 'bg-[#e12a12] border-[#e12a12] text-white'
+              : 'bg-white/90 border-black/10 text-[#080808] hover:border-[#080808]'
+          }`}
         >
-          <Heart size={15} fill={favorite ? 'currentColor' : 'none'} strokeWidth={2} />
+          <Heart size={14} fill={favorite ? 'currentColor' : 'none'} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 
-      {/* Légende style OUTNOON */}
-      <div className="ed-card-caption">
-        <span className="ed-card-title line-clamp-2">{product.title}</span>
-        <span className="ed-card-price">{formatPrice(price)}</span>
-
-        <div className="ed-card-meta">
-          <span className="figma-category-badge">
-            {product.category || 'Sélection'}
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <Star size={11} fill="currentColor" strokeWidth={0} style={{ color: 'var(--ink)' }} />
-            <span>{displayRating} ({displayReviews})</span>
-          </span>
+      {/* Infos alignées */}
+      <div className="flex flex-col flex-1 pt-3.5 pb-1">
+        <div className="flex items-center justify-between gap-2 text-[11px] text-[#626262] uppercase tracking-wider mb-1">
+          <span className="truncate">{product.category || 'Sélection'}</span>
+          {displayRating && (
+            <span className="inline-flex items-center gap-1 shrink-0 text-[#080808] font-semibold">
+              <Star size={11} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+              {displayRating}
+            </span>
+          )}
         </div>
 
-        {hasDiscount && oldPrice && (
-          <div style={{ gridColumn: '1 / -1', fontSize: 12, color: 'var(--muted)', textDecoration: 'line-through', fontVariantNumeric: 'tabular-nums' }}>
-            {formatPrice(oldPrice)}
-          </div>
-        )}
+        <h3 className="text-[14.5px] font-semibold leading-snug text-[#080808] line-clamp-2 group-hover:underline underline-offset-4 m-0">
+          {product.title}
+        </h3>
+
+        <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+          <span className="text-[15px] font-bold text-[#080808] tabular-nums">
+            {formatPrice(price)}
+          </span>
+          {hasDiscount && oldPrice && (
+            <span className="text-xs text-[#7a7a7a] line-through tabular-nums">
+              {formatPrice(oldPrice)}
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={adding}
+          className="mt-auto pt-3 w-full"
+          style={{ background: 'none', border: 'none', padding: 0, cursor: adding ? 'default' : 'pointer' }}
+        >
+          <span
+            className={`mt-3 w-full h-10 flex items-center justify-center gap-2 border border-[#080808] text-xs font-semibold tracking-wide transition-colors ${
+              adding
+                ? 'bg-[#f4f4f2] text-[#626262] border-[#cecece]'
+                : 'bg-white text-[#080808] hover:bg-[#080808] hover:text-white'
+            }`}
+          >
+            <ShoppingBag size={13} strokeWidth={2} aria-hidden="true" />
+            {adding ? 'Ajout...' : 'Ajouter au panier'}
+          </span>
+        </button>
       </div>
-
-      {/* Barre de progression Ventes Flash */}
-      {isFlashSale && (
-        <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <div className="figma-progress-track">
-            <div className="figma-progress-bar" style={{ width: `${soldPercent}%` }} />
-          </div>
-          <span style={{ fontSize: 11, color: 'var(--muted)', fontVariantNumeric: 'tabular-nums' }}>
-            {soldCount} vendus sur {totalStock}
-          </span>
-        </div>
-      )}
-
-      {/* Action panier épurée */}
-      <button
-        type="button"
-        onClick={handleAddToCart}
-        disabled={adding}
-        className="figma-btn-dark"
-        style={{
-          width: '100%',
-          marginTop: 12,
-          padding: '10px 14px',
-          fontSize: 12.5,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-          opacity: adding ? 0.65 : 1,
-        }}
-      >
-        {adding ? 'Ajout...' : 'Ajouter au panier'}
-      </button>
     </Link>
   );
 }

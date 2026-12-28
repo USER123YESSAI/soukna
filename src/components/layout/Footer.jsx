@@ -118,8 +118,9 @@ export default function Footer() {
         .ed-footer-wordmark {
           display: block;
           width: 100%;
-          height: clamp(54px, 12vw, 180px);
-          object-fit: fill;
+          max-width: 1120px;
+          height: auto;
+          margin: 8px auto 0;
         }
 
         .ed-footer-bottom {
