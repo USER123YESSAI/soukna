@@ -91,10 +91,10 @@ function SellerProducts() {
                 key={tab.value}
                 type="button"
                 onClick={() => setStatus(tab.value)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   active
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-[var(--pill-bg)] text-[var(--pill-fg)]'
+                    : 'text-[var(--fg-muted)] hover:bg-[var(--surface-alt)] hover:text-[var(--fg)]'
                 }`}
               >
                 {tab.label}
@@ -163,9 +163,14 @@ function SellerProducts() {
                       {formatPrice(p.price)}
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${
-                        p.quantity > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'
-                      }`}>
+                      <span
+                        className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums"
+                        style={
+                          p.quantity > 0
+                            ? { color: '#34d399', background: 'rgba(52, 211, 153, 0.14)', border: '1px solid rgba(52, 211, 153, 0.32)' }
+                            : { color: '#ff6b4a', background: 'rgba(255, 107, 74, 0.14)', border: '1px solid rgba(255, 107, 74, 0.32)' }
+                        }
+                      >
                         {p.quantity > 0 ? `${p.quantity} en stock` : 'Rupture'}
                       </span>
                     </td>

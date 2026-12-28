@@ -10,12 +10,12 @@ import { CheckCheck, Check, Search, MessageSquare, Send } from 'lucide-react';
 
 // ─── Sous-composants ────────────────────────────────────────
 
-function Avatar({ name, size = 36, color = '#6366f1' }) {
+function Avatar({ name, size = 36 }) {
   return (
     <div style={{
       width: size, height: size, borderRadius: 99, flexShrink: 0,
-      background: `linear-gradient(135deg, ${color}, #8b5cf6)`,
-      color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'var(--surface-alt)', border: '1px solid var(--border-color)',
+      color: 'var(--fg)', display: 'flex', alignItems: 'center', justifyContent: 'center',
       fontWeight: 700, fontSize: size * 0.38
     }}>
       {name?.[0]?.toUpperCase() ?? '?'}
@@ -31,34 +31,35 @@ function ConversationItem({ conv, isSelected, onClick }) {
   return (
     <button onClick={onClick} style={{
       width: '100%', padding: '12px 14px', textAlign: 'left', border: 'none', cursor: 'pointer',
-      background: isSelected ? '#eef2ff' : 'transparent', borderLeft: isSelected ? '3px solid #6366f1' : '3px solid transparent',
+      background: isSelected ? 'var(--surface-alt)' : 'transparent',
+      borderLeft: isSelected ? '3px solid var(--accent-coral)' : '3px solid transparent',
+      borderBottom: '1px solid var(--border-color)',
       display: 'flex', alignItems: 'center', gap: 10, transition: 'all .15s', fontFamily: 'inherit'
     }}>
       <div style={{ position: 'relative' }}>
-        <Avatar name={other.name} size={40} color={isSelected ? '#6366f1' : '#64748b'} />
+        <Avatar name={other.name} size={40} />
         {unread > 0 && (
           <span style={{
             position: 'absolute', top: -3, right: -3,
             minWidth: 18, height: 18, borderRadius: 99,
-            background: '#ef4444', color: 'white', fontSize: 10, fontWeight: 700,
+            background: 'var(--accent-coral)', color: '#000000', fontSize: 10, fontWeight: 800,
             display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 3px',
-            border: '2px solid white'
           }}>{unread > 9 ? '9+' : unread}</span>
         )}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
-          <span style={{ fontWeight: unread > 0 ? 700 : 600, fontSize: 14, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span style={{ fontWeight: unread > 0 ? 700 : 600, fontSize: 14, color: 'var(--fg)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {other.name ?? `Utilisateur #${other.id}`}
           </span>
           {lastMsg?.created_at && (
-            <span style={{ fontSize: 11, color: '#94a3b8', flexShrink: 0 }}>
+            <span style={{ fontSize: 11, color: 'var(--fg-muted)', flexShrink: 0 }}>
               {new Date(lastMsg.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
             </span>
           )}
         </div>
         {lastMsg && (
-          <p style={{ margin: 0, fontSize: 12, color: unread > 0 ? '#475569' : '#94a3b8', fontWeight: unread > 0 ? 600 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <p style={{ margin: 0, fontSize: 12, color: 'var(--fg-muted)', fontWeight: unread > 0 ? 600 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {lastMsg.content}
           </p>
         )}
@@ -72,18 +73,17 @@ function MessageBubble({ msg, isMine }) {
     <div style={{ display: 'flex', justifyContent: isMine ? 'flex-end' : 'flex-start', marginBottom: 8 }}>
       <div style={{
         maxWidth: '72%', padding: '10px 14px', borderRadius: isMine ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-        background: isMine ? 'linear-gradient(135deg, #6366f1, #8b5cf6)' : 'white',
-        color: isMine ? 'white' : '#0f172a',
-        border: isMine ? 'none' : '1.5px solid var(--border)',
-        boxShadow: isMine ? '0 2px 8px rgba(99,102,241,.3)' : 'var(--shadow-sm)',
+        background: isMine ? 'var(--pill-bg)' : 'var(--surface)',
+        color: isMine ? 'var(--pill-fg)' : 'var(--fg)',
+        border: isMine ? 'none' : '1px solid var(--border-color)',
       }}>
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>{msg.content}</p>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 6, marginTop: 4 }}>
-          <span style={{ fontSize: 11, opacity: .7, color: isMine ? 'white' : '#94a3b8' }}>
+          <span style={{ fontSize: 11, opacity: .65 }}>
             {msg.created_at ? new Date(msg.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : ''}
           </span>
           {isMine && (
-            <span style={{ display: 'inline-flex', alignItems: 'center', opacity: .75, color: 'white' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', opacity: .75 }}>
               {msg.read_at ? <CheckCheck size={12} /> : <Check size={12} />}
             </span>
           )}
@@ -220,35 +220,32 @@ function MessagesContent() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-      <h1 style={{ margin: '0 0 20px', fontSize: 24, fontWeight: 800, color: '#0f172a' }}>Messagerie</h1>
+      <h1 style={{ margin: '0 0 20px', fontSize: 26, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--fg)' }}>Messagerie</h1>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 0, height: 'calc(100vh - 220px)', minHeight: 500, background: 'white', borderRadius: 20, border: '1.5px solid var(--border)', overflow: 'hidden', boxShadow: 'var(--shadow)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 0, height: 'calc(100vh - 220px)', minHeight: 500, background: 'var(--surface)', borderRadius: 20, border: '1px solid var(--border-color)', overflow: 'hidden' }}>
 
         {/* ── COLONNE GAUCHE : Conversations ── */}
-        <div style={{ borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-          {/* Header conversations */}
-          <div style={{ padding: '16px 14px', borderBottom: '1px solid var(--border)', background: '#fafafa' }}>
-            <p style={{ margin: '0 0 10px', fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
-              Conversations {conversations.length > 0 && <span style={{ color: '#94a3b8', fontWeight: 400 }}>({conversations.length})</span>}
+        <div style={{ borderRight: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+          <div style={{ padding: '16px 14px', borderBottom: '1px solid var(--border-color)', background: 'var(--surface-alt)' }}>
+            <p style={{ margin: '0 0 10px', fontSize: 13, fontWeight: 700, color: 'var(--fg)' }}>
+              Conversations {conversations.length > 0 && <span style={{ color: 'var(--fg-muted)', fontWeight: 400 }}>({conversations.length})</span>}
             </p>
-            {/* Recherche */}
             <div style={{ position: 'relative' }}>
-              <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', pointerEvents: 'none' }} />
+              <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--fg-muted)', pointerEvents: 'none' }} />
               <input type="search" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Chercher..." style={{
-                  width: '100%', padding: '7px 10px 7px 30px', border: '1.5px solid var(--border)',
-                  borderRadius: 8, fontSize: 13, outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box',
-                  background: 'white'
+                  width: '100%', padding: '8px 10px 8px 32px', border: '1px solid var(--border-color)',
+                  borderRadius: 10, fontSize: 13, outline: 'none', fontFamily: 'inherit', boxSizing: 'border-box',
+                  background: 'var(--surface)', color: 'var(--fg)'
                 }} />
             </div>
           </div>
 
-          {/* Liste conversations */}
           <div style={{ flex: 1, overflowY: 'auto' }}>
             {loadingConvs ? (
               <div style={{ display: 'flex', justifyContent: 'center', padding: 32 }}><LoadingSpinner /></div>
             ) : filteredConvs.length === 0 ? (
-              <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8' }}>
+              <div style={{ padding: 24, textAlign: 'center', color: 'var(--fg-muted)' }}>
                 <p style={{ margin: 0, fontSize: 13, fontWeight: 500 }}>
                   {searchQuery ? 'Aucun résultat' : 'Aucune conversation'}
                 </p>
@@ -270,35 +267,33 @@ function MessagesContent() {
         </div>
 
         {/* ── COLONNE DROITE : Fil de messages ── */}
-        <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'var(--surface)' }}>
           {!selectedUser ? (
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
-              <MessageSquare size={40} className="text-slate-300 mb-2" />
-              <h3 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 700, color: '#475569' }}>Vos messages</h3>
-              <p style={{ margin: 0, fontSize: 14, textAlign: 'center', maxWidth: 280, lineHeight: 1.6 }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--fg-muted)' }}>
+              <MessageSquare size={40} style={{ opacity: 0.4, marginBottom: 10 }} />
+              <h3 style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 700, color: 'var(--fg)' }}>Vos messages</h3>
+              <p style={{ margin: 0, fontSize: 14, textAlign: 'center', maxWidth: 280, lineHeight: 1.6, color: 'var(--fg-muted)' }}>
                 Sélectionnez une conversation à gauche ou démarrez une nouvelle discussion.
               </p>
             </div>
           ) : (
             <>
-              {/* Header fil */}
-              <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', background: '#fafafa', display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border-color)', background: 'var(--surface-alt)', display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Avatar name={selectedUser.name} size={36} />
                 <div>
-                  <p style={{ margin: 0, fontWeight: 700, fontSize: 15, color: '#0f172a' }}>{selectedUser.name ?? `Utilisateur #${selectedUser.id}`}</p>
-                  <p style={{ margin: 0, fontSize: 12, color: '#94a3b8' }}>
+                  <p style={{ margin: 0, fontWeight: 700, fontSize: 15, color: 'var(--fg)' }}>{selectedUser.name ?? `Utilisateur #${selectedUser.id}`}</p>
+                  <p style={{ margin: 0, fontSize: 12, color: 'var(--fg-muted)' }}>
                     {conversations.find(c => (c.user ?? c.other_user)?.id === selectedUser.id) ? 'En ligne' : 'Membre'}
                   </p>
                 </div>
               </div>
 
-              {/* Zone messages */}
-              <div style={{ flex: 1, overflowY: 'auto', padding: '16px 18px', background: '#f8fafc' }}>
+              <div style={{ flex: 1, overflowY: 'auto', padding: '16px 18px', background: 'var(--bg)' }}>
                 {loadingMsgs ? (
                   <div style={{ display: 'flex', justifyContent: 'center', padding: 40 }}><LoadingSpinner /></div>
                 ) : messages.length === 0 ? (
-                  <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
-                    <p style={{ margin: 0, fontSize: 14 }}>Commencez la conversation avec <strong>{selectedUser.name}</strong></p>
+                  <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--fg-muted)' }}>
+                    <p style={{ margin: 0, fontSize: 14 }}>Commencez la conversation avec <strong style={{ color: 'var(--fg)' }}>{selectedUser.name}</strong></p>
                   </div>
                 ) : (
                   <>
@@ -310,8 +305,7 @@ function MessagesContent() {
                 )}
               </div>
 
-              {/* Zone saisie */}
-              <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border)', background: 'white' }}>
+              <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border-color)', background: 'var(--surface)' }}>
                 <form onSubmit={handleSend} style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
                   <textarea
                     ref={inputRef}
@@ -321,32 +315,31 @@ function MessagesContent() {
                     placeholder="Écrivez votre message... (Entrée pour envoyer)"
                     rows={1}
                     style={{
-                      flex: 1, padding: '10px 14px', border: '1.5px solid var(--border)',
+                      flex: 1, padding: '10px 14px', border: '1px solid var(--border-color)',
                       borderRadius: 12, fontSize: 14, outline: 'none', fontFamily: 'inherit',
                       resize: 'none', maxHeight: 120, lineHeight: 1.5,
+                      background: 'var(--surface-alt)', color: 'var(--fg)',
                       transition: 'border-color .15s', boxSizing: 'border-box'
                     }}
-                    onFocus={e => e.target.style.borderColor = '#6366f1'}
-                    onBlur={e => e.target.style.borderColor = 'var(--border)'}
                     onInput={e => {
                       e.target.style.height = 'auto';
                       e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px';
                     }}
                   />
                   <button type="submit" disabled={!newMessage.trim() || sending} style={{
-                    width: 44, height: 44, borderRadius: 12, border: 'none', cursor: !newMessage.trim() || sending ? 'not-allowed' : 'pointer',
-                    background: !newMessage.trim() || sending ? '#e2e8f0' : 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                    color: !newMessage.trim() || sending ? '#94a3b8' : 'white',
+                    width: 44, height: 44, borderRadius: 999, border: 'none', cursor: !newMessage.trim() || sending ? 'not-allowed' : 'pointer',
+                    background: !newMessage.trim() || sending ? 'var(--surface-alt)' : 'var(--pill-bg)',
+                    color: !newMessage.trim() || sending ? 'var(--fg-muted)' : 'var(--pill-fg)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                    transition: 'all .15s', boxShadow: !newMessage.trim() || sending ? 'none' : '0 2px 8px rgba(99,102,241,.35)'
+                    transition: 'all .15s'
                   }}>
                     {sending
-                      ? <div style={{ width: 16, height: 16, borderRadius: 99, border: '2px solid #94a3b8', borderTopColor: 'transparent', animation: 'spin .6s linear infinite' }} />
-                      : <Send size={18} strokeWidth={2.5} />
+                      ? <div style={{ width: 16, height: 16, borderRadius: 99, border: '2px solid currentColor', borderTopColor: 'transparent', animation: 'spin .6s linear infinite' }} />
+                      : <Send size={17} strokeWidth={2.2} />
                     }
                   </button>
                 </form>
-                <p style={{ margin: '6px 0 0', fontSize: 11, color: '#94a3b8' }}>Appuyez sur Entrée pour envoyer · Maj+Entrée pour aller à la ligne</p>
+                <p style={{ margin: '6px 0 0', fontSize: 11, color: 'var(--fg-muted)' }}>Appuyez sur Entrée pour envoyer · Maj+Entrée pour aller à la ligne</p>
               </div>
             </>
           )}

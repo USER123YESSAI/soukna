@@ -102,9 +102,9 @@ export default function ProductReviews({ productId }) {
   return (
     <div
       style={{
-        background: '#ffffff',
+        background: 'var(--surface)',
         borderRadius: 20,
-        border: '1px solid #e2e8f0',
+        border: '1px solid var(--border-color)',
         padding: 32,
         marginTop: 40,
         boxShadow: '0 4px 24px rgba(15, 23, 42, 0.04)',
@@ -118,16 +118,16 @@ export default function ProductReviews({ productId }) {
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: 24,
-          borderBottom: '1px solid #f1f5f9',
+          borderBottom: '1px solid var(--border-color)',
           paddingBottom: 24,
           marginBottom: 28,
         }}
       >
         <div>
-          <h2 style={{ fontSize: 22, fontWeight: 700, color: '#0f172a', margin: '0 0 8px 0' }}>
+          <h2 style={{ fontSize: 22, fontWeight: 700, color: 'var(--fg)', margin: '0 0 8px 0' }}>
             Avis clients & Évaluations
           </h2>
-          <p style={{ margin: 0, color: '#64748b', fontSize: 14 }}>
+          <p style={{ margin: 0, color: 'var(--fg-muted)', fontSize: 14 }}>
             Découvrez les retours de nos acheteurs vérifiés sur ce produit.
           </p>
         </div>
@@ -139,13 +139,13 @@ export default function ProductReviews({ productId }) {
               display: 'flex',
               alignItems: 'center',
               gap: 12,
-              background: '#f8fafc',
+              background: 'var(--surface-alt)',
               padding: '12px 20px',
               borderRadius: 14,
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--border-color)',
             }}
           >
-            <span style={{ fontSize: 32, fontWeight: 800, color: '#0f172a' }}>{avgRating}</span>
+            <span style={{ fontSize: 32, fontWeight: 800, color: 'var(--fg)' }}>{avgRating}</span>
             <div>
               <div style={{ display: 'flex', gap: 2 }}>
                 {[1, 2, 3, 4, 5].map((s) => (
@@ -156,7 +156,7 @@ export default function ProductReviews({ productId }) {
                   />
                 ))}
               </div>
-              <span style={{ fontSize: 13, color: '#64748b', fontWeight: 500 }}>
+              <span style={{ fontSize: 13, color: 'var(--fg-muted)', fontWeight: 500 }}>
                 {reviews.length} avis vérifiés
               </span>
             </div>
@@ -195,8 +195,8 @@ export default function ProductReviews({ productId }) {
             style={{
               padding: 24,
               borderRadius: 16,
-              background: '#f8fafc',
-              border: '1px solid #f1f5f9',
+              background: 'var(--surface-alt)',
+              border: '1px solid var(--border-color)',
               transition: 'all 0.2s ease',
             }}
           >
@@ -229,7 +229,7 @@ export default function ProductReviews({ productId }) {
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontWeight: 700, color: '#0f172a', fontSize: 15 }}>
+                    <span style={{ fontWeight: 700, color: 'var(--fg)', fontSize: 15 }}>
                       {review.author}
                     </span>
                     {review.verified && (
@@ -248,7 +248,7 @@ export default function ProductReviews({ productId }) {
                       </span>
                     )}
                   </div>
-                  <span style={{ fontSize: 12, color: '#94a3b8' }}>{review.date}</span>
+                  <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>{review.date}</span>
                 </div>
               </div>
 
@@ -263,13 +263,13 @@ export default function ProductReviews({ productId }) {
               </div>
             </div>
 
-            <h4 style={{ margin: '0 0 6px 0', fontSize: 16, fontWeight: 700, color: '#1e293b' }}>
+            <h4 style={{ margin: '0 0 6px 0', fontSize: 16, fontWeight: 700, color: 'var(--fg)' }}>
               {review.title}
             </h4>
             <p
               style={{
                 margin: '0 0 16px 0',
-                color: '#475569',
+                color: 'var(--fg-muted)',
                 fontSize: 14,
                 lineHeight: 1.6,
               }}
@@ -328,13 +328,13 @@ export default function ProductReviews({ productId }) {
         >
           <div
             style={{
-              background: 'white',
+              background: 'var(--surface)',
               borderRadius: 20,
               padding: 32,
               width: '100%',
               maxWidth: 520,
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--border-color)',
             }}
           >
             <div
@@ -345,7 +345,7 @@ export default function ProductReviews({ productId }) {
                 marginBottom: 20,
               }}
             >
-              <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#0f172a' }}>
+              <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--fg)' }}>
                 Rédiger un avis
               </h3>
               <button
@@ -354,7 +354,7 @@ export default function ProductReviews({ productId }) {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#64748b',
+                  color: 'var(--fg-muted)',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -369,7 +369,7 @@ export default function ProductReviews({ productId }) {
 
             <form onSubmit={handleSubmitReview} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#475569', marginBottom: 8 }}>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--fg-muted)', marginBottom: 8 }}>
                   Note globale (1 à 5 étoiles)
                 </label>
                 <div style={{ display: 'flex', gap: 8 }}>
@@ -396,7 +396,7 @@ export default function ProductReviews({ productId }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#475569', marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--fg-muted)', marginBottom: 6 }}>
                   Titre du commentaire *
                 </label>
                 <input
@@ -418,7 +418,7 @@ export default function ProductReviews({ productId }) {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#475569', marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--fg-muted)', marginBottom: 6 }}>
                   Votre expérience détaillée *
                 </label>
                 <textarea
@@ -447,8 +447,8 @@ export default function ProductReviews({ productId }) {
                     padding: '10px 18px',
                     borderRadius: 10,
                     border: '1px solid #cbd5e1',
-                    background: '#f8fafc',
-                    color: '#475569',
+                    background: 'var(--surface-alt)',
+                    color: 'var(--fg-muted)',
                     fontWeight: 600,
                     cursor: 'pointer',
                     display: 'inline-flex',

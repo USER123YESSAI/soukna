@@ -161,9 +161,9 @@ export default function NotificationCenter() {
             top: 'calc(100% + 10px)',
             right: 0,
             width: 330,
-            background: '#ffffff',
+            background: 'var(--surface)',
             borderRadius: 16,
-            border: '1px solid #e2e8f0',
+            border: '1px solid var(--border-color)',
             boxShadow:
               '0 20px 40px -10px rgba(15, 23, 42, 0.15), 0 4px 10px -2px rgba(15, 23, 42, 0.05)',
             zIndex: 100,
@@ -176,15 +176,15 @@ export default function NotificationCenter() {
           <div
             style={{
               padding: '14px 16px',
-              background: '#f8fafc',
-              borderBottom: '1px solid #f1f5f9',
+              background: 'var(--surface-alt)',
+              borderBottom: '1px solid var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
+              <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--fg)' }}>
                 Notifications
               </span>
               {unreadCount > 0 && (
@@ -233,7 +233,7 @@ export default function NotificationCenter() {
               overflowY: 'auto',
               display: 'flex',
               flexDirection: 'column',
-              divideY: '1px solid #f1f5f9',
+              divideY: '1px solid var(--border-color)',
             }}
           >
             {notifications.length === 0 ? (
@@ -245,7 +245,7 @@ export default function NotificationCenter() {
                   flexDirection: 'column',
                   alignItems: 'center',
                   gap: 8,
-                  color: '#64748b',
+                  color: 'var(--fg-muted)',
                 }}
               >
                 <div
@@ -253,11 +253,11 @@ export default function NotificationCenter() {
                     width: 44,
                     height: 44,
                     borderRadius: 99,
-                    background: '#f1f5f9',
+                    background: 'var(--surface-alt)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#94a3b8',
+                    color: 'var(--fg-muted)',
                   }}
                 >
                   <Bell size={22} />
@@ -295,7 +295,7 @@ export default function NotificationCenter() {
                       gap: 12,
                       cursor: 'pointer',
                       background: item.read ? 'transparent' : '#f8fafc',
-                      borderBottom: '1px solid #f8fafc',
+                      borderBottom: '1px solid var(--border-color)',
                       transition: 'background 0.15s ease',
                     }}
                     onMouseEnter={(e) => {
@@ -337,7 +337,7 @@ export default function NotificationCenter() {
                           style={{
                             fontSize: 13,
                             fontWeight: item.read ? 600 : 700,
-                            color: '#0f172a',
+                            color: 'var(--fg)',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             whiteSpace: 'nowrap',
@@ -345,7 +345,7 @@ export default function NotificationCenter() {
                         >
                           {item.title}
                         </span>
-                        <span style={{ fontSize: 11, color: '#94a3b8', flexShrink: 0 }}>
+                        <span style={{ fontSize: 11, color: 'var(--fg-muted)', flexShrink: 0 }}>
                           {formatRelativeTime(item.createdAt)}
                         </span>
                       </div>
@@ -353,7 +353,7 @@ export default function NotificationCenter() {
                         style={{
                           margin: '3px 0 0',
                           fontSize: 12,
-                          color: '#475569',
+                          color: 'var(--fg-muted)',
                           lineHeight: 1.4,
                           display: '-webkit-box',
                           WebkitLineClamp: 2,
@@ -389,8 +389,8 @@ export default function NotificationCenter() {
             <div
               style={{
                 padding: '10px 16px',
-                background: '#f8fafc',
-                borderTop: '1px solid #f1f5f9',
+                background: 'var(--surface-alt)',
+                borderTop: '1px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -401,7 +401,7 @@ export default function NotificationCenter() {
                 style={{
                   border: 'none',
                   background: 'transparent',
-                  color: '#64748b',
+                  color: 'var(--fg-muted)',
                   fontSize: 12,
                   fontWeight: 500,
                   cursor: 'pointer',

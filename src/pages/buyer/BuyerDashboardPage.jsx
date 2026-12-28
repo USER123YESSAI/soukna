@@ -14,9 +14,9 @@ import { ArrowRight, ShoppingBag, Heart, ShoppingCart } from 'lucide-react';
 
 function KpiCard({ icon, label, value, sub, color = '#10b981', linkTo, linkLabel }) {
   return (
-    <div style={{ background: 'white', borderRadius: 16, border: '1.5px solid var(--border)', padding: '20px 24px', boxShadow: 'var(--shadow-sm)' }}>
+    <div style={{ background: 'var(--surface)', borderRadius: 16, border: '1px solid var(--border-color)', padding: '20px 24px', boxShadow: 'var(--shadow-sm)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-        <span style={{ fontSize: 12, fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</span>
+        <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--fg-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {linkTo && (
             <Link to={linkTo} style={{ fontSize: 12, color: color, textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
@@ -26,8 +26,8 @@ function KpiCard({ icon, label, value, sub, color = '#10b981', linkTo, linkLabel
           {icon && <div style={{ width: 36, height: 36, borderRadius: 10, background: color + '18', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>{icon}</div>}
         </div>
       </div>
-      <div style={{ fontSize: 28, fontWeight: 800, color: '#0f172a' }}>{value}</div>
-      {sub && <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4, fontWeight: 500 }}>{sub}</div>}
+      <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--fg)' }}>{value}</div>
+      {sub && <div style={{ fontSize: 12, color: 'var(--fg-muted)', marginTop: 4, fontWeight: 500 }}>{sub}</div>}
     </div>
   );
 }
@@ -83,7 +83,7 @@ function BuyerDashboard() {
         <KpiCard icon={<ShoppingCart size={18} color="#10b981" />} label="Panier" value={itemCount} sub={itemCount === 1 ? 'article' : 'articles'} color="#10b981" linkTo="/buyer/cart" />
       </div>
 
-      <div style={{ background: 'white', borderRadius: 20, border: '1.5px solid var(--border)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+      <div style={{ background: 'var(--surface)', borderRadius: 20, border: '1px solid var(--border-color)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
         <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Dernières commandes</h2>
           <Link to="/buyer/orders" style={{ fontSize: 13, color: '#10b981', textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -91,7 +91,7 @@ function BuyerDashboard() {
           </Link>
         </div>
         {orders.length === 0 ? (
-          <div style={{ padding: '48px 24px', textAlign: 'center', color: '#94a3b8' }}>
+          <div style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--fg-muted)' }}>
             <p style={{ margin: '0 0 12px', fontWeight: 500 }}>Aucune commande pour le moment</p>
             <Link to="/products" style={{ fontSize: 13, fontWeight: 600, color: '#10b981', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               Parcourir le catalogue <ArrowRight size={14} />
@@ -106,12 +106,12 @@ function BuyerDashboard() {
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
                   padding: '16px 24px', textDecoration: 'none', color: 'inherit',
-                  borderBottom: i < orders.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  borderBottom: i < orders.length - 1 ? '1px solid var(--border-color)' : 'none',
                 }}
               >
                 <div>
                   <p style={{ margin: '0 0 2px', fontWeight: 600, fontSize: 14 }}>{order.order_number ?? `Commande #${order.id}`}</p>
-                  <p style={{ margin: 0, fontSize: 12, color: '#94a3b8' }}>{formatDate(order.created_at)}</p>
+                  <p style={{ margin: 0, fontSize: 12, color: 'var(--fg-muted)' }}>{formatDate(order.created_at)}</p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
                   <span style={{ fontWeight: 700, fontSize: 14 }}>{formatPrice(order.total_amount)}</span>

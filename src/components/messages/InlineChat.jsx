@@ -140,20 +140,20 @@ export default function InlineChat({
 
   return (
     <div style={{
-      background: 'white', borderRadius: 16,
-      border: '1.5px solid var(--border)',
+      background: 'var(--surface)', borderRadius: 16,
+      border: '1px solid var(--border-color)',
       overflow: 'hidden', boxShadow: 'var(--shadow-sm)',
     }}>
       {/* Header */}
       <div style={{
         padding: '10px 14px',
         borderBottom: '1px solid var(--border)',
-        background: '#fafafa',
+        background: 'var(--surface-alt)',
         display: 'flex', alignItems: 'center', gap: 8,
       }}>
         <Avatar name={recipientName} size={28} color={accentColor} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p style={{ margin: 0, fontWeight: 700, fontSize: 13, color: '#0f172a' }}>
+          <p style={{ margin: 0, fontWeight: 700, fontSize: 13, color: 'var(--fg)' }}>
             {title || `Conversation avec ${recipientName ?? 'Utilisateur'}`}
           </p>
         </div>
@@ -162,15 +162,15 @@ export default function InlineChat({
       {/* Zone messages */}
       <div style={{
         height: maxHeight, overflowY: 'auto', padding: '10px 12px',
-        background: '#f8fafc',
+        background: 'var(--surface-alt)',
       }}>
         {loading ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: 24 }}>
             <LoadingSpinner size="sm" />
           </div>
         ) : messages.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '24px 12px', color: '#94a3b8' }}>
-            <div style={{ width: 44, height: 44, borderRadius: 99, background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px', color: '#94a3b8' }}>
+          <div style={{ textAlign: 'center', padding: '24px 12px', color: 'var(--fg-muted)' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 99, background: 'var(--surface-alt)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px', color: 'var(--fg-muted)' }}>
               <MessageSquare size={20} />
             </div>
             <p style={{ margin: 0, fontSize: 12, fontWeight: 500 }}>
@@ -195,7 +195,7 @@ export default function InlineChat({
       <div style={{
         padding: '8px 10px',
         borderTop: '1px solid var(--border)',
-        background: 'white',
+        background: 'var(--surface)',
       }}>
         <form onSubmit={handleSend} style={{ display: 'flex', gap: 6 }}>
           <input
@@ -208,7 +208,7 @@ export default function InlineChat({
             placeholder="Écrire un message..."
             style={{
               flex: 1, padding: '8px 12px',
-              border: '1.5px solid var(--border)',
+              border: '1px solid var(--border-color)',
               borderRadius: 10, fontSize: 13,
               outline: 'none', fontFamily: 'inherit',
               transition: 'border-color .15s',

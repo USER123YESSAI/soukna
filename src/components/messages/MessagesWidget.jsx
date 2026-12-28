@@ -108,12 +108,12 @@ export default function MessagesWidget() {
   };
 
   return (
-    <div style={{ background: 'white', borderRadius: 20, border: '1.5px solid var(--border)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+    <div style={{ background: 'var(--surface)', borderRadius: 20, border: '1px solid var(--border-color)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
       {/* Header */}
-      <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#fafafa' }}>
+      <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--surface-alt)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <MessageSquare size={18} className="text-indigo-600" />
-          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: 'var(--fg)' }}>
             Messagerie
             {unread > 0 && <span style={{ marginLeft: 8, background: '#ef4444', color: 'white', fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 99 }}>{unread}</span>}
           </h2>
@@ -125,11 +125,11 @@ export default function MessagesWidget() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '190px 1fr', height: 400 }}>
         {/* Conversations */}
-        <div style={{ borderRight: '1px solid var(--border)', overflowY: 'auto', background: '#fafafa' }}>
+        <div style={{ borderRight: '1px solid var(--border)', overflowY: 'auto', background: 'var(--surface-alt)' }}>
           {loadingConvs ? (
             <div style={{ display: 'flex', justifyContent: 'center', padding: 20 }}><LoadingSpinner /></div>
           ) : conversations.length === 0 ? (
-            <div style={{ padding: 20, textAlign: 'center', color: '#94a3b8' }}>
+            <div style={{ padding: 20, textAlign: 'center', color: 'var(--fg-muted)' }}>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6 }}>
                 <MessageSquare size={24} className="text-slate-400" />
               </div>
@@ -147,8 +147,8 @@ export default function MessagesWidget() {
                   {nb > 0 && <span style={{ position: 'absolute', top: -2, right: -2, width: 13, height: 13, borderRadius: 99, background: '#ef4444', color: 'white', fontSize: 8, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1.5px solid white' }}>{nb}</span>}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ margin: 0, fontSize: 12, fontWeight: nb > 0 ? 700 : 600, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{other.name ?? `#${other.id}`}</p>
-                  {last && <p style={{ margin: 0, fontSize: 11, color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{last.content}</p>}
+                  <p style={{ margin: 0, fontSize: 12, fontWeight: nb > 0 ? 700 : 600, color: 'var(--fg)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{other.name ?? `#${other.id}`}</p>
+                  {last && <p style={{ margin: 0, fontSize: 11, color: 'var(--fg-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{last.content}</p>}
                 </div>
               </button>
             );
@@ -158,28 +158,28 @@ export default function MessagesWidget() {
         {/* Messages */}
         <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
           {!selectedUser ? (
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--fg-muted)' }}>
               <MessageSquare size={36} className="text-slate-300 mb-2" />
               <p style={{ margin: 0, fontSize: 12, fontWeight: 500 }}>Choisir une conversation</p>
             </div>
           ) : (
             <>
-              <div style={{ padding: '9px 12px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 8, background: '#fafafa', flexShrink: 0 }}>
+              <div style={{ padding: '9px 12px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 8, background: 'var(--surface-alt)', flexShrink: 0 }}>
                 <Avatar name={selectedUser.name} size={26} />
-                <p style={{ margin: 0, fontWeight: 700, fontSize: 13, color: '#0f172a' }}>{selectedUser.name}</p>
+                <p style={{ margin: 0, fontWeight: 700, fontSize: 13, color: 'var(--fg)' }}>{selectedUser.name}</p>
               </div>
-              <div style={{ flex: 1, overflowY: 'auto', padding: '10px 12px', background: '#f8fafc' }}>
+              <div style={{ flex: 1, overflowY: 'auto', padding: '10px 12px', background: 'var(--surface-alt)' }}>
                 {messages.length === 0
-                  ? <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: 12, marginTop: 20 }}>Commencez la conversation</p>
+                  ? <p style={{ textAlign: 'center', color: 'var(--fg-muted)', fontSize: 12, marginTop: 20 }}>Commencez la conversation</p>
                   : <>{messages.map(msg => <MessageBubble key={msg.id} msg={msg} isMine={msg.sender?.id === user?.id || msg.sender_id === user?.id || msg.is_mine} />)}<div ref={endRef} /></>
                 }
               </div>
-              <div style={{ padding: '8px 10px', borderTop: '1px solid var(--border)', background: 'white', flexShrink: 0 }}>
+              <div style={{ padding: '8px 10px', borderTop: '1px solid var(--border)', background: 'var(--surface)', flexShrink: 0 }}>
                 <form onSubmit={handleSend} style={{ display: 'flex', gap: 6 }}>
                   <input ref={inputRef} value={text} onChange={e => setText(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(e); } }}
                     placeholder="Écrire un message..."
-                    style={{ flex: 1, padding: '7px 11px', border: '1.5px solid var(--border)', borderRadius: 9, fontSize: 13, outline: 'none', fontFamily: 'inherit' }}
+                    style={{ flex: 1, padding: '7px 11px', border: '1px solid var(--border-color)', borderRadius: 9, fontSize: 13, outline: 'none', fontFamily: 'inherit' }}
                     onFocus={e => e.target.style.borderColor = '#6366f1'}
                     onBlur={e => e.target.style.borderColor = 'var(--border)'} />
                   <button type="submit" disabled={!text.trim() || sending} style={{ width: 34, height: 34, borderRadius: 9, border: 'none', cursor: !text.trim() || sending ? 'not-allowed' : 'pointer', background: !text.trim() || sending ? '#e2e8f0' : 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: !text.trim() || sending ? '#94a3b8' : 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>

@@ -127,10 +127,10 @@ function OrderDetail() {
                       fontWeight: 700,
                       color: '#4f46e5',
                       textDecoration: 'none',
-                      background: '#f1f5f9',
+                      background: 'var(--surface-alt)',
                       padding: '4px 10px',
                       borderRadius: 99,
-                      border: '1px solid #e2e8f0',
+                      border: '1px solid var(--border-color)',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: 4
@@ -210,8 +210,8 @@ function OrderDetail() {
                 style={{
                   width: '100%', padding: '12px 16px',
                   borderRadius: openChats[seller.id] ? '14px 14px 0 0' : 14,
-                  border: '1.5px solid var(--border)',
-                  borderBottom: openChats[seller.id] ? 'none' : '1.5px solid var(--border)',
+                  border: '1px solid var(--border-color)',
+                  borderBottom: openChats[seller.id] ? 'none' : '1px solid var(--border-color)',
                   background: openChats[seller.id] ? '#f8fafc' : 'white',
                   cursor: 'pointer', fontFamily: 'inherit',
                   display: 'flex', alignItems: 'center', gap: 10,
@@ -221,10 +221,10 @@ function OrderDetail() {
                 onMouseLeave={e => { if (!openChats[seller.id]) e.currentTarget.style.borderColor = 'var(--border)'; }}
               >
                 <MessageSquare size={18} className="text-indigo-600 shrink-0" />
-                <span style={{ fontWeight: 600, fontSize: 14, color: '#0f172a' }}>
+                <span style={{ fontWeight: 600, fontSize: 14, color: 'var(--fg)' }}>
                   Contacter {seller.name}
                 </span>
-                <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', color: '#94a3b8', transition: 'transform .2s', transform: openChats[seller.id] ? 'rotate(180deg)' : 'rotate(0)' }}>
+                <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', color: 'var(--fg-muted)', transition: 'transform .2s', transform: openChats[seller.id] ? 'rotate(180deg)' : 'rotate(0)' }}>
                   <ChevronDown size={16} />
                 </span>
               </button>

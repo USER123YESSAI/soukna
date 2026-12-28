@@ -719,19 +719,27 @@
   overflow: hidden;
 }
 
-/* Scrollbar */
+/* Scrollbar ultra-discrète */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--light);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #a3a3a3;
+  background: var(--border-color);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink);
+  background: var(--border-strong);
+}
+
+.brevo-sidebar-nav {
+  scrollbar-width: none;
+}
+.brevo-sidebar-nav::-webkit-scrollbar {
+  display: none;
 }
 
 /* ── Animations ── */
