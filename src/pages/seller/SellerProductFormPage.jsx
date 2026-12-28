@@ -173,7 +173,7 @@ function ProductForm() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <Select
               label="Catégorie de produit *"
               error={errors.category_id?.message}
@@ -251,10 +251,34 @@ function ProductForm() {
           </div>
 
           {/* Promotion flash */}
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5 space-y-4">
-            <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <span>Promotion flash (Optionnel)</span>
-            </h4>
+          <div
+            className="rounded-2xl p-5 space-y-4"
+            style={{
+              background: 'var(--surface-alt)',
+              border: '1px solid var(--border-color)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h4
+                className="text-sm font-bold flex items-center gap-2 m-0"
+                style={{ color: 'var(--fg)' }}
+              >
+                <span>Promotion flash</span>
+              </h4>
+              <span
+                className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+                style={{
+                  background: 'var(--surface)',
+                  color: 'var(--fg-muted)',
+                  border: '1px solid var(--border-color)',
+                }}
+              >
+                Optionnel
+              </span>
+            </div>
+            <p className="text-xs m-0" style={{ color: 'var(--fg-muted)' }}>
+              Définissez un prix réduit temporaire. Laissez vide si le produit est vendu au prix normal.
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <Input
                 label="Prix réduit (FCFA)"
