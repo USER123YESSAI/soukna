@@ -147,19 +147,19 @@ export default function HomePage() {
         {/* ── HERO BENTO ── */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           <div
-            className="lg:col-span-7 rounded-[28px] px-7 py-10 sm:px-12 sm:py-16 flex flex-col justify-center"
+            className="lg:col-span-7 self-start rounded-[24px] px-6 py-7 sm:px-9 sm:py-9 flex flex-col justify-center"
             style={surfaceStyle}
           >
             <div>
               <span
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-7"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-4"
                 style={statCardStyle}
               >
                 <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent-coral)' }} />
                 Neuf &amp; Occasion · Tchad
               </span>
 
-              <h1 className="text-4xl sm:text-6xl xl:text-[64px] font-bold tracking-[-0.045em] leading-[1.03] m-0" style={{ color: 'var(--fg)' }}>
+              <h1 className="text-3xl sm:text-5xl xl:text-[52px] font-bold tracking-[-0.04em] leading-[1.05] m-0" style={{ color: 'var(--fg)' }}>
                 Achetez local.
                 <br />
                 Livrez comme
@@ -167,14 +167,14 @@ export default function HomePage() {
                 <span style={{ color: 'var(--accent-coral)' }}>vous voulez.</span>
               </h1>
 
-              <p className="mt-6 text-[15px] sm:text-base leading-relaxed max-w-md m-0" style={{ color: 'var(--fg-muted)' }}>
+              <p className="mt-4 text-sm sm:text-[15px] leading-relaxed max-w-md m-0" style={{ color: 'var(--fg-muted)' }}>
                 Produits neufs ou d&apos;occasion partout au Tchad. Discutez avec le vendeur, convenez du lieu et payez à la livraison.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
                 <Link
                   to="/products"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 no-underline"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 no-underline"
                   style={primaryPillStyle}
                 >
                   Explorer le catalogue
@@ -182,7 +182,7 @@ export default function HomePage() {
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-colors no-underline"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors no-underline"
                   style={secondaryPillStyle}
                 >
                   Devenir vendeur
