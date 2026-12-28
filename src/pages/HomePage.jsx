@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { productService } from '../services/productService';
 import { categoryService } from '../services/categoryService';
@@ -10,6 +10,7 @@ import { getCategoryIcon } from '../utils/categoryIcons';
 import { resolveMediaUrl } from '../services/api';
 
 export default function HomePage() {
+  const navigate = useNavigate();
   const { isAuthenticated, user, isSeller, isAdmin } = useAuth();
   const [topProducts, setTopProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -155,9 +156,9 @@ export default function HomePage() {
             e.preventDefault();
             const input = e.currentTarget.elements.namedItem('heroSearch');
             if (input && input.value.trim()) {
-              window.location.href = `/products?search=${encodeURIComponent(input.value.trim())}`;
+              navigate(`/products?search=${encodeURIComponent(input.value.trim())}`);
             } else {
-              window.location.href = '/products';
+              navigate('/products');
             }
           }}
           style={{

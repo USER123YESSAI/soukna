@@ -9,7 +9,6 @@ import Button from '../components/ui/Button';
 import { formatPrice } from '../services/api';
 import { ArrowRight, Trash2, Minus, Plus, ShieldCheck, Check } from 'lucide-react';
 
-
 function CartContent() {
   const { cart, loading, updateQuantity, removeItem, clearCart } = useCart();
   const items = cart?.items || [];
@@ -27,7 +26,7 @@ function CartContent() {
       <div className="max-w-2xl mx-auto py-12 px-4">
         <EmptyState
           title="Votre panier Soukna est vide"
-          description="Parcourez notre catalogue et découvrez des milliers d'offres exceptionnelles."
+          description="Parcourez notre catalogue et découvrez nos sélections disponibles."
           action={
             <Button to="/products" variant="primary" size="md" iconRight={<ArrowRight size={15} />}>
               Explorer le catalogue
@@ -44,7 +43,7 @@ function CartContent() {
     <div className="max-w-6xl mx-auto py-4">
       <PageHeader
         title={`Mon Panier (${items.length})`}
-        subtitle="Vérifiez vos articles avant de finaliser votre commande en toute sécurité"
+        subtitle="Vérifiez vos articles avant de finaliser votre commande"
         actions={
           <Button
             variant="danger"
@@ -59,95 +58,95 @@ function CartContent() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* Liste des articles */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="lg:col-span-2 divide-y divide-[#cecece] border-t border-b border-[#080808]">
           {items.map((item) => (
-            <Card key={item.id} className="p-4 sm:p-5">
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-4">
-                <div className="w-20 h-20 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0">
-                  <ProductImage
-                    src={item.product?.image}
-                    alt={item.product?.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+            <div key={item.id} className="py-5 flex flex-wrap sm:flex-nowrap items-center gap-4">
+              <div className="w-20 aspect-[4/5] overflow-hidden bg-[#f1f1f1] shrink-0">
+                <ProductImage
+                  src={item.product?.image}
+                  alt={item.product?.title || 'Produit'}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-                <div className="flex-1 min-w-[200px]">
-                  <Link
-                    to={`/products/${item.product?.id}`}
-                    className="font-bold text-slate-900 text-base hover:text-indigo-600 transition-colors line-clamp-1 no-underline"
-                  >
-                    {item.product?.title}
-                  </Link>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Prix unitaire : <span className="font-semibold text-slate-700">{formatPrice(item.product?.price || item.unit_price)}</span>
-                  </p>
-                  {item.product?.seller && (
-                    <p className="text-xs text-slate-400 mt-0.5">Vendeur : {item.product.seller.name}</p>
-                  )}
-                </div>
+              <div className="flex-1 min-w-[180px]">
+                <Link
+                  to={`/products/${item.product?.id}`}
+                  className="font-semibold text-[#080808] text-base hover:underline underline-offset-4 line-clamp-2 no-underline"
+                >
+                  {item.product?.title}
+                </Link>
+                <p className="text-xs text-[#626262] mt-1 font-medium tabular-nums">
+                  Prix unitaire : <span className="text-[#080808]">{formatPrice(item.product?.price || item.unit_price)}</span>
+                </p>
+                {item.product?.seller && (
+                  <p className="text-xs text-[#626262] mt-0.5">Vendeur : {item.product.seller.name}</p>
+                )}
+              </div>
 
-                {/* Sélecteur quantité et sous-total */}
-                <div className="flex items-center gap-4 shrink-0 mt-2 sm:mt-0 ml-auto">
-                  <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
-                      disabled={item.quantity <= 1}
-                      className="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 disabled:opacity-40 cursor-pointer transition-colors"
-                    >
-                      <Minus size={13} strokeWidth={2.5} />
-                    </button>
-                    <span className="w-8 text-center text-xs font-bold text-slate-900">
-                      {item.quantity}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
-                      className="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:bg-white hover:text-slate-900 cursor-pointer transition-colors"
-                    >
-                      <Plus size={13} strokeWidth={2.5} />
-                    </button>
-                  </div>
-
-                  <div className="w-24 text-right">
-                    <p className="font-extrabold text-base text-slate-900">{formatPrice(item.subtotal)}</p>
-                  </div>
-
+              {/* Sélecteur quantité accessible (36px+) et sous-total */}
+              <div className="flex items-center gap-4 shrink-0 ml-auto">
+                <div className="flex items-center border border-[#cecece] bg-white">
                   <button
                     type="button"
-                    onClick={() => removeItem(item.id)}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer"
-                    title="Supprimer l'article"
+                    aria-label={`Diminuer la quantité de ${item.product?.title || 'cet article'}`}
+                    onClick={() => updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
+                    disabled={item.quantity <= 1}
+                    className="w-9 h-9 flex items-center justify-center text-[#080808] hover:bg-[#f1f1f1] disabled:opacity-35 cursor-pointer transition-colors"
                   >
-                    <Trash2 size={16} />
+                    <Minus size={14} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                  <span className="w-9 text-center text-sm font-semibold text-[#080808] tabular-nums">
+                    {item.quantity}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Augmenter la quantité de ${item.product?.title || 'cet article'}`}
+                    onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
+                    className="w-9 h-9 flex items-center justify-center text-[#080808] hover:bg-[#f1f1f1] cursor-pointer transition-colors"
+                  >
+                    <Plus size={14} strokeWidth={2} aria-hidden="true" />
                   </button>
                 </div>
+
+                <div className="w-24 text-right">
+                  <p className="font-bold text-sm sm:text-base text-[#080808] tabular-nums">{formatPrice(item.subtotal)}</p>
+                </div>
+
+                <button
+                  type="button"
+                  aria-label={`Retirer ${item.product?.title || 'cet article'} du panier`}
+                  onClick={() => removeItem(item.id)}
+                  className="w-9 h-9 flex items-center justify-center text-[#626262] hover:text-[#e12a12] hover:bg-[#fff5f4] transition-colors cursor-pointer"
+                >
+                  <Trash2 size={16} aria-hidden="true" />
+                </button>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
 
         {/* Sidebar Résumé Sticky */}
         <div className="lg:col-span-1 sticky top-24">
-          <Card className="p-6">
-            <h2 className="text-lg font-extrabold text-slate-900 pb-4 border-b border-slate-100">
-              Résumé de la commande
+          <Card className="p-6 border-[#080808]">
+            <h2 className="text-base font-bold uppercase tracking-wider text-[#080808] pb-4 border-b border-[#cecece]">
+              Résumé
             </h2>
 
-            <div className="space-y-3 py-4 border-b border-slate-100 text-sm">
-              <div className="flex justify-between text-slate-600">
-                <span>Sous-total ({items.length} articles)</span>
-                <span className="font-semibold text-slate-900">{formatPrice(total)}</span>
+            <div className="space-y-3 py-4 border-b border-[#cecece] text-sm">
+              <div className="flex justify-between text-[#626262]">
+                <span>Sous-total ({items.length} article{items.length > 1 ? 's' : ''})</span>
+                <span className="font-semibold text-[#080808] tabular-nums">{formatPrice(total)}</span>
               </div>
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-[#626262]">
                 <span>Livraison standard</span>
-                <span className="font-bold text-emerald-600">Gratuite</span>
+                <span className="font-semibold text-[#080808]">Gratuite</span>
               </div>
             </div>
 
-            <div className="flex justify-between items-baseline py-4">
-              <span className="text-base font-bold text-slate-900">Total</span>
-              <span className="text-2xl font-extrabold text-indigo-600">
+            <div className="flex justify-between items-baseline py-5">
+              <span className="text-sm font-bold uppercase tracking-wider text-[#080808]">Total</span>
+              <span className="text-2xl font-bold text-[#080808] tabular-nums">
                 {formatPrice(total)}
               </span>
             </div>
@@ -156,20 +155,19 @@ function CartContent() {
               to="/checkout"
               variant="primary"
               size="lg"
-              className="w-full"
+              className="w-full uppercase tracking-wider text-xs"
               iconRight={<ArrowRight size={16} />}
             >
               Commander maintenant
             </Button>
 
-            {/* Badges de confiance */}
-            <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5 text-xs text-slate-500 font-medium">
+            <div className="mt-6 pt-5 border-t border-[#cecece] space-y-2.5 text-xs text-[#626262]">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
-                <span>Paiement 100% sécurisé et protégé</span>
+                <ShieldCheck size={15} className="text-[#080808] shrink-0" aria-hidden="true" />
+                <span>Paiement sécurisé et protégé</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check size={16} className="text-indigo-600 shrink-0" />
+                <Check size={15} className="text-[#080808] shrink-0" aria-hidden="true" />
                 <span>Garantie acheteur Soukna</span>
               </div>
             </div>

@@ -8,8 +8,7 @@ import Card from '../components/ui/Card';
 import Input from '../components/ui/Input';
 import Select from '../components/ui/Select';
 import Button from '../components/ui/Button';
-import { ShoppingBag, ArrowRight, AlertCircle } from 'lucide-react';
-
+import { ArrowRight, AlertCircle } from 'lucide-react';
 
 export default function RegisterPage() {
   const { register: registerUser } = useAuth();
@@ -51,24 +50,26 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="max-w-[480px] mx-auto my-10 px-4">
-      <Card className="p-8 sm:p-10 shadow-lg border-slate-200">
-        {/* Logo & Header */}
-        <div className="text-center mb-8">
-          <Link to="/" className="inline-block group mb-3">
+    <div className="max-w-[520px] mx-auto my-8 sm:my-12 px-2">
+      <Card className="p-7 sm:p-10 border-[#080808]">
+        <div className="mb-8 pb-6 border-b border-[#cecece]">
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-6 no-underline text-[#080808]">
             <img
-              src="/soukna-icon.jpg"
-              alt="Soukna Logo"
-              className="w-16 h-16 rounded-2xl mx-auto shadow-md shadow-indigo-100 border border-slate-200 object-cover group-hover:scale-105 transition-transform"
+              src="/soukna-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+              className="w-8 h-8 block"
             />
+            <span className="font-black tracking-[-0.06em] text-lg">SOUKNA</span>
           </Link>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            Créer un compte
+          <h1 className="ed-display text-4xl text-[#080808]">
+            Inscription
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
+          <p className="mt-2.5 text-sm text-[#626262]">
             Déjà inscrit ?{' '}
-            <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
-              Connectez-vous
+            <Link to="/login" className="font-semibold text-[#080808] underline underline-offset-4 hover:text-[#e12a12]">
+              Se connecter
             </Link>
           </p>
         </div>
@@ -86,7 +87,7 @@ export default function RegisterPage() {
             type="email"
             placeholder="vous@exemple.com"
             error={errors.email?.message}
-            {...register('email', { required: 'L\'adresse email est requise' })}
+            {...register('email', { required: "L'adresse email est requise" })}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -138,22 +139,22 @@ export default function RegisterPage() {
           </div>
 
           <div className="pt-2">
-            <label className="flex items-start gap-3 cursor-pointer select-none group">
+            <label className="flex items-start gap-3 cursor-pointer select-none">
               <input
                 type="checkbox"
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 transition-colors cursor-pointer shrink-0"
+                className="mt-0.5 h-4 w-4 accent-[#080808] cursor-pointer shrink-0"
                 {...register('terms_accepted', {
-                  required: 'Vous devez accepter les Conditions d\'utilisation et la Politique de confidentialité pour vous inscrire.',
+                  required: "Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité pour vous inscrire.",
                 })}
               />
-              <span className="text-xs sm:text-sm text-slate-600 leading-snug">
+              <span className="text-xs sm:text-sm text-[#626262] leading-snug">
                 J&apos;accepte les{' '}
                 <a
                   href="/terms"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="font-semibold text-indigo-600 hover:text-indigo-700 underline"
+                  className="font-semibold text-[#080808] underline underline-offset-2 hover:text-[#e12a12]"
                 >
                   Conditions d&apos;utilisation
                 </a>{' '}
@@ -163,7 +164,7 @@ export default function RegisterPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="font-semibold text-indigo-600 hover:text-indigo-700 underline"
+                  className="font-semibold text-[#080808] underline underline-offset-2 hover:text-[#e12a12]"
                 >
                   Politique de confidentialité
                 </a>
@@ -171,8 +172,8 @@ export default function RegisterPage() {
               </span>
             </label>
             {errors.terms_accepted && (
-              <p className="mt-2 text-xs text-rose-600 flex items-center gap-1.5 font-medium">
-                <AlertCircle size={14} className="shrink-0" />
+              <p role="alert" className="mt-2 text-xs text-[#e12a12] flex items-center gap-1.5 font-medium">
+                <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
                 {errors.terms_accepted.message}
               </p>
             )}
@@ -185,7 +186,7 @@ export default function RegisterPage() {
               size="lg"
               loading={submitting}
               iconRight={<ArrowRight size={16} />}
-              className="w-full"
+              className="w-full uppercase tracking-wider text-xs"
             >
               Créer mon compte Soukna
             </Button>

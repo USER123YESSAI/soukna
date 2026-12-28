@@ -7,8 +7,7 @@ import { useState } from 'react';
 import Card from '../components/ui/Card';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
-import { ShoppingBag, ArrowRight } from 'lucide-react';
-
+import { ArrowRight } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -36,35 +35,37 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-[440px] mx-auto my-10 px-4">
-      <Card className="p-8 sm:p-10 shadow-lg border-slate-200">
-        {/* Logo & Header */}
-        <div className="text-center mb-8">
-          <Link to="/" className="inline-block group mb-3">
+    <div className="max-w-[460px] mx-auto my-8 sm:my-14 px-2">
+      <Card className="p-7 sm:p-10 border-[#080808]">
+        <div className="mb-8 pb-6 border-b border-[#cecece]">
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-6 no-underline text-[#080808]">
             <img
-              src="/soukna-icon.jpg"
-              alt="Soukna Logo"
-              className="w-16 h-16 rounded-2xl mx-auto shadow-md shadow-indigo-100 border border-slate-200 object-cover group-hover:scale-105 transition-transform"
+              src="/soukna-mark.svg"
+              alt=""
+              width="32"
+              height="32"
+              className="w-8 h-8 block"
             />
+            <span className="font-black tracking-[-0.06em] text-lg">SOUKNA</span>
           </Link>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="ed-display text-4xl text-[#080808]">
             Connexion
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
+          <p className="mt-2.5 text-sm text-[#626262]">
             Pas encore de compte ?{' '}
-            <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
-              Inscrivez-vous
+            <Link to="/register" className="font-semibold text-[#080808] underline underline-offset-4 hover:text-[#e12a12]">
+              Créer un compte
             </Link>
           </p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <Input
             label="Adresse email"
             type="email"
             placeholder="vous@exemple.com"
             error={errors.email?.message}
-            {...register('email', { required: 'L\'adresse email est requise' })}
+            {...register('email', { required: "L'adresse email est requise" })}
           />
 
           <Input
@@ -82,7 +83,7 @@ export default function LoginPage() {
               size="lg"
               loading={submitting}
               iconRight={<ArrowRight size={16} />}
-              className="w-full"
+              className="w-full uppercase tracking-wider text-xs"
             >
               Se connecter
             </Button>

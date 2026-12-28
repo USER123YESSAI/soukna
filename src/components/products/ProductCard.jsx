@@ -3,7 +3,8 @@ import { formatPrice } from '../../services/api';
 import ProductImage from '../ui/ProductImage';
 import { useCart } from '../../contexts/CartContext';
 import { useAuth } from '../../contexts/AuthContext';
-import { useState } from 'react';
+import { favoriteService } from '../../services/favoriteService';
+import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { Heart, Star } from 'lucide-react';
 
@@ -11,8 +12,13 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { addToCart } = useCart();
-  const [favorite, setFavorite] = useState(false);
+  const [favorite, setFavorite] = useState(Boolean(product.is_favorite));
+  const [favLoading, setFavLoading] = useState(false);
   const [adding, setAdding] = useState(false);
+
+  useEffect(() => {
+    setFavorite(Boolean(product.is_favorite));
+  }, [product.is_favorite]);
 
   const price = product.effective_price ?? product.price ?? 0;
   const oldPrice = product.original_price && product.original_price > price
@@ -57,7 +63,7 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
     }
   };
 
-  const toggleFavorite = (e) => {
+  const toggleFavorite = async (e) => {
     e.preventDefault();
     e.stopPropagation();
     if (!isAuthenticated) {
@@ -65,8 +71,25 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
       navigate('/login');
       return;
     }
-    setFavorite(!favorite);
-    toast.success(!favorite ? 'Ajouté aux favoris' : 'Retiré des favoris');
+    if (favLoading) return;
+    const prev = favorite;
+    const next = !prev;
+    setFavorite(next);
+    setFavLoading(true);
+    try {
+      if (next) {
+        await favoriteService.add(product.id);
+        toast.success('Ajouté aux favoris');
+      } else {
+        await favoriteService.remove(product.id);
+        toast.success('Retiré des favoris');
+      }
+    } catch {
+      setFavorite(prev);
+      toast.error('Impossible de mettre à jour les favoris.');
+    } finally {
+      setFavLoading(false);
+    }
   };
 
   return (
@@ -97,6 +120,8 @@ export default function ProductCard({ product, basePath = '/products', isFlashSa
         <button
           type="button"
           onClick={toggleFavorite}
+          disabled={favLoading}
+          aria-pressed={favorite}
           aria-label={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
           style={{
             position: 'absolute',
