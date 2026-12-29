@@ -5,6 +5,7 @@ import LoadingSpinner from '../components/ui/LoadingSpinner';
 import { formatDate, getErrorMessage } from '../services/api';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
+import { getChatSuggestions } from '../utils/chatSuggestions';
 import { CheckCheck, Check, Search, MessageSquare, Send } from 'lucide-react';
 
 
@@ -97,6 +98,7 @@ function MessageBubble({ msg, isMine }) {
 
 function MessagesContent() {
   const { user } = useAuth();
+  const chatSuggestions = getChatSuggestions(user?.role, 'full');
   const [searchParams] = useSearchParams();
   const initialUserId = searchParams.get('user');
 
@@ -307,13 +309,7 @@ function MessagesContent() {
 
               <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border-color)', background: 'var(--surface)' }}>
                 <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 10 }}>
-                  {[
-                    'Bonjour, est-ce disponible ?',
-                    'Livraison possible à mon quartier ?',
-                    'Quels sont les frais de livraison ?',
-                    'On peut se retrouver en lieu public ?',
-                    'Paiement à la livraison possible ?',
-                  ].map((quick) => (
+                  {chatSuggestions.items.map((quick) => (
                     <button
                       key={quick}
                       type="button"
@@ -344,7 +340,7 @@ function MessagesContent() {
                     value={newMessage}
                     onChange={e => setNewMessage(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    placeholder="Écrivez votre message... (Entrée pour envoyer)"
+                    placeholder={chatSuggestions.placeholder}
                     rows={1}
                     style={{
                       flex: 1, padding: '10px 14px', border: '1px solid var(--border-color)',

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { messageService } from '../../services/messageService';
 import { getErrorMessage } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
+import { getChatSuggestions } from '../../utils/chatSuggestions';
 import LoadingSpinner from '../ui/LoadingSpinner';
 import toast from 'react-hot-toast';
 import { CheckCheck, Check, MessageSquare, Send } from 'lucide-react';
@@ -60,6 +61,7 @@ export default function InlineChat({
   accentColor = '#6366f1',
 }) {
   const { user } = useAuth();
+  const chatSuggestions = getChatSuggestions(user?.role, 'compact');
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(true);
@@ -198,12 +200,7 @@ export default function InlineChat({
         background: 'var(--surface)',
       }}>
         <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 8 }}>
-          {[
-            'Disponible ?',
-            'Livraison à mon quartier ?',
-            'Frais de livraison ?',
-            'Point de rencontre ?',
-          ].map((quick) => (
+          {chatSuggestions.items.map((quick) => (
             <button
               key={quick}
               type="button"
@@ -237,7 +234,7 @@ export default function InlineChat({
             onKeyDown={e => {
               if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(e); }
             }}
-            placeholder="Négocier le prix ou la livraison..."
+            placeholder={chatSuggestions.placeholder}
             style={{
               flex: 1, padding: '8px 12px',
               border: '1px solid var(--border-color)',
