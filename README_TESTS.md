@@ -1,6 +1,6 @@
 # Frontend Tests Guide
 
-This guide explains how to run and maintain tests for the EPF Marketplace frontend.
+This guide explains how to run and maintain tests for the Soukna Marketplace frontend.
 
 ## Test Structure
 

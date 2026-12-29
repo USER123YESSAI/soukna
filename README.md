@@ -1,6 +1,6 @@
-# EPF Marketplace — Frontend React
+# Soukna Marketplace — Frontend React
 
-Frontend React pour la plateforme **EPF Marketplace**, connecté à l'API REST Laravel du projet backend.
+Frontend React pour la plateforme **Soukna Marketplace**, connecté à l'API REST Laravel du projet backend.
 
 ## Prérequis
 
