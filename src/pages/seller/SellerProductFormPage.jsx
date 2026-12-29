@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { productService } from '../../services/productService';
 import { categoryService } from '../../services/categoryService';
+import { aiService } from '../../services/aiService';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import PageHeader from '../../components/ui/PageHeader';
 import Card from '../../components/ui/Card';
@@ -13,7 +14,7 @@ import { getErrorMessage } from '../../services/api';
 import { compressImage, compressImages } from '../../utils/imageCompressor';
 import { PRODUCT_CONDITIONS } from '../../utils/productCondition';
 import toast from 'react-hot-toast';
-import { Check, X, Camera } from 'lucide-react';
+import { Check, X, Camera, Sparkles } from 'lucide-react';
 
 
 function ProductForm() {
@@ -23,12 +24,39 @@ function ProductForm() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(isEdit);
   const [submitting, setSubmitting] = useState(false);
+  const [aiNotes, setAiNotes] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
 
-  const { register, handleSubmit, reset, watch, formState: { errors } } = useForm({
+  const { register, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm({
     defaultValues: { status: 'published', condition: 'new', quantity: 1 },
   });
 
   const selectedCondition = watch('condition');
+
+  const handleGenerateWithAi = async () => {
+    const trimmed = aiNotes.trim();
+    if (trimmed.length < 4) {
+      toast.error('Décrivez brièvement votre produit (ex : iPhone 11 64 Go bon état).');
+      return;
+    }
+    setAiLoading(true);
+    try {
+      const { data } = await aiService.generateListing(trimmed);
+      if (data?.title) setValue('title', data.title, { shouldValidate: true });
+      if (data?.description) setValue('description', data.description, { shouldValidate: true });
+      if (data?.condition) setValue('condition', data.condition, { shouldValidate: true });
+      if (data?.category_id) setValue('category_id', String(data.category_id), { shouldValidate: true });
+      toast.success(
+        data?.source && data.source !== 'fallback'
+          ? 'Annonce générée par l’IA — relisez avant de publier.'
+          : 'Annonce pré-remplie automatiquement — ajustez si besoin.'
+      );
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -132,6 +160,57 @@ function ProductForm() {
 
       <Card className="p-6 sm:p-8">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          {/* Assistant de rédaction IA */}
+          <div
+            className="rounded-2xl p-4 space-y-3 border"
+            style={{
+              background: 'var(--surface-alt)',
+              borderColor: 'var(--border-color)',
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <Sparkles size={15} style={{ color: 'var(--accent-coral)' }} aria-hidden="true" />
+              <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--fg)' }}>
+                Assistant de rédaction (IA)
+              </span>
+            </div>
+            <p className="text-xs m-0" style={{ color: 'var(--fg-muted)' }}>
+              Écrivez quelques mots sur votre article : l’assistant génère un titre clair, une description propre et suggère la catégorie et l’état.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                value={aiNotes}
+                onChange={(e) => setAiNotes(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleGenerateWithAi();
+                  }
+                }}
+                maxLength={500}
+                placeholder="Ex : iPhone 11 64Go noir batterie 85% bon état"
+                className="flex-1 h-10 px-3.5 rounded-xl text-sm border outline-none"
+                style={{
+                  background: 'var(--surface)',
+                  color: 'var(--fg)',
+                  borderColor: 'var(--border-color)',
+                }}
+              />
+              <Button
+                type="button"
+                variant="primary"
+                size="sm"
+                loading={aiLoading}
+                onClick={handleGenerateWithAi}
+                iconLeft={<Sparkles size={14} />}
+                className="whitespace-nowrap"
+              >
+                Générer l’annonce
+              </Button>
+            </div>
+          </div>
+
           <Input
             label="Titre de l'article *"
             placeholder="Ex: Sneakers Nike Air Max Édition Limitée"
